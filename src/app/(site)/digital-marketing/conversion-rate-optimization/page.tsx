@@ -123,7 +123,7 @@ const faqSchema = {
 const STATS = [
     { value: 1, suffix: "pp lift", label: "= Same Revenue as 2× Traffic Volume", color: "#f59e0b" },
     { value: 7, suffix: "%", label: "Revenue Lift per 1-Second Speed Improvement", color: "#3b82f6" },
-    { value: 95, suffix: "%", label: "Statistical Confidence Before Declaring Winners", color: "#8b5cf6" },
+    { value: 95, suffix: "%", label: "Statistical Confidence Before Declaring Winners", color: "#a78bfa" },
     { value: 60, suffix: " days", label: "Typical Timeline to First Significant Test Result", color: "#22c55e" }
 ];
 
@@ -256,7 +256,7 @@ export default function CroPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Checkout flow audit identifies friction points: required account creation, unexpected shipping costs, limited payment options. Mobile checkout redesign, guest checkout implementation, and trust badge optimization validated through split testing.`}</p>
         </div>
         <div key="B2B SaaS Companies" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`B2B SaaS Companies`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`B2B SaaS Companies`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`High-quality traffic from SEO and paid channels not converting to trial signups at a rate that justifies traffic cost.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Pricing page and trial signup form optimization. Value proposition clarity testing, social proof reordering (logos, case study highlights), and CTA copy testing. Pricing page conversion improvements typically contribute \$100K+ incremental ARR at scale.`}</p>
         </div>

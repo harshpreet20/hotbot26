@@ -62,7 +62,7 @@ const CONTENT = [
   {
     heading: "Screen Reader Compatibility, Keyboard Navigation, and Inclusive Interaction Design",
     body: "Designing for screen reader compatibility requires design decisions that are invisible to sighted users but critical to the 7.6 million Americans who use assistive technology. Semantic heading hierarchy (H1 through H6 used in logical order, not for visual style) ensures screen reader users can navigate the page structure. ARIA labels and roles communicate the purpose of interactive elements that have no visible text equivalent. Modal dialogs must trap keyboard focus within the modal while open and return focus to the trigger element when closed. Dynamic content updates (success messages, error states, live data) must be announced to screen reader users via ARIA live regions. HotBot Studios produces designs that specify all required ARIA attributes, landmark regions, and live region announcements - giving developers the information they need to implement screen reader compatibility correctly without accessibility expertise on the engineering team. We also conduct screen reader testing on both VoiceOver (iOS/macOS) and NVDA (Windows) as part of our QA process.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Accessibility Audits, Remediation Plans, and Ongoing Compliance",

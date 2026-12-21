@@ -89,7 +89,7 @@ const SUB_SERVICES = [
 const STATS = [
   { value: 100, suffix: "+", label: "Apps Shipped", color: "#3b82f6" },
   { value: 99.9, suffix: "%", label: "Uptime SLA", color: "#22c55e" },
-  { value: 4, suffix: "wk", label: "Avg MVP Delivery", color: "#8b5cf6" },
+  { value: 4, suffix: "wk", label: "Avg MVP Delivery", color: "#a78bfa" },
   { value: 50, suffix: "+", label: "Tech Integrations", color: "#f59e0b" },
 ];
 
@@ -149,7 +149,7 @@ export default function SoftwareDevelopmentPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                 {[
                   { layer: "Frontend", stack: ["React 19", "Next.js 15", "TypeScript", "Tailwind CSS"], color: "#3b82f6" },
-                  { layer: "Backend", stack: ["Node.js", "Python FastAPI", "GraphQL", "REST APIs"], color: "#8b5cf6" },
+                  { layer: "Backend", stack: ["Node.js", "Python FastAPI", "GraphQL", "REST APIs"], color: "#a78bfa" },
                   { layer: "Database", stack: ["PostgreSQL", "MongoDB", "Redis", "Supabase"], color: "#06b6d4" },
                   { layer: "Infrastructure", stack: ["AWS", "Vercel", "Docker", "CI/CD GitHub"], color: "#22c55e" },
                 ].map((col, i) => (

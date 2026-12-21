@@ -89,7 +89,7 @@ const SUB_SERVICES = [
 
 const STATS = [
   { value: 12, suffix: "+", label: "Avg Media Placements / Campaign", color: "#3b82f6" },
-  { value: 500, suffix: "+", label: "US Media Contacts", color: "#8b5cf6" },
+  { value: 500, suffix: "+", label: "US Media Contacts", color: "#a78bfa" },
   { value: 300, suffix: "%", label: "Avg Brand Awareness Increase", color: "#22c55e" },
   { value: 48, suffix: "hr", label: "Crisis Response Time", color: "#f59e0b" },
 ];
@@ -150,7 +150,7 @@ export default function PublicRelationsPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                 {[
                   { stat: "68%", label: "of buyers research a brand in press before purchasing (B2B)", color: "#3b82f6" },
-                  { stat: "DA94", label: "Forbes Domain Authority - one backlink raises your rankings", color: "#8b5cf6" },
+                  { stat: "DA94", label: "Forbes Domain Authority - one backlink raises your rankings", color: "#a78bfa" },
                   { stat: "4.3×", label: "higher close rate when brand has earned media coverage", color: "#06b6d4" },
                   { stat: "300%", label: "average brand awareness increase per HotBot Studios PR campaign", color: "#22c55e" },
                 ].map((item, i) => (
@@ -166,7 +166,7 @@ export default function PublicRelationsPage() {
                 {[
                   { pub: "Forbes", da: 94, color: "#f59e0b" },
                   { pub: "TechCrunch", da: 93, color: "#3b82f6" },
-                  { pub: "WSJ.com", da: 95, color: "#8b5cf6" },
+                  { pub: "WSJ.com", da: 95, color: "#a78bfa" },
                   { pub: "Inc. Magazine", da: 91, color: "#22c55e" },
                   { pub: "Fast Company", da: 92, color: "#06b6d4" },
                   { pub: "Business Insider", da: 92, color: "#ec4899" },
@@ -231,7 +231,7 @@ export default function PublicRelationsPage() {
                 type: "Contrarian Takes",
                 desc: "A well-argued position that challenges conventional wisdom in your industry. Editors at Forbes and Fast Company actively look for thought leadership that provokes debate and generates reader engagement.",
                 example: "\"Why hiring more salespeople is the wrong fix for your conversion problem\"",
-                color: "#8b5cf6",
+                color: "#a78bfa",
               },
               {
                 type: "David vs Goliath",

@@ -79,13 +79,22 @@ export default function PortalInvoicesPage() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<StatusFilter>("all");
 
-  useEffect(() => {
-    fetch("/api/portal/invoices")
-      .then((r) => r.json())
-      .then((d) => setInvoices(d.invoices ?? d ?? []))
-      .catch(console.error)
+  const [loadError, setLoadError] = useState("");
+
+  function loadInvoices() {
+    setLoadError("");
+    setLoading(true);
+    return fetch("/api/portal/invoices")
+      .then(async (r) => {
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !Array.isArray(d?.invoices)) throw new Error(d?.error || "Could not load your invoices.");
+        setInvoices(d.invoices);
+      })
+      .catch((e: unknown) => setLoadError(e instanceof Error ? e.message : "Could not load your invoices."))
       .finally(() => setLoading(false));
-  }, []);
+  }
+
+  useEffect(() => { void loadInvoices(); }, []);
 
   const filtered = filter === "all" ? invoices : invoices.filter((inv) => inv.status === filter);
 
@@ -112,7 +121,7 @@ export default function PortalInvoicesPage() {
           <h1 style={{ margin: "0 0 4px", fontSize: 22, fontWeight: 700, color: "#f1f5f9", letterSpacing: "-0.2px" }}>
             My Invoices
           </h1>
-          <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>
+          <p style={{ margin: 0, fontSize: 13, color: "#8a96aa" }}>
             {invoices.length} invoice{invoices.length !== 1 ? "s" : ""} total
           </p>
         </div>
@@ -172,6 +181,14 @@ export default function PortalInvoicesPage() {
       </div>
 
       {/* Content */}
+      {loadError && !loading && (
+        <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm"
+          style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", color: "#fca5a5" }}>
+          <span>{loadError}</span>
+          <button type="button" onClick={() => { void loadInvoices(); }} className="rounded-lg px-3 py-1.5 text-xs font-semibold"
+            style={{ background: "rgba(239,68,68,0.15)", color: "#fecaca" }}>Try again</button>
+        </div>
+      )}
       {loading ? (
         <div
           style={{
@@ -179,7 +196,7 @@ export default function PortalInvoicesPage() {
             alignItems: "center",
             justifyContent: "center",
             height: 200,
-            color: "#475569",
+            color: "#8391a7",
             fontSize: 14,
           }}
         >
@@ -205,7 +222,7 @@ export default function PortalInvoicesPage() {
             borderRadius: 24,
           }}
         >
-          <p style={{ color: "#475569", fontSize: 14, margin: 0 }}>
+          <p style={{ color: "#8391a7", fontSize: 14, margin: 0 }}>
             {filter === "all" ? "No invoices yet." : `No ${filter} invoices.`}
           </p>
         </div>
@@ -233,7 +250,7 @@ export default function PortalInvoicesPage() {
                       textAlign: idx >= 5 ? "right" : "left",
                       fontSize: 11,
                       fontWeight: 600,
-                      color: "#64748b",
+                      color: "#8a96aa",
                       textTransform: "uppercase",
                       letterSpacing: "0.6px",
                       whiteSpace: "nowrap",
@@ -291,7 +308,7 @@ export default function PortalInvoicesPage() {
                   <td
                     style={{
                       padding: "12px 16px",
-                      color: "#64748b",
+                      color: "#8a96aa",
                       fontSize: 12,
                       whiteSpace: "nowrap",
                     }}

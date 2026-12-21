@@ -6,16 +6,16 @@ import { DashboardShell } from "@/components/backdrop/DashboardShell";
 import type { Ticket, TicketStatus, TicketPriority, TicketCategory, TicketComment, TicketActivity } from "@/types/dashboard";
 
 const STATUS_META: Record<TicketStatus, { label: string; color: string }> = {
-  draft:       { label: "Draft",       color: "#64748b" },
+  draft:       { label: "Draft",       color: "#8a96aa" },
   open:        { label: "Open",        color: "#3b82f6" },
   in_progress: { label: "In Progress", color: "#f59e0b" },
-  waiting:     { label: "Waiting",     color: "#8b5cf6" },
+  waiting:     { label: "Waiting",     color: "#a78bfa" },
   resolved:    { label: "Resolved",    color: "#22c55e" },
-  closed:      { label: "Closed",      color: "#475569" },
+  closed:      { label: "Closed",      color: "#8391a7" },
 };
 
 const PRIORITY_META: Record<TicketPriority, { label: string; color: string }> = {
-  low:      { label: "Low",      color: "#64748b" },
+  low:      { label: "Low",      color: "#8a96aa" },
   medium:   { label: "Medium",   color: "#3b82f6" },
   high:     { label: "High",     color: "#f59e0b" },
   critical: { label: "Critical", color: "#ef4444" },
@@ -440,7 +440,7 @@ export default function TicketDetailPage() {
                       onMouseEnter={e=>(e.currentTarget.style.background="rgba(255,255,255,0.05)")}
                       onMouseLeave={e=>(e.currentTarget.style.background="transparent")}>
                       <span style={{ fontWeight:600, color:"#e2e8f0" }}>{m.username}</span>
-                      <span style={{ fontSize:11, color:"#64748b", marginLeft:6 }}>{m.role}</span>
+                      <span style={{ fontSize:11, color:"#8a96aa", marginLeft:6 }}>{m.role}</span>
                     </div>
                   ))}
                 </div>

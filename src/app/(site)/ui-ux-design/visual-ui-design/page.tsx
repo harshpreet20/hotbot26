@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "Design Systems: The Infrastructure That Makes Consistency Scalable",
     body: "A design system is the single source of truth for every visual element in your product - the library of components (buttons, inputs, cards, modals, navigation elements), the design tokens (colour palette, typography scale, spacing system, shadow values, border radii) that define the visual language, and the documentation that specifies how and when each component should be used. Without a design system, visual consistency degrades over time as different designers and developers make slightly different decisions for similar problems - creating a product that looks like it was built by ten different people, because it was. With a design system, every new screen a designer creates and every component a developer builds shares the same visual DNA - ensuring consistency as the product grows and reducing the design-to-development handoff time by 40 to 60%. HotBot Studios builds design systems in Figma using atomic design principles: tokens defined at the foundation level, components built from those tokens, and page templates assembled from components.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "The Design Process: From Brand to Screens to Developer Specs",

@@ -6,12 +6,12 @@ import { DashboardShell } from "@/components/backdrop/DashboardShell";
 import type { Invoice, InvoiceStatus } from "@/types/dashboard";
 
 const STATUS_META: Record<InvoiceStatus, { label: string; color: string }> = {
-  draft:     { label: "Draft",     color: "#64748b" },
+  draft:     { label: "Draft",     color: "#8a96aa" },
   sent:      { label: "Sent",      color: "#3b82f6" },
-  viewed:    { label: "Viewed",    color: "#8b5cf6" },
+  viewed:    { label: "Viewed",    color: "#a78bfa" },
   paid:      { label: "Paid",      color: "#22c55e" },
   overdue:   { label: "Overdue",   color: "#ef4444" },
-  cancelled: { label: "Cancelled", color: "#475569" },
+  cancelled: { label: "Cancelled", color: "#8391a7" },
 };
 
 function formatCurrency(amount: number, currency: string) {

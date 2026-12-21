@@ -218,7 +218,7 @@ export default function PortalLoginPage() {
         </div>
 
         {/* Footer */}
-        <p style={{ textAlign: "center", marginTop: 20, fontSize: 13, color: "#475569" }}>
+        <p style={{ textAlign: "center", marginTop: 20, fontSize: 13, color: "#8391a7" }}>
           Need access? Contact your account manager.
         </p>
       </div>

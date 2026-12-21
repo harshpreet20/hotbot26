@@ -128,7 +128,7 @@ const faqSchema = {
 
 const STATS = [
     { value: 12, suffix: "hrs", label: "average hours saved per team member per week after workflow automation", color: "#f59e0b" },
-    { value: 500, suffix: "+", label: "native app connectors available in n8n without custom code", color: "#8b5cf6" },
+    { value: 500, suffix: "+", label: "native app connectors available in n8n without custom code", color: "#a78bfa" },
     { value: 99.9, suffix: "%", label: "workflow uptime on our managed n8n infrastructure", color: "#06b6d4" },
     { value: 3, suffix: "wk", label: "average time from workflow design to production deployment", color: "#10b981" }
 ];
@@ -262,7 +262,7 @@ export default function N8nWorkflowAutomationPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Real-time Shopify → Google Sheets → Klaviyo → QuickBooks sync with automatic refund processing and inventory alerts`}</p>
         </div>
         <div key="Marketing Agencies" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`Marketing Agencies`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`Marketing Agencies`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Manual client reporting taking 4–6 hours per week pulling data from GA4, Meta Ads, Google Ads, and HubSpot into spreadsheets`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Automated weekly report workflow: pull data from all sources → calculate KPIs → populate Google Sheets → generate PDF → email to client automatically`}</p>
         </div>

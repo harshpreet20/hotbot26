@@ -576,7 +576,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               if (item.group && item.group !== lastGroup) {
                 lastGroup = item.group;
                 rendered.push(
-                  <p key={`grp-${item.group}`} className="px-3 pt-4 pb-1 text-[9px] font-bold tracking-widest uppercase" style={{ color:"#334155" }}>
+                  <p key={`grp-${item.group}`} className="px-3 pt-4 pb-1 text-[9px] font-bold tracking-widest uppercase" style={{ color:"#7c8aa0" }}>
                     {item.group}
                   </p>
                 );
@@ -656,7 +656,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 min-w-0 overflow-y-auto h-full">
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 overflow-y-auto h-full focus:outline-none">
         {children}
       </main>
       </div>

@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "Our Podcast Placement Process: Research, Outreach, and Preparation",
     body: "Podcast placement done well requires significantly more than emailing podcast hosts to ask if they accept guests. It requires understanding the host's content interests and audience composition, identifying the specific angle that makes your spokesperson the right guest for that show right now, and crafting a pitch that demonstrates you have listened to the show and can offer something their audience has not heard before. HotBot Studios researches your industry's podcast landscape to build a tiered target list - flagship shows with 50,000+ listeners per episode, emerging shows with highly targeted audiences, and cross-industry shows where your executive's perspective offers a fresh angle. We write personalised pitches for each show, manage the host relationship through booking confirmation, prepare your spokesperson with episode-specific talking points and story structures, and follow up post-episode with the host to build an ongoing relationship that leads to future invitations.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Influencer Partnerships: B2B LinkedIn Creators and B2C Brand Collaborations",

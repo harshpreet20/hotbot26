@@ -88,7 +88,7 @@ const SUB_SERVICES = [
 ];
 
 const STATS = [
-  { value: 6, suffix: "×", label: "Avg SEO Content ROI (12 months)", color: "#8b5cf6" },
+  { value: 6, suffix: "×", label: "Avg SEO Content ROI (12 months)", color: "#a78bfa" },
   { value: 42, suffix: ":1", label: "Email Marketing ROI (DMA 2025)", color: "#3b82f6" },
   { value: 48, suffix: "hr", label: "Blog Article Turnaround", color: "#ec4899" },
   { value: 300, suffix: "+", label: "Articles & Copy Projects Delivered", color: "#22c55e" },
@@ -150,7 +150,7 @@ export default function CopywritingPage() {
             <div className="p-6 md:p-8">
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
                 {[
-                  { metric: "6×", label: "avg ROI from SEO blog content over 12 months", color: "#8b5cf6" },
+                  { metric: "6×", label: "avg ROI from SEO blog content over 12 months", color: "#a78bfa" },
                   { metric: "42:1", label: "email marketing ROI - highest of any digital channel (DMA 2025)", color: "#3b82f6" },
                   { metric: "4.7×", label: "more leads from companies that blog 16+ times/month (HubSpot)", color: "#22c55e" },
                   { metric: "67%", label: "of B2B buyers read 3+ pieces of content before talking to sales", color: "#f59e0b" },
@@ -168,7 +168,7 @@ export default function CopywritingPage() {
               <p className="text-slate-500 text-xs text-center mb-4 uppercase tracking-wider font-medium">Estimated Long-Term Organic Value by Content Type (compounding effect)</p>
               <div className="space-y-3">
                 {[
-                  { label: "SEO Blog Articles (16+/mo)", value: 95, color: "#8b5cf6" },
+                  { label: "SEO Blog Articles (16+/mo)", value: 95, color: "#a78bfa" },
                   { label: "Whitepapers / Gated Reports", value: 80, color: "#3b82f6" },
                   { label: "Case Studies", value: 75, color: "#22c55e" },
                   { label: "Email Nurture Sequences", value: 65, color: "#f59e0b" },
@@ -211,7 +211,7 @@ export default function CopywritingPage() {
               points: ["Keyword research via SEMrush & Ahrefs", "Heading hierarchy (H1/H2/H3)", "Internal & external linking strategy", "Meta title & description optimisation", "Core Web Vitals & page speed alignment", "E-E-A-T signals: expertise, authoritativeness, trust"],
             },
             {
-              icon: "🤖", title: "AEO (AI Engine Optimisation)", color: "#8b5cf6",
+              icon: "🤖", title: "AEO (AI Engine Optimisation)", color: "#a78bfa",
               points: ["Definition-first content structure", "Structured FAQ sections (schema-marked)", "Concise, direct answers to intent questions", "Entity-based content building", "Featured snippet optimisation", "Perplexity & ChatGPT citation structure"],
             },
           ].map((item, i) => (

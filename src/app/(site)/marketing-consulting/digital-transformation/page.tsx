@@ -55,7 +55,7 @@ const CONTENT = [
   {
     heading: "MarTech Stack Assessment: What to Keep, What to Replace, and What to Add",
     body: "Most businesses that have been operating for more than three years have a MarTech stack that evolved organically - tools added one at a time to solve immediate problems, without a coherent architecture underneath. The result is data silos (your email platform, your CRM, your ad accounts, and your website analytics all hold different versions of the same customer data), redundant functionality (three tools that all claim to do email automation, none of which are used fully), and integration debt (manual exports and spreadsheet transfers filling the gaps between systems). HotBot Studios conducts a MarTech stack assessment that maps every tool your team uses, its actual utilisation rate, what it costs, what it connects to, and what it is missing. The output is a rationalised stack architecture - which tools to keep, which to retire, which to replace, and which new capabilities to add - with a vendor shortlist, total cost comparison, and a phased implementation plan that minimises disruption during the transition.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Process Automation: Eliminating the Manual Work That Slows Your Team Down",

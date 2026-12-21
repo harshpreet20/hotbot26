@@ -193,7 +193,7 @@ function VitalCard({ label, value, valueColor, trend: trendPct, invertGood = fal
   const bdg    = badge ?? genericBadge(trendPct, invertGood);
   return (
     <div style={{ ...CARD, display: "flex", flexDirection: "column", gap: 6 }}>
-      <p style={{ color: "#64748b", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", margin: 0 }}>{label}</p>
+      <p style={{ color: "#8a96aa", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", margin: 0 }}>{label}</p>
       <p style={{ color: valueColor, fontSize: 22, fontWeight: 700, margin: 0, fontVariantNumeric: "tabular-nums", lineHeight: 1.1 }}>{value}</p>
       <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
         <span style={{ color, fontSize: 11, fontWeight: 600 }}>
@@ -210,7 +210,7 @@ function VitalCard({ label, value, valueColor, trend: trendPct, invertGood = fal
 function TrafficSparkline({ data }: { data: TimePoint[] }) {
   if (!data.length) return (
     <div style={{ height: 90, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <span style={{ color: "#334155", fontSize: 12 }}>No timeseries data</span>
+      <span style={{ color: "#7c8aa0", fontSize: 12 }}>No timeseries data</span>
     </div>
   );
   const vals = data.map(d => d.visitors);
@@ -245,7 +245,7 @@ function SourcesBar({ sources }: { sources: Source[] }) {
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 3 }}>
             <span style={{ color: "#94a3b8", fontSize: 12, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 130 }}>{s.source || "Direct"}</span>
             <span style={{ color: "#fff", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", marginLeft: 8 }}>
-              {s.visitors.toLocaleString()} <span style={{ color: "#475569", fontWeight: 400 }}>({s.pct}%)</span>
+              {s.visitors.toLocaleString()} <span style={{ color: "#8391a7", fontWeight: 400 }}>({s.pct}%)</span>
             </span>
           </div>
           <div style={{ height: 5, borderRadius: 99, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
@@ -299,7 +299,7 @@ function LiveFeed({ items }: { items: LiveItem[] }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 300, overflowY: "auto" }}>
       {items.length === 0 && (
-        <p style={{ color: "#334155", fontSize: 12, margin: 0 }}>Waiting for live events…</p>
+        <p style={{ color: "#7c8aa0", fontSize: 12, margin: 0 }}>Waiting for live events…</p>
       )}
       {items.map((item) => (
         <div
@@ -313,7 +313,7 @@ function LiveFeed({ items }: { items: LiveItem[] }) {
             fontSize: 12,
           }}
         >
-          <span style={{ color: "#475569", fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>{hhmmss(item.ts)}</span>
+          <span style={{ color: "#8391a7", fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>{hhmmss(item.ts)}</span>
           <span style={{
             padding: "1px 6px", borderRadius: 4, fontSize: 10, fontWeight: 700, flexShrink: 0,
             background: item.type === "PAGE" ? "rgba(59,130,246,0.18)" : "rgba(139,92,246,0.18)",
@@ -321,7 +321,7 @@ function LiveFeed({ items }: { items: LiveItem[] }) {
           }}>{item.type}</span>
           <span style={{ color: "#94a3b8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>{item.label}</span>
           {item.device && (
-            <span style={{ color: "#334155", fontSize: 10, flexShrink: 0 }}>
+            <span style={{ color: "#7c8aa0", fontSize: 10, flexShrink: 0 }}>
               {item.device === "mobile" ? "📱" : item.device === "tablet" ? "🖥" : "💻"}
             </span>
           )}
@@ -359,7 +359,7 @@ function SourceCategoriesBar({ trafficSources }: { trafficSources: TrafficCatego
                 {t.category}
               </span>
               <span style={{ color: "#fff", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", marginLeft: 8 }}>
-                {t.count.toLocaleString()} <span style={{ color: "#475569", fontWeight: 400 }}>({t.pct}%)</span>
+                {t.count.toLocaleString()} <span style={{ color: "#8391a7", fontWeight: 400 }}>({t.pct}%)</span>
               </span>
             </div>
             <div style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
@@ -386,7 +386,7 @@ function CountryList({ countries }: { countries: CountryData[] }) {
                 <span style={{ color: "#94a3b8", fontSize: 12 }}>{c.country}</span>
               </span>
               <span style={{ color: "#fff", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", marginLeft: 8 }}>
-                {c.count.toLocaleString()} <span style={{ color: "#475569", fontWeight: 400 }}>({c.pct}%)</span>
+                {c.count.toLocaleString()} <span style={{ color: "#8391a7", fontWeight: 400 }}>({c.pct}%)</span>
               </span>
             </div>
             <div style={{ height: 5, borderRadius: 99, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
@@ -405,26 +405,26 @@ function UserEngagementPanel({ activeUsers, newUsers, avgEngagementTime }: { act
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
         <div style={{ background: "rgba(59,130,246,0.06)", border: "1px solid rgba(59,130,246,0.15)", borderRadius: 12, padding: "14px 16px" }}>
-          <p style={{ color: "#64748b", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", margin: "0 0 4px" }}>Active Users</p>
+          <p style={{ color: "#8a96aa", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", margin: "0 0 4px" }}>Active Users</p>
           <p style={{ color: COLORS.blue, fontSize: 26, fontWeight: 800, margin: 0, fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>{activeUsers.toLocaleString()}</p>
-          <p style={{ color: "#475569", fontSize: 11, margin: "4px 0 0" }}>distinct sessions</p>
+          <p style={{ color: "#8391a7", fontSize: 11, margin: "4px 0 0" }}>distinct sessions</p>
         </div>
         <div style={{ background: "rgba(34,197,94,0.06)", border: "1px solid rgba(34,197,94,0.15)", borderRadius: 12, padding: "14px 16px" }}>
-          <p style={{ color: "#64748b", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", margin: "0 0 4px" }}>New Users</p>
+          <p style={{ color: "#8a96aa", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", margin: "0 0 4px" }}>New Users</p>
           <p style={{ color: COLORS.green, fontSize: 26, fontWeight: 800, margin: 0, fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>{newUsers.toLocaleString()}</p>
-          <p style={{ color: "#475569", fontSize: 11, margin: "4px 0 0" }}>first-time visits</p>
+          <p style={{ color: "#8391a7", fontSize: 11, margin: "4px 0 0" }}>first-time visits</p>
         </div>
       </div>
 
       <div style={{ background: "rgba(139,92,246,0.06)", border: "1px solid rgba(139,92,246,0.15)", borderRadius: 12, padding: "14px 16px" }}>
-        <p style={{ color: "#64748b", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", margin: "0 0 4px" }}>Avg Engagement Time</p>
+        <p style={{ color: "#8a96aa", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", margin: "0 0 4px" }}>Avg Engagement Time</p>
         <p style={{ color: COLORS.purple, fontSize: 26, fontWeight: 800, margin: 0, lineHeight: 1 }}>{fmtDurationSec(avgEngagementTime)}</p>
-        <p style={{ color: "#475569", fontSize: 11, margin: "4px 0 0" }}>per session (where duration &gt; 0)</p>
+        <p style={{ color: "#8391a7", fontSize: 11, margin: "4px 0 0" }}>per session (where duration &gt; 0)</p>
       </div>
 
       <div>
         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-          <span style={{ color: "#64748b", fontSize: 11 }}>New users as % of active</span>
+          <span style={{ color: "#8a96aa", fontSize: 11 }}>New users as % of active</span>
           <span style={{ color: "#94a3b8", fontSize: 11, fontWeight: 600 }}>{newPct}%</span>
         </div>
         <div style={{ height: 6, borderRadius: 99, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
@@ -475,7 +475,7 @@ function TrafficHeatmap({ heatmap }: { heatmap: HeatmapCell[] }) {
           {/* Grid rows */}
           {DAYS.map((dayLabel, d) => (
             <div key={d} style={{ display: "flex", alignItems: "center", marginBottom: CELL_GAP }}>
-              <div style={{ width: DAY_LABEL_W, fontSize: 10, color: "#475569", flexShrink: 0, textAlign: "right", paddingRight: 8 }}>{dayLabel}</div>
+              <div style={{ width: DAY_LABEL_W, fontSize: 10, color: "#8391a7", flexShrink: 0, textAlign: "right", paddingRight: 8 }}>{dayLabel}</div>
               {Array.from({ length: 24 }, (_, h) => {
                 const count = cellsByKey.get(`${d}-${h}`) ?? 0;
                 const alpha = count === 0 ? 0.05 : Math.max(0.1, count / maxCount);
@@ -524,13 +524,13 @@ function TrafficHeatmap({ heatmap }: { heatmap: HeatmapCell[] }) {
       {/* Legend & summary */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12, flexWrap: "wrap", gap: 8 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 10, color: "#475569" }}>Low</span>
+          <span style={{ fontSize: 10, color: "#8391a7" }}>Low</span>
           {[0.05, 0.2, 0.4, 0.6, 0.8, 1].map((a, i) => (
             <div key={i} style={{ width: 14, height: 14, borderRadius: 3, background: `rgba(59,130,246,${a})` }} />
           ))}
-          <span style={{ fontSize: 10, color: "#475569" }}>High</span>
+          <span style={{ fontSize: 10, color: "#8391a7" }}>High</span>
         </div>
-        <p style={{ color: "#475569", fontSize: 11, margin: 0 }}>
+        <p style={{ color: "#8391a7", fontSize: 11, margin: 0 }}>
           Peak hour: <span style={{ color: COLORS.blue }}>{peakDayName} {peakHourLabel} UTC</span>
           {mostActiveDay && (
             <> · Most active day: <span style={{ color: COLORS.blue }}>{DAYS[mostActiveDay.day]}</span></>
@@ -554,7 +554,10 @@ export default function AnalyticsPage() {
   const [analyzing,  setAnalyzing] = useState(false);
   const [aiError,    setAiError]   = useState("");
   const [liveItems,  setLiveItems] = useState<LiveItem[]>([]);
-  const [liveTs,     setLiveTs]    = useState<string>(new Date().toISOString());
+  // Empty on the server render; set after mount. A time computed during SSR
+  // never matches the browser's, which caused a hydration error on this page.
+  const [liveTs,     setLiveTs]    = useState<string>("");
+  useEffect(() => { setLiveTs((t) => t || new Date().toISOString()); }, []);
   const [lastPollAt, setLastPollAt] = useState<string>(new Date().toISOString());
   const [clearing,   setClearing]  = useState(false);
   const pollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -588,34 +591,18 @@ export default function AnalyticsPage() {
   // ── Live feed polling (every 10s) ─────────────────────────────────────────
   const pollLive = useCallback(async () => {
     try {
-      // Both must come from the environment. Never fall back to a hardcoded project
-      // URL — that would silently keep polling the old database after a migration,
-      // showing stale-but-plausible numbers with no error anywhere.
-      const supabaseUrl  = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-      const anonKey      = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
-
-      if (!supabaseUrl || !anonKey) {
-        // Not configured — just update the timestamp for "live" indicator
-        setLiveTs(new Date().toISOString());
-        return;
-      }
-
+      // Read through the server: the analytics tables are not readable with
+      // the public anon key (they hold visitor browsing data).
       const since = lastPollAt;
       const now   = new Date().toISOString();
-
-      // Fetch recent pageviews
-      const pvRes = await fetch(
-        `${supabaseUrl}/rest/v1/site_page_views?select=id,session_id,page,created_at&created_at=gt.${encodeURIComponent(since)}&order=created_at.desc&limit=10`,
-        { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }
-      );
-      const pvRows = pvRes.ok ? (await pvRes.json() as Array<{ id: string; session_id: string; page: string; created_at: string }>) : [];
-
-      // Fetch recent events
-      const evRes = await fetch(
-        `${supabaseUrl}/rest/v1/site_events?select=id,session_id,event_name,page,created_at&created_at=gt.${encodeURIComponent(since)}&order=created_at.desc&limit=10`,
-        { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }
-      );
-      const evRows = evRes.ok ? (await evRes.json() as Array<{ id: string; session_id: string; event_name: string; page: string; created_at: string }>) : [];
+      const res = await fetch(`/api/dashboard/analytics/live?since=${encodeURIComponent(since)}`, { credentials: "same-origin" });
+      if (!res.ok) { setLiveTs(now); return; }
+      const live = await res.json() as {
+        pageViews?: Array<{ id: string; session_id: string; page: string; created_at: string }>;
+        events?:    Array<{ id: string; session_id: string; event_name: string; page: string; created_at: string }>;
+      };
+      const pvRows = live.pageViews ?? [];
+      const evRows = live.events ?? [];
 
       const newItems: LiveItem[] = [
         ...pvRows.map(r => ({ id: `pv-${r.id}`, ts: r.created_at, type: "PAGE" as const, label: r.page, isNew: true })),
@@ -711,7 +698,7 @@ export default function AnalyticsPage() {
   const isEmpty = !loading && !error && ov && ov.pageviews === 0 && ov.sessions === 0 && (bundle?.totalEvents ?? 0) === 0;
 
   const hscore = aiResult?.healthScore ?? 0;
-  const liveLabel = `Last updated ${new Date(liveTs).toLocaleTimeString()}`;
+  const liveLabel = liveTs ? `Last updated ${new Date(liveTs).toLocaleTimeString()}` : "Updating…";
 
   return (
     <DashboardShell>
@@ -723,7 +710,7 @@ export default function AnalyticsPage() {
             <h1 style={{ color: "#fff", fontSize: 22, fontWeight: 700, margin: 0, letterSpacing: "-0.01em" }}>
               Site Command Centre
             </h1>
-            <p style={{ color: "#475569", fontSize: 13, margin: "4px 0 0" }}>
+            <p style={{ color: "#8391a7", fontSize: 13, margin: "4px 0 0" }}>
               Last 30 days · Supabase Real-time
             </p>
           </div>
@@ -737,7 +724,7 @@ export default function AnalyticsPage() {
             }}>
               <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: COLORS.green, boxShadow: `0 0 8px ${COLORS.green}`, animation: "pulse 2s infinite" }} />
               <span style={{ color: COLORS.green, fontSize: 12, fontWeight: 600 }}>LIVE</span>
-              <span style={{ color: "#334155", fontSize: 10 }}>{liveLabel}</span>
+              <span style={{ color: "#7c8aa0", fontSize: 10 }}>{liveLabel}</span>
             </div>
 
             {aiResult && (
@@ -748,7 +735,7 @@ export default function AnalyticsPage() {
                 display: "flex", alignItems: "baseline", gap: 6,
               }}>
                 <span style={{ color: healthColor(hscore), fontSize: 22, fontWeight: 800, lineHeight: 1 }}>{hscore}</span>
-                <span style={{ color: "#64748b", fontSize: 12 }}>/10 health</span>
+                <span style={{ color: "#8a96aa", fontSize: 12 }}>/10 health</span>
               </div>
             )}
 
@@ -831,12 +818,12 @@ export default function AnalyticsPage() {
             <p style={{ color: COLORS.blue, fontWeight: 700, fontSize: 15, margin: "0 0 8px" }}>
               Tracker installed — awaiting visitors
             </p>
-            <p style={{ color: "#64748b", fontSize: 13, margin: "0 0 8px", lineHeight: 1.6 }}>
+            <p style={{ color: "#8a96aa", fontSize: 13, margin: "0 0 8px", lineHeight: 1.6 }}>
               The SiteTracker component is running and will capture sessions, pageviews, and events
               as visitors arrive at hotbotstudios.com. Data will appear here within seconds of the
               first visit.
             </p>
-            <p style={{ color: "#334155", fontSize: 12, margin: 0 }}>
+            <p style={{ color: "#7c8aa0", fontSize: 12, margin: 0 }}>
               Live feed polls every 10 seconds · Session data written on visit start · Page duration tracked on navigation
             </p>
           </div>
@@ -894,25 +881,25 @@ export default function AnalyticsPage() {
 
                 {/* Column 1 — Source Categories */}
                 <div>
-                  <p style={{ color: "#64748b", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 12px" }}>Source Categories</p>
+                  <p style={{ color: "#8a96aa", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 12px" }}>Source Categories</p>
                   {trafficSources.length > 0
                     ? <SourceCategoriesBar trafficSources={trafficSources} />
-                    : <p style={{ color: "#334155", fontSize: 13 }}>No category data yet — traffic_category recorded from next visit</p>
+                    : <p style={{ color: "#7c8aa0", fontSize: 13 }}>No category data yet — traffic_category recorded from next visit</p>
                   }
                 </div>
 
                 {/* Column 2 — Country Origin */}
                 <div>
-                  <p style={{ color: "#64748b", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 12px" }}>Country Origin</p>
+                  <p style={{ color: "#8a96aa", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 12px" }}>Country Origin</p>
                   {countries.length > 0
                     ? <CountryList countries={countries} />
-                    : <p style={{ color: "#334155", fontSize: 13 }}>No country data yet — requires Vercel geo headers</p>
+                    : <p style={{ color: "#7c8aa0", fontSize: 13 }}>No country data yet — requires Vercel geo headers</p>
                   }
                 </div>
 
                 {/* Column 3 — User Engagement */}
                 <div>
-                  <p style={{ color: "#64748b", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 12px" }}>Users & Engagement</p>
+                  <p style={{ color: "#8a96aa", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 12px" }}>Users & Engagement</p>
                   <UserEngagementPanel activeUsers={activeUsers} newUsers={newUsers} avgEngagementTime={avgEngTime} />
                 </div>
               </div>
@@ -925,7 +912,7 @@ export default function AnalyticsPage() {
               </p>
               {heatmap.length > 0 && heatmap.some(c => c.count > 0)
                 ? <TrafficHeatmap heatmap={heatmap} />
-                : <p style={{ color: "#334155", fontSize: 13 }}>No heatmap data yet — hour_utc recorded from next pageview</p>
+                : <p style={{ color: "#7c8aa0", fontSize: 13 }}>No heatmap data yet — hour_utc recorded from next pageview</p>
               }
             </div>
 
@@ -948,19 +935,19 @@ export default function AnalyticsPage() {
                 <TrafficSparkline data={ts} />
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, marginTop: 12 }}>
                   <div>
-                    <p style={{ color: "#475569", fontSize: 10, margin: "0 0 2px" }}>DATE RANGE</p>
+                    <p style={{ color: "#8391a7", fontSize: 10, margin: "0 0 2px" }}>DATE RANGE</p>
                     <p style={{ color: "#94a3b8", fontSize: 12, margin: 0 }}>
                       {ts[0]?.date ?? "—"} → {ts[ts.length - 1]?.date ?? "—"}
                     </p>
                   </div>
                   <div>
-                    <p style={{ color: "#475569", fontSize: 10, margin: "0 0 2px" }}>PEAK DAY</p>
+                    <p style={{ color: "#8391a7", fontSize: 10, margin: "0 0 2px" }}>PEAK DAY</p>
                     <p style={{ color: "#94a3b8", fontSize: 12, margin: 0 }}>
                       {peakDay ? `${peakDay.date} (${peakDay.visitors.toLocaleString()})` : "—"}
                     </p>
                   </div>
                   <div>
-                    <p style={{ color: "#475569", fontSize: 10, margin: "0 0 2px" }}>TREND</p>
+                    <p style={{ color: "#8391a7", fontSize: 10, margin: "0 0 2px" }}>TREND</p>
                     <p style={{ color: trendWColor, fontSize: 12, fontWeight: 700, margin: 0 }}>{trendWord}</p>
                   </div>
                 </div>
@@ -975,7 +962,7 @@ export default function AnalyticsPage() {
                 </p>
                 {pages.length > 0
                   ? <TopPagesTable pages={pages} />
-                  : <p style={{ color: "#334155", fontSize: 13 }}>No page data yet</p>
+                  : <p style={{ color: "#7c8aa0", fontSize: 13 }}>No page data yet</p>
                 }
               </div>
               <div style={CARD}>
@@ -984,7 +971,7 @@ export default function AnalyticsPage() {
                 </p>
                 {sources.length > 0
                   ? <SourcesBar sources={sources} />
-                  : <p style={{ color: "#334155", fontSize: 13 }}>No source data yet</p>
+                  : <p style={{ color: "#7c8aa0", fontSize: 13 }}>No source data yet</p>
                 }
               </div>
               <div style={CARD}>
@@ -993,7 +980,7 @@ export default function AnalyticsPage() {
                 </p>
                 {devices.length > 0
                   ? <DeviceBars devices={devices} />
-                  : <p style={{ color: "#334155", fontSize: 13 }}>No device data yet</p>
+                  : <p style={{ color: "#7c8aa0", fontSize: 13 }}>No device data yet</p>
                 }
               </div>
             </div>
@@ -1007,7 +994,7 @@ export default function AnalyticsPage() {
                   Conversion Funnel
                 </p>
                 {events.length === 0 && (
-                  <p style={{ color: "#334155", fontSize: 13 }}>No events tracked yet</p>
+                  <p style={{ color: "#7c8aa0", fontSize: 13 }}>No events tracked yet</p>
                 )}
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {events.map((e, i) => {
@@ -1040,15 +1027,15 @@ export default function AnalyticsPage() {
                 </p>
 
                 {!aiResult && !analyzing && !aiError && (
-                  <p style={{ color: "#334155", fontSize: 13, lineHeight: 1.6 }}>
-                    Click <strong style={{ color: "#64748b" }}>Run AI Debrief</strong> to get your full site intelligence report — traffic trends, engagement analysis, conversion signals, and prioritised recommendations.
+                  <p style={{ color: "#7c8aa0", fontSize: 13, lineHeight: 1.6 }}>
+                    Click <strong style={{ color: "#8a96aa" }}>Run AI Debrief</strong> to get your full site intelligence report — traffic trends, engagement analysis, conversion signals, and prioritised recommendations.
                   </p>
                 )}
 
                 {analyzing && (
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <Spinner />
-                    <span style={{ color: "#475569", fontSize: 13 }}>Analysing your data…</span>
+                    <span style={{ color: "#8391a7", fontSize: 13 }}>Analysing your data…</span>
                   </div>
                 )}
 

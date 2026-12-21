@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "Figma Prototypes: From User Testing to Investor-Ready Demos",
     body: "Figma is the standard tool for interactive prototyping in 2026 - its prototype mode allows designers to connect screens with interactions, animations, and conditional logic that replicates the experience of a real product with sufficient fidelity for user testing and stakeholder review. HotBot Studios builds Figma prototypes across the full fidelity spectrum. Concept prototypes (used for early-stage user testing or internal stakeholder alignment) focus on core flows with minimal visual polish - fast to build, easy to update based on feedback. Usability test prototypes (used for structured moderated or unmoderated testing) are built to simulate the real product closely enough that users cannot distinguish test behaviour from production behaviour, ensuring that test results reflect real usage patterns. Investor and sales demonstration prototypes are built to production visual quality, with smooth animations, realistic data, and polished micro-interactions - giving potential investors and enterprise buyers the experience of using a finished product before it is built.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Micro-Interactions, Animations, and the Prototyping Details That Win Stakeholders",

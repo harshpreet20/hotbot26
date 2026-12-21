@@ -62,7 +62,7 @@ const CONTENT = [
   {
     heading: "Third-Party Integrations: CRMs, Payment Processors, ERPs, and AI Services",
     body: "The most common API integration requests we handle are Salesforce and HubSpot CRM bidirectional sync (keeping lead and deal data consistent between your product and your sales tools), Stripe and Braintree payment processing (building checkout flows, subscription management, and payment reconciliation pipelines), Shopify and WooCommerce e-commerce data (syncing orders, inventory, and customer data into your operational systems), QuickBooks and Xero accounting integration (automating invoice creation and revenue recognition), and AI service integrations (OpenAI, Anthropic, Google AI) for adding LLM capabilities to existing products. We also build webhook infrastructure that allows your product to notify external systems in real time when events occur, and we implement the retry logic, signature verification, and dead-letter queues that make webhooks reliable in production.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Security, Documentation, Rate Limiting, and API Versioning",

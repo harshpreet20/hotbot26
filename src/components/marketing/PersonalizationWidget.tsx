@@ -77,7 +77,7 @@ export function PersonalizationWidget() {
               <div className="grid grid-cols-3 gap-2 mb-4">
                 {[
                   { bg: "#3b82f620", border: "#3b82f640", icon: "📊", color: "#3b82f6" },
-                  { bg: "#8b5cf620", border: "#8b5cf640", icon: "🎯", color: "#8b5cf6" },
+                  { bg: "#8b5cf620", border: "#8b5cf640", icon: "🎯", color: "#a78bfa" },
                   { bg: "#06b6d420", border: "#06b6d440", icon: "🚀", color: "#06b6d4" },
                 ].map((item, i) => (
                   <div

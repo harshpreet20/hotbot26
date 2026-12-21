@@ -129,7 +129,7 @@ const faqSchema = {
 const STATS = [
     { value: 67, suffix: "%", label: "of consumers prefer messaging a chatbot over calling for support (Salesforce)", color: "#10b981" },
     { value: 3, suffix: "×", label: "more leads captured vs. contact forms alone, chatbots engage passive visitors", color: "#06b6d4" },
-    { value: 60, suffix: "%", label: "average reduction in support ticket volume after AI chatbot deployment", color: "#8b5cf6" },
+    { value: 60, suffix: "%", label: "average reduction in support ticket volume after AI chatbot deployment", color: "#a78bfa" },
     { value: 4, suffix: "wk", label: "average time to full production deployment with CRM integration", color: "#f59e0b" }
 ];
 
@@ -265,7 +265,7 @@ export default function AiChatbotsPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Chatbot handles order tracking, return requests, product recommendations, and size guidance, deflecting 60% of support tickets automatically`}</p>
         </div>
         <div key="Financial Services & Insurance" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`Financial Services & Insurance`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`Financial Services & Insurance`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Compliance-sensitive product questions that require accurate, consistent answers at scale`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Knowledge-base-trained chatbot delivers compliant, accurate answers from approved content, with escalation for regulated advice scenarios`}</p>
         </div>

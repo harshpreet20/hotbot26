@@ -55,7 +55,7 @@ const CONTENT = [
   {
     heading: "The Growth Roadmap: 90 Days, 12 Months, and the Decisions in Between",
     body: "A useful growth roadmap has two horizons. The 90-day horizon is operational: specific, sequenced initiatives with owners, budgets, success metrics, and weekly check-in cadences. These are the actions your team can execute now with the resources you currently have, ordered by the ratio of expected impact to implementation effort. The 12-month horizon is strategic: the bigger bets, the new channel investments, the product or positioning changes that require more lead time to design and test but are necessary to hit your revenue targets for the year. HotBot Studios delivers both in a single strategy engagement: a prioritised 90-day sprint plan that your team can begin executing immediately, and a 12-month roadmap that sequences the strategic decisions you need to make - on channel diversification, pricing, market expansion, or team hiring - before the bottlenecks arrive. Both documents are working tools, not presentations: they live in your project management system and are reviewed and updated fortnightly.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Market Analysis, Competitive Positioning, and Channel Mix Strategy",

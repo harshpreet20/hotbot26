@@ -429,7 +429,7 @@ export default function MeetingsPage() {
                           </button>
                         )
                       ) : (
-                        <span className="px-3 py-1.5 text-xs rounded-xl" style={{ color:"#475569", background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.06)" }}>
+                        <span className="px-3 py-1.5 text-xs rounded-xl" style={{ color:"#8391a7", background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.06)" }}>
                           No link
                         </span>
                       )}
@@ -578,7 +578,7 @@ export default function MeetingsPage() {
                           onMouseEnter={e=>(e.currentTarget.style.background="rgba(255,255,255,0.05)")}
                           onMouseLeave={e=>(e.currentTarget.style.background="")}>
                           <span style={{ color:"#e2e8f0", fontWeight:600 }}>{mb.username}</span>
-                          <span style={{ color:"#64748b", marginLeft:8, fontSize:11 }}>{mb.role}</span>
+                          <span style={{ color:"#8a96aa", marginLeft:8, fontSize:11 }}>{mb.role}</span>
                         </div>
                       ))}
                     </div>

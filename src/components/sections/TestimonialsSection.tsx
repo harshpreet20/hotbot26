@@ -15,7 +15,7 @@ const TESTIMONIALS = [
     name: "Priya Kapoor",
     role: "Marketing Head, Oysters",
     quote: "Our events were getting low attendance despite high ad spend. HotBot ran our DJ Zuby campaign and drove 67 event responses at just ₹5.97 per response - half what we'd been paying. The AI chatbot they built now handles 80% of our customer queries.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
     metric: "₹5.97",
     metricLabel: "Cost Per Lead",
   },

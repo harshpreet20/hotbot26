@@ -85,7 +85,7 @@ const SUB_SERVICES = [
 ];
 
 const STATS = [
-  { value: 65, suffix: "%", label: "Avg Conversion Increase", color: "#8b5cf6" },
+  { value: 65, suffix: "%", label: "Avg Conversion Increase", color: "#a78bfa" },
   { value: 40, suffix: "+", label: "Products Designed", color: "#3b82f6" },
   { value: 95, suffix: "%", label: "User Satisfaction Score", color: "#22c55e" },
   { value: 3, suffix: "x", label: "Faster Task Completion", color: "#ec4899" },
@@ -146,7 +146,7 @@ export default function UIUXDesignPage() {
             <div className="p-6 md:p-8">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 {[
-                  { stat: "$100", label: "returned per $1 invested in UX (Forrester Research)", color: "#8b5cf6" },
+                  { stat: "$100", label: "returned per $1 invested in UX (Forrester Research)", color: "#a78bfa" },
                   { stat: "65%", label: "avg conversion increase - HotBot Studios clients", color: "#3b82f6" },
                   { stat: "88%", label: "of users won't return after a bad website experience", color: "#ec4899" },
                   { stat: "3×", label: "faster user task completion after UX redesign", color: "#22c55e" },
@@ -160,7 +160,7 @@ export default function UIUXDesignPage() {
               <p className="text-slate-500 text-xs text-center mb-4 uppercase tracking-wider font-medium">UX Maturity Ladder - Where Does Your Product Sit?</p>
               <div className="space-y-2 max-w-2xl mx-auto">
                 {[
-                  { level: "Level 5: AI-Adaptive UX", desc: "Personalizes in real-time per user behavior", color: "#8b5cf6" },
+                  { level: "Level 5: AI-Adaptive UX", desc: "Personalizes in real-time per user behavior", color: "#a78bfa" },
                   { level: "Level 4: Data-Driven CRO", desc: "A/B tested, measurable conversion optimization", color: "#3b82f6" },
                   { level: "Level 3: Accessible & Inclusive", desc: "WCAG 2.2 AA, mobile-first, keyboard navigation", color: "#06b6d4" },
                   { level: "Level 2: Consistent Design System", desc: "Component library, atomic design, brand tokens", color: "#22c55e" },

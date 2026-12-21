@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "CRM, ERP, and Portal Development with Enterprise-Grade Security",
     body: "Custom CRM development for enterprise clients means building around your specific sales methodology, pipeline stages, custom fields, approval workflows, and reporting requirements - not adapting your process to Salesforce's object model. Custom ERP integration means building the data pipelines and UI layers that surface your ERP data (inventory, production, procurement, financials) to the teams that need it in the format they can act on, without requiring an ERP consultant to run every report. Custom portals - client portals, vendor portals, partner portals, employee self-service portals - give your external stakeholders a branded, permission-controlled interface to the data and workflows they need without the overhead of a human intermediary. Every enterprise system we build includes role-based access control (RBAC) with granular permissions, full audit logging for every data change, and encryption at rest and in transit for all sensitive data.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "SSO, SAML, and Compliance: Meeting Your Organisation's Security Requirements",

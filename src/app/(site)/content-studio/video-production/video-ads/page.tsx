@@ -62,7 +62,7 @@ const CONTENT = [
   {
     heading: "Split-Test Variants: The Creative Testing Framework That Reduces Wasted Spend",
     body: "Running a single version of a video ad without testing alternatives is the most common and most costly mistake in paid media. Even a 0.5% improvement in click-through rate compounds into significantly lower cost-per-lead when multiplied across thousands of impressions per day. HotBot Studios delivers every video ad campaign with a minimum of three hook variants - the same body and CTA, with three different opening three-second hooks: one curiosity-driven, one pain-point-led, and one benefit-forward. These three variants are launched simultaneously in a structured Meta or Google split test, and the winning hook is identified within seven to fourteen days of campaign launch. We also produce 15-second and 30-second edits of every video ad for platform-specific placement requirements, and deliver all cuts in 16:9, 9:16, and 1:1 aspect ratios ready for Media Buyer upload.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Platform-Specific Strategy: Meta vs YouTube vs Google Display",

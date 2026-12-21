@@ -87,7 +87,7 @@ const SUB_SERVICES = [
 ];
 
 const STATS = [
-  { value: 500, suffix: "+", label: "Content Pieces Produced", color: "#8b5cf6" },
+  { value: 500, suffix: "+", label: "Content Pieces Produced", color: "#a78bfa" },
   { value: 40, suffix: "+", label: "Brand Partners", color: "#3b82f6" },
   { value: 300, suffix: "%", label: "Avg Engagement Increase", color: "#ec4899" },
   { value: 48, suffix: "hr", label: "Typical Blog Turnaround", color: "#f59e0b" },
@@ -149,7 +149,7 @@ export default function ContentStudioPage() {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
                 {[
                   { format: "Short-form Video (Reels/TikTok)", metric: "+300%", stat: "avg engagement vs static posts", color: "#ec4899" },
-                  { format: "SEO Blog Articles", metric: "6×", stat: "avg ROI over 12 months", color: "#8b5cf6" },
+                  { format: "SEO Blog Articles", metric: "6×", stat: "avg ROI over 12 months", color: "#a78bfa" },
                   { format: "Email Sequences", metric: "42×", stat: "avg ROI (DMA 2025)", color: "#22c55e" },
                   { format: "Podcast Episodes", metric: "22min", stat: "avg listener engagement time", color: "#3b82f6" },
                   { format: "LinkedIn Long-form", metric: "+180%", stat: "organic reach vs image posts", color: "#f59e0b" },
@@ -196,7 +196,7 @@ export default function ContentStudioPage() {
                 goal: "Educate prospects already researching your category",
                 formats: "Whitepapers, case studies, comparison guides, webinar recordings, email drip sequences",
                 metric: "Lead magnet downloads, email list growth, time on page",
-                color: "#8b5cf6",
+                color: "#a78bfa",
               },
               {
                 stage: "Bottom of Funnel - Conversion",

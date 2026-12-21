@@ -67,7 +67,7 @@ const CONTENT = [
   {
     heading: "Integrations: Inventory, Payments, Shipping, and Marketing Automation",
     body: "A high-performing e-commerce store is a hub of integrations - and the quality of those integrations directly affects operational efficiency and customer experience. HotBot Studios connects your e-commerce platform to the tools your business runs on: inventory management systems (TradeGecko, Linnworks, Cin7) for real-time stock sync across channels; third-party logistics (3PL) providers and shipping carriers (FedEx, UPS, ShipStation) for automated fulfilment and tracking updates; email and SMS marketing platforms (Klaviyo, Postscript) with segmented flows triggered by purchase behaviour; and loyalty and referral programmes (Smile.io, ReferralCandy) integrated natively into the checkout and post-purchase experience. We also build custom Shopify apps for brands that need functionality the app store cannot provide - bespoke product configurators, complex pricing rules, B2B wholesale portals, and multi-location inventory management.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
 ];
 

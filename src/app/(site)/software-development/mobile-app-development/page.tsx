@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "React Native and Flutter: Native Performance from a Single Codebase",
     body: "Building separate native apps for iOS (Swift) and Android (Kotlin) means two codebases, two development teams, two release cycles, and double the maintenance cost. HotBot Studios builds cross-platform mobile apps using React Native and Flutter - frameworks that compile to native code and deliver performance indistinguishable from fully native apps while sharing a single codebase across both platforms. React Native is our default choice for teams with existing JavaScript expertise and applications that integrate heavily with web-based APIs. Flutter is our recommendation for applications requiring pixel-perfect custom UI and the smoothest possible animations. Both frameworks give you one sprint cycle per feature, one QA pass, and one deployment pipeline - typically cutting mobile development costs by 40 to 60 percent compared to building two native apps.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "App Store and Google Play: Submission, Review, and ASO",

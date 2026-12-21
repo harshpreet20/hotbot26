@@ -6,12 +6,12 @@ import { DashboardShell } from "@/components/backdrop/DashboardShell";
 import type { Ticket, TicketStatus } from "@/types/dashboard";
 
 const STATUS_META: Record<TicketStatus, { label: string; color: string }> = {
-  draft:       { label: "Draft",       color: "#64748b" },
+  draft:       { label: "Draft",       color: "#8a96aa" },
   open:        { label: "Open",        color: "#3b82f6" },
   in_progress: { label: "In Progress", color: "#f59e0b" },
-  waiting:     { label: "Waiting",     color: "#8b5cf6" },
+  waiting:     { label: "Waiting",     color: "#a78bfa" },
   resolved:    { label: "Resolved",    color: "#22c55e" },
-  closed:      { label: "Closed",      color: "#475569" },
+  closed:      { label: "Closed",      color: "#8391a7" },
 };
 
 const PRIORITY_COLORS: Record<string, string> = {

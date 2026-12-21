@@ -126,7 +126,7 @@ const faqSchema = {
 const STATS = [
     { value: 200, suffix: "%", label: "Average First-Quarter ROAS Improvement", color: "#f59e0b" },
     { value: 35, suffix: "%", label: "Average CPA Reduction After Audit", color: "#3b82f6" },
-    { value: 4, suffix: " platforms", label: "Google, Meta, LinkedIn, Display", color: "#8b5cf6" },
+    { value: 4, suffix: " platforms", label: "Google, Meta, LinkedIn, Display", color: "#a78bfa" },
     { value: 100, suffix: "%", label: "Revenue-Attributed Reporting", color: "#22c55e" }
 ];
 
@@ -259,7 +259,7 @@ export default function PpcPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Landing page conversion audit and redesign reduces CPA before scaling budget. Quality Score improvements from tighter ad groups reduce average CPC.`}</p>
         </div>
         <div key="E-Commerce Brands" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`E-Commerce Brands`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`E-Commerce Brands`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`ROAS targets are difficult to maintain as CPCs rise and tracking accuracy degrades from iOS privacy changes.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Server-side conversion tracking, first-party data activation, and Meta Conversions API restore signal accuracy. Performance Max campaigns structured with proper asset segmentation to avoid budget waste.`}</p>
         </div>

@@ -92,7 +92,7 @@ const SUB_SERVICES = [
 
 const STATS = [
   { value: 80, suffix: "%", label: "Query Automation Rate", color: "#3b82f6" },
-  { value: 200, suffix: "hrs", label: "Monthly Hours Saved", color: "#8b5cf6" },
+  { value: 200, suffix: "hrs", label: "Monthly Hours Saved", color: "#a78bfa" },
   { value: 15, suffix: "+", label: "Platforms Integrated", color: "#06b6d4" },
   { value: 99, suffix: "%", label: "Uptime Guarantee", color: "#22c55e" },
 ];
@@ -157,7 +157,7 @@ export default function AIAutomationPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 {[
                   { pct: "68%", label: "of US SMBs report AI saves 5+ hours per week", color: "#3b82f6" },
-                  { pct: "3.5×", label: "average ROI on AI automation investment", color: "#8b5cf6" },
+                  { pct: "3.5×", label: "average ROI on AI automation investment", color: "#a78bfa" },
                   { pct: "$2.9T", label: "estimated global productivity gain from AI by 2030 (McKinsey)", color: "#06b6d4" },
                   { pct: "55%", label: "reduction in human error via automated workflows", color: "#22c55e" },
                 ].map((stat, i) => (
@@ -172,7 +172,7 @@ export default function AIAutomationPage() {
               <div className="space-y-3">
                 {[
                   { label: "Lead qualification & AI follow-up", hrs: 60, max: 60, color: "#3b82f6" },
-                  { label: "Customer support (AI chat + voice)", hrs: 55, max: 60, color: "#8b5cf6" },
+                  { label: "Customer support (AI chat + voice)", hrs: 55, max: 60, color: "#a78bfa" },
                   { label: "Data entry & CRM sync (n8n)", hrs: 45, max: 60, color: "#06b6d4" },
                   { label: "Reporting & analytics automation", hrs: 30, max: 60, color: "#22c55e" },
                   { label: "Email & notification workflows", hrs: 20, max: 60, color: "#f59e0b" },
@@ -225,7 +225,7 @@ export default function AIAutomationPage() {
       <section className="relative z-10 px-6 max-w-5xl mx-auto py-10">
         <Reveal>
           <h2 className="text-2xl font-bold text-white text-center mb-6">HotBot Studios AI Automation vs. Traditional Alternatives</h2>
-          <div className="overflow-x-auto rounded-2xl" style={{ border: "1px solid rgba(255,255,255,0.08)" }}>
+          <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto rounded-2xl" style={{ border: "1px solid rgba(255,255,255,0.08)" }}>
             <table className="w-full text-sm">
               <thead>
                 <tr style={{ background: "rgba(59,130,246,0.08)" }}>
@@ -277,7 +277,7 @@ export default function AIAutomationPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
           {[
             { icon: "🤖", title: "Custom AI Agent", desc: "An autonomous agent (built on GPT-4o, Claude 3, or Gemini) that researches, decides, and acts - handling complex multi-step tasks without human intervention. Ideal for sales ops, customer support, and research.", color: "#3b82f6" },
-            { icon: "🔄", title: "Custom Workflow Automation", desc: "Map any business process - from lead nurturing to invoice processing - and we automate it end-to-end across your entire tool stack via n8n, Zapier, or custom API integrations.", color: "#8b5cf6" },
+            { icon: "🔄", title: "Custom Workflow Automation", desc: "Map any business process - from lead nurturing to invoice processing - and we automate it end-to-end across your entire tool stack via n8n, Zapier, or custom API integrations.", color: "#a78bfa" },
             { icon: "🧠", title: "Custom LLM Application", desc: "A private GPT or Claude app trained on your own data. Internal knowledge bases, industry-specific AI assistants, or customer-facing AI products - fine-tuned and RAG-powered.", color: "#06b6d4" },
           ].map((item, i) => (
             <Reveal key={i} delay={i * 0.1}>

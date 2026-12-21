@@ -100,7 +100,7 @@ export default function PortalFilesPage() {
           <h1 style={{ margin:"0 0 4px", fontSize:22, fontWeight:700, color:"#f1f5f9", letterSpacing:"-0.2px" }}>
             Shared Drive
           </h1>
-          <p style={{ margin:0, fontSize:13, color:"#64748b" }}>
+          <p style={{ margin:0, fontSize:13, color:"#8a96aa" }}>
             Files and assets shared with you — and your uploads
           </p>
         </div>
@@ -148,14 +148,14 @@ export default function PortalFilesPage() {
       </div>
 
       {loading ? (
-        <div style={{ display:"flex", alignItems:"center", justifyContent:"center", height:200, color:"#475569", fontSize:14 }}>
+        <div style={{ display:"flex", alignItems:"center", justifyContent:"center", height:200, color:"#8391a7", fontSize:14 }}>
           Loading files…
         </div>
       ) : filtered.length === 0 ? (
         <div style={{ ...CARD, textAlign:"center", padding:"48px 24px" }}>
           <div style={{ fontSize:40, marginBottom:12 }}>📂</div>
           <p style={{ color:"#94a3b8", fontWeight:500, margin:0 }}>No files yet</p>
-          <p style={{ color:"#475569", fontSize:13, marginTop:4 }}>
+          <p style={{ color:"#8391a7", fontSize:13, marginTop:4 }}>
             Files shared by your account manager will appear here. You can also upload your own assets.
           </p>
         </div>
@@ -170,7 +170,7 @@ export default function PortalFilesPage() {
                     <p style={{ margin:0, color:"#e2e8f0", fontSize:13, fontWeight:500, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }} title={f.fileName}>
                       {f.fileName}
                     </p>
-                    <p style={{ margin:"2px 0 0", color:"#475569", fontSize:11 }}>{formatBytes(f.fileSize)}</p>
+                    <p style={{ margin:"2px 0 0", color:"#8391a7", fontSize:11 }}>{formatBytes(f.fileSize)}</p>
                   </div>
                 </div>
                 {f.category && (
@@ -178,7 +178,7 @@ export default function PortalFilesPage() {
                     {f.category}
                   </span>
                 )}
-                <div style={{ fontSize:11, color:"#475569" }}>
+                <div style={{ fontSize:11, color:"#8391a7" }}>
                   <div>{f.uploadedByType === "admin" ? "Shared by team" : `Uploaded by you`}</div>
                   <div>{new Date(f.createdAt).toLocaleDateString()}</div>
                 </div>
@@ -190,7 +190,7 @@ export default function PortalFilesPage() {
                 </a>
                 {f.uploadedByType === "client" && (
                   <button onClick={() => handleDelete(f.id)}
-                    style={{ flex:1, textAlign:"center", padding:"10px 0", fontSize:12, fontWeight:500, color:"#64748b", background:"none", border:"none", borderLeft:"1px solid rgba(255,255,255,0.05)", cursor:"pointer" }}
+                    style={{ flex:1, textAlign:"center", padding:"10px 0", fontSize:12, fontWeight:500, color:"#8a96aa", background:"none", border:"none", borderLeft:"1px solid rgba(255,255,255,0.05)", cursor:"pointer" }}
                     onMouseEnter={e=>{(e.currentTarget as HTMLElement).style.color="#f87171";}}
                     onMouseLeave={e=>{(e.currentTarget as HTMLElement).style.color="#64748b";}}>
                     Delete

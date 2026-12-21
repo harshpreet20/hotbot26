@@ -62,7 +62,7 @@ const CONTENT = [
   {
     heading: "Case Study Videos: Structure That Tells a Business Story",
     body: "A case study video goes deeper than a testimonial - it walks through the challenge, the solution, and the measurable outcome in a format that resonates with B2B decision makers at the evaluation stage. HotBot Studios structures case study videos in three acts: the problem your customer faced before working with you (told in their own words), the specific ways your product or service addressed that problem, and the concrete business results - revenue growth, cost savings, time saved, or customer retention improvements - with specific numbers wherever possible. This structure mirrors the way B2B buyers think about ROI and directly answers the question that every procurement decision comes down to: has this worked for a business like ours? A strong case study video reduces the length of your sales cycle by giving prospects the evidence they need to build internal consensus.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Distribution: Where Testimonial Videos Perform Best",

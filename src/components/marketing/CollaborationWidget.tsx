@@ -2,7 +2,7 @@ import { Reveal } from "@/components/shared/Reveal";
 
 const CURSORS = [
   { name: "Zaveri", color: "#06b6d4", top: "22%", left: "34%", cls: "animate-cursor-1" },
-  { name: "Cohen",  color: "#8b5cf6", top: "46%", left: "54%", cls: "animate-cursor-2" },
+  { name: "Cohen",  color: "#a78bfa", top: "46%", left: "54%", cls: "animate-cursor-2" },
   { name: "Singh",  color: "#22c55e", top: "32%", left: "63%", cls: "animate-cursor-3" },
   { name: "Johnson",color: "#f59e0b", top: "60%", left: "39%", cls: "animate-cursor-4" },
   { name: "Evans",  color: "#ec4899", top: "38%", left: "71%", cls: "animate-cursor-5" },

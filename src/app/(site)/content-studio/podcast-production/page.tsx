@@ -89,7 +89,7 @@ const SUB_SERVICES = [
 
 const STATS = [
   { value: 22, suffix: "min", label: "Avg Listener Engagement Time", color: "#3b82f6" },
-  { value: 504, suffix: "M+", label: "Podcast Listeners Worldwide (2026)", color: "#8b5cf6" },
+  { value: 504, suffix: "M+", label: "Podcast Listeners Worldwide (2026)", color: "#a78bfa" },
   { value: 72, suffix: "hr", label: "Episode Delivery Post-Recording", color: "#f59e0b" },
   { value: 80, suffix: "%", label: "Listeners Complete Full Episode", color: "#22c55e" },
 ];
@@ -151,7 +151,7 @@ export default function PodcastProductionPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 {[
                   { pct: "504M+", label: "podcast listeners worldwide in 2026 - a 25% increase from 2023", color: "#3b82f6" },
-                  { pct: "80%", label: "of listeners complete the full episode - highest engagement of any content", color: "#8b5cf6" },
+                  { pct: "80%", label: "of listeners complete the full episode - highest engagement of any content", color: "#a78bfa" },
                   { pct: "22min", label: "average listener engagement per episode vs 2min for social content", color: "#06b6d4" },
                   { pct: "54%", label: "of podcast listeners are more likely to buy from brands they hear advertised", color: "#22c55e" },
                 ].map((stat, i) => (
@@ -168,7 +168,7 @@ export default function PodcastProductionPage() {
                 {[
                   { asset: "Full Episode", platform: "Spotify / Apple", icon: "🎙️", color: "#3b82f6" },
                   { asset: "Video Episode", platform: "YouTube", icon: "▶️", color: "#ec4899" },
-                  { asset: "3–5 Audiograms", platform: "Instagram / TikTok", icon: "📱", color: "#8b5cf6" },
+                  { asset: "3–5 Audiograms", platform: "Instagram / TikTok", icon: "📱", color: "#a78bfa" },
                   { asset: "Blog Article", platform: "SEO / Website", icon: "📝", color: "#22c55e" },
                   { asset: "Email Feature", platform: "Newsletter", icon: "📧", color: "#f59e0b" },
                 ].map((item, i) => (
@@ -197,7 +197,7 @@ export default function PodcastProductionPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {[
             { icon: "🎤", title: "Interview / Guest Show", goal: "Audience growth & authority", desc: "Bring on industry experts and thought leaders as guests. Their audiences discover your show, growing your listener base and positioning you as a connector and authority in your category.", color: "#3b82f6" },
-            { icon: "🧠", title: "Solo Expert Show", goal: "Personal brand & lead gen", desc: "Founders and executives sharing direct expertise and insights. Highest trust format - listeners form a one-to-one relationship with the host. Ideal for consultants, SaaS founders, and B2B executives.", color: "#8b5cf6" },
+            { icon: "🧠", title: "Solo Expert Show", goal: "Personal brand & lead gen", desc: "Founders and executives sharing direct expertise and insights. Highest trust format - listeners form a one-to-one relationship with the host. Ideal for consultants, SaaS founders, and B2B executives.", color: "#a78bfa" },
             { icon: "🗣️", title: "Roundtable / Panel", goal: "Community & thought leadership", desc: "Multiple hosts or recurring guests debating industry topics. Creates a sense of community around your brand and generates strong social media clips from natural, unscripted discussion.", color: "#ec4899" },
             { icon: "📖", title: "Narrative / Storytelling", goal: "Brand awareness & PR", desc: "Serialised documentary-style content that tells your brand's origin story, customer success stories, or industry evolution. High production value - attracts media coverage and awards.", color: "#22c55e" },
           ].map((item, i) => (

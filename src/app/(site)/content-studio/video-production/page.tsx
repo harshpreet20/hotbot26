@@ -89,7 +89,7 @@ const SUB_SERVICES = [
 
 const STATS = [
   { value: 2.1, suffix: "×", label: "Higher CTR vs Static Ads", color: "#ec4899" },
-  { value: 86, suffix: "%", label: "Buyers Want More Brand Video", color: "#8b5cf6" },
+  { value: 86, suffix: "%", label: "Buyers Want More Brand Video", color: "#a78bfa" },
   { value: 300, suffix: "+", label: "Videos Produced", color: "#3b82f6" },
   { value: 48, suffix: "hr", label: "Rush Reel Turnaround", color: "#f59e0b" },
 ];
@@ -152,7 +152,7 @@ export default function VideoProductionPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 {[
                   { pct: "2.1×", label: "higher CTR on video ads vs static image ads (Google, 2025)", color: "#ec4899" },
-                  { pct: "86%", label: "of buyers want to see more video from brands they consider", color: "#8b5cf6" },
+                  { pct: "86%", label: "of buyers want to see more video from brands they consider", color: "#a78bfa" },
                   { pct: "300%", label: "more organic engagement for Reels vs static posts (Meta, 2025)", color: "#3b82f6" },
                   { pct: "89%", label: "of marketers say video gives positive ROI (Wyzowl 2025)", color: "#22c55e" },
                 ].map((stat, i) => (
@@ -167,7 +167,7 @@ export default function VideoProductionPage() {
               <div className="space-y-3">
                 {[
                   { label: "Customer testimonial video", lift: 95, max: 100, color: "#ec4899" },
-                  { label: "Product explainer video", lift: 80, max: 100, color: "#8b5cf6" },
+                  { label: "Product explainer video", lift: 80, max: 100, color: "#a78bfa" },
                   { label: "Instagram Reels / TikTok", lift: 70, max: 100, color: "#3b82f6" },
                   { label: "Brand film (awareness)", lift: 55, max: 100, color: "#06b6d4" },
                   { label: "YouTube pre-roll ad", lift: 45, max: 100, color: "#f59e0b" },
@@ -188,7 +188,7 @@ export default function VideoProductionPage() {
               <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
                 {[
                   { format: "Short-Form (≤60s)", platforms: ["Instagram Reels", "TikTok", "YouTube Shorts"], best: "Awareness & reach", color: "#ec4899" },
-                  { format: "Mid-Form (1–5min)", platforms: ["YouTube", "LinkedIn Video", "Website embed"], best: "Consideration & education", color: "#8b5cf6" },
+                  { format: "Mid-Form (1–5min)", platforms: ["YouTube", "LinkedIn Video", "Website embed"], best: "Consideration & education", color: "#a78bfa" },
                   { format: "Long-Form (5min+)", platforms: ["YouTube Series", "Webinars", "Podcast video"], best: "Authority & retention", color: "#3b82f6" },
                 ].map((col, i) => (
                   <div key={i} className="p-4 rounded-2xl" style={{ background: `${col.color}08`, border: `1px solid ${col.color}20` }}>
@@ -219,7 +219,7 @@ export default function VideoProductionPage() {
       <section className="relative z-10 px-6 max-w-5xl mx-auto py-10">
         <Reveal>
           <h2 className="text-2xl font-bold text-white text-center mb-6">Video Package Comparison</h2>
-          <div className="overflow-x-auto rounded-2xl" style={{ border: "1px solid rgba(255,255,255,0.08)" }}>
+          <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto rounded-2xl" style={{ border: "1px solid rgba(255,255,255,0.08)" }}>
             <table className="w-full text-sm">
               <thead>
                 <tr style={{ background: "rgba(236,72,153,0.08)" }}>
@@ -262,7 +262,7 @@ export default function VideoProductionPage() {
             { icon: "🏆", title: "Testimonial Videos", goal: "Build trust at purchase decision", why: "89% of buyers say customer testimonials are the most influential content at the final buying stage. We film, direct, and edit testimonials that feel authentic, not scripted.", color: "#22c55e" },
             { icon: "📦", title: "Product Demo Videos", goal: "Show don't tell", why: "Buyers who watch a product video are 85% more likely to purchase. We create demos that address objections, highlight differentiators, and drive free trial sign-ups.", color: "#3b82f6" },
             { icon: "🎬", title: "Brand Films", goal: "Establish identity & trust at scale", why: "Brand films live on your homepage, run as YouTube pre-roll, and anchor your About page - giving every new visitor a reason to believe in what you do.", color: "#ec4899" },
-            { icon: "📱", title: "Social-Native Reels", goal: "Grow organic reach algorithmically", why: "Instagram and TikTok reward native vertical video with disproportionate reach. Our Reels are built for the first 3 seconds - the hook that determines whether viewers stop or scroll.", color: "#8b5cf6" },
+            { icon: "📱", title: "Social-Native Reels", goal: "Grow organic reach algorithmically", why: "Instagram and TikTok reward native vertical video with disproportionate reach. Our Reels are built for the first 3 seconds - the hook that determines whether viewers stop or scroll.", color: "#a78bfa" },
           ].map((item, i) => (
             <Reveal key={i} delay={i * 0.08}>
               <GlassCard className="p-6 h-full" hover>

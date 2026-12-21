@@ -62,7 +62,7 @@ const CONTENT = [
   {
     heading: "Coverage in Major Publications: Forbes, Business Insider, and Trade Press",
     body: "The publications where digital PR backlinks carry the most SEO weight are also the publications where editorial standards are the highest - which is exactly why the links are so valuable. HotBot Studios has established contributor relationships and editorial contacts at major national publications (Forbes, Business Insider, Entrepreneur, Inc., Fast Company), high-DA news aggregators (MSN, Yahoo News, AP News), and the leading trade publications in over 20 industry verticals. These relationships were built through consistently delivering accurate, well-sourced, genuinely interesting stories - which means our pitches get prioritised and our clients get covered in publications that would ignore a cold outreach email from most agencies. Every campaign we run produces a detailed coverage report showing publication name, URL, Domain Authority, estimated monthly traffic, anchor text, and the SEO value of each link based on current keyword difficulty for your target terms.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Measuring the SEO Impact: Rankings, Traffic, and Domain Authority Growth",

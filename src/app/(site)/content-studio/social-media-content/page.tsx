@@ -89,7 +89,7 @@ const SUB_SERVICES = [
 
 const STATS = [
   { value: 300, suffix: "%", label: "Avg Engagement Increase", color: "#ec4899" },
-  { value: 20, suffix: "+", label: "Posts Produced Per Month", color: "#8b5cf6" },
+  { value: 20, suffix: "+", label: "Posts Produced Per Month", color: "#a78bfa" },
   { value: 4, suffix: "×", label: "More Reach with Native Video vs Static", color: "#3b82f6" },
   { value: 40, suffix: "+", label: "Brand Accounts Managed", color: "#f59e0b" },
 ];
@@ -167,7 +167,7 @@ export default function SocialMediaContentPage() {
                     stat: "+180% organic reach for personal vs company posts",
                   },
                   {
-                    platform: "YouTube", color: "#8b5cf6", icon: "▶️",
+                    platform: "YouTube", color: "#a78bfa", icon: "▶️",
                     signals: ["Click-through rate on thumbnails", "Average view duration", "Session start rate (Shorts)", "Subscriber notification engagement"],
                     stat: "Shorts generate 3× subscriber growth rate vs long-form alone",
                   },
@@ -197,7 +197,7 @@ export default function SocialMediaContentPage() {
                   { label: "Instagram Reels (native, trend-aware)", rate: 8.5, max: 10, color: "#ec4899" },
                   { label: "TikTok (FYP-optimised, trending audio)", rate: 7.8, max: 10, color: "#06b6d4" },
                   { label: "LinkedIn carousels (personal profile)", rate: 6.2, max: 10, color: "#3b82f6" },
-                  { label: "YouTube Shorts", rate: 5.5, max: 10, color: "#8b5cf6" },
+                  { label: "YouTube Shorts", rate: 5.5, max: 10, color: "#a78bfa" },
                   { label: "Static Instagram feed posts", rate: 2.1, max: 10, color: "#f59e0b" },
                 ].map((row, i) => (
                   <div key={i} className="flex items-center gap-3">

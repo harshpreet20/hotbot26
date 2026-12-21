@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "Information Architecture: The Navigation Structure Users Actually Find Intuitive",
     body: "Information architecture (IA) is the practice of organising the content, features, and navigation of a product in a structure that matches users' mental models - the way they naturally think about the problem your product solves. Good IA is invisible: users find what they need without consciously thinking about how they navigated there. Bad IA is immediately apparent: users ask where things are, navigation labels require explanations, and users cannot predict which section of the product contains the feature they need. HotBot Studios develops information architecture through card sorting (having representative users group and label features) and tree testing (having users navigate a navigation-only prototype to find specific items) - empirical methods that produce IA decisions based on how your specific users think, not how your team assumes they think. The output is a site map or app structure that has been tested and validated before a single wireframe screen is drawn.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Low to High Fidelity: From Concept to Development-Ready Wireframes",

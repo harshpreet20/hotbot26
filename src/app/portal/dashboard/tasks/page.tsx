@@ -65,7 +65,7 @@ export default function PortalTasksPage() {
         <h1 style={{ margin: "0 0 4px", fontSize: 22, fontWeight: 700, color: "#f1f5f9", letterSpacing: "-0.2px" }}>
           Project Tasks
         </h1>
-        <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>
+        <p style={{ margin: 0, fontSize: 13, color: "#8a96aa" }}>
           {tasks.length} task{tasks.length !== 1 ? "s" : ""} total
         </p>
       </div>
@@ -98,7 +98,7 @@ export default function PortalTasksPage() {
 
       {/* Content */}
       {loading ? (
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: 200, color: "#475569", fontSize: 14 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: 200, color: "#8391a7", fontSize: 14 }}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style={{ animation: "spin 1s linear infinite", marginRight: 10 }}>
             <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.1)" strokeWidth="3" />
             <path d="M12 2a10 10 0 0 1 10 10" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
@@ -107,7 +107,7 @@ export default function PortalTasksPage() {
         </div>
       ) : filtered.length === 0 ? (
         <div style={{ textAlign: "center", padding: "60px 20px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 24 }}>
-          <p style={{ color: "#475569", fontSize: 14, margin: 0 }}>
+          <p style={{ color: "#8391a7", fontSize: 14, margin: 0 }}>
             {filter === "all" ? "No project tasks yet." : `No ${filter.replace(/_/g, " ")} tasks.`}
           </p>
         </div>
@@ -135,7 +135,7 @@ export default function PortalTasksPage() {
                       {task.title}
                     </div>
                     {task.description && (
-                      <div style={{ fontSize: 13, color: "#64748b", marginBottom: 8, lineHeight: 1.5 }}>
+                      <div style={{ fontSize: 13, color: "#8a96aa", marginBottom: 8, lineHeight: 1.5 }}>
                         {task.description}
                       </div>
                     )}
@@ -146,7 +146,7 @@ export default function PortalTasksPage() {
                       </span>
                       {/* Linked entity */}
                       {task.linkedEntityLabel && (
-                        <span style={{ fontSize: 12, color: "#475569" }}>
+                        <span style={{ fontSize: 12, color: "#8391a7" }}>
                           · {task.linkedEntityType && `${task.linkedEntityType}: `}{task.linkedEntityLabel}
                         </span>
                       )}

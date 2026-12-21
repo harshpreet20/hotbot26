@@ -186,9 +186,9 @@ export function EntityEmailHistory({ entityType, entityId, role }: Props) {
       {/* Body */}
       <div style={{ padding: "8px 0" }}>
         {loading ? (
-          <p style={{ color: "#475569", fontSize: 12, padding: "12px 16px", margin: 0 }}>Loading…</p>
+          <p style={{ color: "#8391a7", fontSize: 12, padding: "12px 16px", margin: 0 }}>Loading…</p>
         ) : logs.length === 0 ? (
-          <p style={{ color: "#334155", fontSize: 12, padding: "12px 16px", margin: 0 }}>No emails sent yet.</p>
+          <p style={{ color: "#7c8aa0", fontSize: 12, padding: "12px 16px", margin: 0 }}>No emails sent yet.</p>
         ) : (
           logs.map((log) => {
             const isOpen       = expanded === log.id;
@@ -274,13 +274,13 @@ export function EntityEmailHistory({ entityType, entityId, role }: Props) {
                   )}
 
                   {/* Sent at */}
-                  <span style={{ fontSize: 11, color: "#475569", whiteSpace: "nowrap", flexShrink: 0 }}>
+                  <span style={{ fontSize: 11, color: "#8391a7", whiteSpace: "nowrap", flexShrink: 0 }}>
                     {fmtTs(log.sent_at ?? log.created_at)}
                   </span>
 
                   {/* Last opened */}
                   {log.last_opened_at && (
-                    <span style={{ fontSize: 10, color: "#334155", whiteSpace: "nowrap", flexShrink: 0 }}>
+                    <span style={{ fontSize: 10, color: "#7c8aa0", whiteSpace: "nowrap", flexShrink: 0 }}>
                       Last opened: {fmtTs(log.last_opened_at)}
                     </span>
                   )}
@@ -302,12 +302,12 @@ export function EntityEmailHistory({ entityType, entityId, role }: Props) {
                           Opens {log.open_count > 0 ? `(${log.open_count}×)` : ""}
                         </p>
                         {log.open_count === 0 ? (
-                          <p style={{ color: "#334155", fontSize: 11, margin: 0 }}>Not opened yet</p>
+                          <p style={{ color: "#7c8aa0", fontSize: 11, margin: 0 }}>Not opened yet</p>
                         ) : (
                           <div style={{ maxHeight: 100, overflowY: "auto" }}>
                             {(log.open_history ?? []).map((ts, i) => (
                               <div key={i} style={{ display: "flex", justifyContent: "space-between", marginBottom: 3 }}>
-                                <span style={{ color: "#64748b", fontSize: 10 }}>#{i + 1}</span>
+                                <span style={{ color: "#8a96aa", fontSize: 10 }}>#{i + 1}</span>
                                 <span style={{ color: "#a78bfa", fontSize: 10, fontFamily: "monospace" }}>{fmtShort(ts)}</span>
                               </div>
                             ))}
@@ -321,12 +321,12 @@ export function EntityEmailHistory({ entityType, entityId, role }: Props) {
                           Clicks {log.click_count > 0 ? `(${log.click_count}×)` : ""}
                         </p>
                         {log.click_count === 0 ? (
-                          <p style={{ color: "#334155", fontSize: 11, margin: 0 }}>No clicks yet</p>
+                          <p style={{ color: "#7c8aa0", fontSize: 11, margin: 0 }}>No clicks yet</p>
                         ) : (
                           <div style={{ maxHeight: 100, overflowY: "auto" }}>
                             {(log.click_history ?? []).map((ev, i) => (
                               <div key={i} style={{ marginBottom: 4 }}>
-                                <div style={{ color: "#64748b", fontSize: 9 }}>{fmtShort(ev.at)}</div>
+                                <div style={{ color: "#8a96aa", fontSize: 9 }}>{fmtShort(ev.at)}</div>
                                 <div style={{ color: "#818cf8", fontSize: 10, wordBreak: "break-all" }} title={ev.url}>
                                   {shortUrl(ev.url)}
                                 </div>
@@ -339,17 +339,17 @@ export function EntityEmailHistory({ entityType, entityId, role }: Props) {
 
                     {/* Footer: meta + delete */}
                     <div style={{ marginTop: 10, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.04)", display: "flex", alignItems: "center", flexWrap: "wrap", gap: "3px 16px" }}>
-                      <span style={{ fontSize: 10, color: "#334155" }}>
-                        ID: <span style={{ fontFamily: "monospace", color: "#475569" }}>{log.id}</span>
+                      <span style={{ fontSize: 10, color: "#7c8aa0" }}>
+                        ID: <span style={{ fontFamily: "monospace", color: "#8391a7" }}>{log.id}</span>
                       </span>
                       {log.resend_id && (
-                        <span style={{ fontSize: 10, color: "#334155" }}>
-                          Resend: <span style={{ fontFamily: "monospace", color: "#475569" }}>{log.resend_id}</span>
+                        <span style={{ fontSize: 10, color: "#7c8aa0" }}>
+                          Resend: <span style={{ fontFamily: "monospace", color: "#8391a7" }}>{log.resend_id}</span>
                         </span>
                       )}
                       {log.last_event && (
-                        <span style={{ fontSize: 10, color: "#334155" }}>
-                          Event: <span style={{ color: "#475569" }}>{log.last_event}</span>
+                        <span style={{ fontSize: 10, color: "#7c8aa0" }}>
+                          Event: <span style={{ color: "#8391a7" }}>{log.last_event}</span>
                         </span>
                       )}
 

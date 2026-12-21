@@ -62,7 +62,7 @@ const CONTENT = [
   {
     heading: "Our End-to-End YouTube Series Production Process",
     body: "The HotBot YouTube series production process begins with a channel audit and keyword research sprint - identifying the ten to fifteen highest-volume, lowest-competition search queries in your category that a well-produced video could rank for within 90 days. From that research, we develop a 12-episode series brief with titles, descriptions, scripting outlines, and thumbnail concepts for each episode. Production cycles in monthly batches: we film two or three episodes per shoot day, edit to a consistent format with branded intro, outro, lower-thirds, and chapter markers, and deliver completed episodes with SEO-optimised titles, descriptions, tags, and thumbnail files. Each episode is also delivered in a short-form edit suitable for YouTube Shorts to maximise cross-platform reach from a single shoot.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Building a Subscriber Base That Converts to Revenue",

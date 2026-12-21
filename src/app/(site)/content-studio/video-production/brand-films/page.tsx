@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "How HotBot Studios Produces Brand Films",
     body: "Our process begins with a deep creative brief - we need to understand your audience, your differentiator, and the single feeling you want a viewer to walk away with. From that brief, our creative team develops a script, a storyboard, and a shot list before a single camera is unpacked. On shoot day, our crew arrives with 4K cinema cameras, professional lighting rigs, directional and lavalier audio capture, and a director who has worked with your team in advance to make sure every interview and b-roll moment lands authentically. Post-production includes a professional edit, two rounds of revisions, colour grading to match your brand palette, bespoke or licensed music scoring, sound design, and final delivery in all required formats - 16:9 for YouTube and website embed, 1:1 for social feed, 9:16 for Instagram Stories.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Where Your Brand Film Lives and How It Performs",

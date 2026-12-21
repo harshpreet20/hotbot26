@@ -125,7 +125,7 @@ const faqSchema = {
 
 const STATS = [
     { value: 87, suffix: "%", label: "of data-driven companies outperform their peers (McKinsey Global Institute)", color: "#3b82f6" },
-    { value: 4, suffix: "×", label: "faster decision-making when executives have real-time data vs. weekly reports", color: "#8b5cf6" },
+    { value: 4, suffix: "×", label: "faster decision-making when executives have real-time data vs. weekly reports", color: "#a78bfa" },
     { value: 30, suffix: "%", label: "average revenue improvement from acting on predictive churn signals (Bain & Company)", color: "#06b6d4" },
     { value: 6, suffix: "wk", label: "average time from data audit to live unified BI dashboard", color: "#f59e0b" }
 ];
@@ -254,7 +254,7 @@ export default function AiAnalyticsPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Unified BigQuery data warehouse feeding a real-time Looker Studio dashboard with revenue forecasts and channel attribution, board-ready in 30 seconds`}</p>
         </div>
         <div key="SaaS Companies" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`SaaS Companies`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`SaaS Companies`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Churn is rising but nobody can identify which cohorts are at risk until it's too late to act`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`ML churn prediction model scoring every customer weekly, at-risk accounts flagged in HubSpot for proactive success outreach 60 days before churn`}</p>
         </div>

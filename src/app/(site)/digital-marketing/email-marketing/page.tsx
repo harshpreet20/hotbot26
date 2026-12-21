@@ -123,7 +123,7 @@ const faqSchema = {
 const STATS = [
     { value: 36, suffix: "\$", label: "Average Return Per \$1 of Email Spend", color: "#22c55e" },
     { value: 35, suffix: "%+", label: "Target Open Rate on Managed Lists", color: "#3b82f6" },
-    { value: 95, suffix: "%+", label: "Inbox Delivery Rate Standard", color: "#8b5cf6" },
+    { value: 95, suffix: "%+", label: "Inbox Delivery Rate Standard", color: "#a78bfa" },
     { value: 8, suffix: " weeks", label: "Full Automation Stack Live Timeline", color: "#f59e0b" }
 ];
 
@@ -256,7 +256,7 @@ export default function EmailMarketingPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Post-purchase sequence with product education, related product recommendation (day 7 and day 21), and loyalty offer (day 45). Winback sequence at 90-day inactivity with progressive discount offer. Average 20 to 30% repeat purchase rate improvement.`}</p>
         </div>
         <div key="Professional Services Firms" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`Professional Services Firms`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`Professional Services Firms`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Long sales cycles mean leads go cold between initial inquiry and decision, no structured nurture program keeps them warm.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Inquiry response sequence with case study delivery, thought leadership content drip, and soft CTA check-in at day 14 and day 30. Behavioral triggers detect re-engagement (email opens, website return visits) and alert sales for follow-up.`}</p>
         </div>

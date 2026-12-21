@@ -52,7 +52,7 @@ const CONTENT = [
   {
     heading: "The Most Expensive Mistake in Product Design Is Building the Wrong Thing Beautifully",
     body: "Design teams can produce pixel-perfect interfaces that fail to retain users because the feature hierarchy does not match actual user priorities, the navigation assumes a mental model users do not hold, or the onboarding flow asks for information at a stage where users are not ready to provide it. These problems are not visible to the team that built the product because they are too close to it - they know the intended logic, so the interface feels intuitive to them in a way it never will to a first-time user. UX research exists to close this gap: to replace the team's assumptions about user behaviour with direct evidence from the people who will actually use the product. The return on a well-conducted research project is consistently positive - a two-week usability testing sprint that costs $8,000 to $15,000 routinely prevents a three-month development cycle building a feature that users would not adopt. HotBot Studios conducts the research that makes your design decisions defensible.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Qualitative Research: User Interviews, Contextual Inquiry, and Jobs-to-Be-Done",

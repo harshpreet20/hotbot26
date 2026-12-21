@@ -122,7 +122,7 @@ const faqSchema = {
 };
 
 const STATS = [
-    { value: 24, suffix: "hr", label: "Scan Frequency", color: "#8b5cf6" },
+    { value: 24, suffix: "hr", label: "Scan Frequency", color: "#a78bfa" },
     { value: 80, suffix: "%", label: "Reduction in Manual SEO Audit Time", color: "#3b82f6" },
     { value: 5, suffix: " sites", label: "Competitor Domains Tracked Simultaneously", color: "#06b6d4" },
     { value: 10, suffix: " actions", label: "Weekly Priority Recommendations Delivered", color: "#22c55e" }
@@ -245,7 +245,7 @@ export default function WebsiteKeywordAssistantPage() {
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div key="B2B SaaS Companies" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2" style={{ color: "#8b5cf6" }}>{String.raw`B2B SaaS Companies`}</h3>
+          <h3 className="font-semibold mb-2" style={{ color: "#a78bfa" }}>{String.raw`B2B SaaS Companies`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Organic search is a primary acquisition channel but internal teams lack time for weekly SEO audits across a growing content library.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Daily scans surface the highest-impact keyword gaps and declining pages. Engineering and marketing teams receive a single prioritized list each week rather than managing SEO tools manually.`}</p>
         </div>

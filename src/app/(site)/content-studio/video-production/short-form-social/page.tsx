@@ -62,7 +62,7 @@ const CONTENT = [
   {
     heading: "Batch Production: More Content, Less Disruption to Your Team",
     body: "Posting consistently on Reels and TikTok - three to five times per week - is the minimum cadence required to grow organic reach meaningfully. Most brands fail at short-form not because of ideas but because of production throughput: filming one video at a time is unsustainable. HotBot Studios solves this with batch production: a single half-day or full-day shoot generates eight to sixteen pieces of content in one session, giving you two to four weeks of content ready to schedule and publish. We script every piece in advance, plan outfits and locations for visual variety, and deliver all content captioned, audio-synced, formatted for 9:16, and ready to upload directly to TikTok, Instagram, and YouTube Shorts with zero additional editing required from your team.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Platform Optimisation That Goes Beyond the Video Itself",

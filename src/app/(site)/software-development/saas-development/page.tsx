@@ -52,7 +52,7 @@ const CONTENT = [
   {
     heading: "What Makes SaaS Development Different - and Why It Demands a Specialist",
     body: "Building a SaaS product is not the same as building a custom web application for a single organisation. SaaS platforms must serve thousands of customers from a shared infrastructure - which introduces architectural challenges that generic web development agencies are not equipped to handle: multi-tenancy (keeping each customer's data isolated and secure within a shared database), subscription lifecycle management (trials, upgrades, downgrades, dunning, cancellations), usage-based metering, scalable background job processing, and webhook delivery infrastructure for customer integrations. Get these wrong in the early architecture and you face a painful, expensive rewrite at the worst possible moment - just as your product is gaining traction. HotBot Studios has built multi-tenant SaaS products from scratch and has the architectural playbooks that prevent these problems before they happen.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "The Technical Foundation: Multi-Tenancy, Stripe, and Auth",

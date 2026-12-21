@@ -26,7 +26,7 @@ const ENTITY_META: Record<LinkedEntityType, { label: string; icon: string; color
 };
 
 const PRIORITY_META: Record<TaskPriority, { label: string; color: string }> = {
-  low:    { label: "Low",    color: "#64748b" },
+  low:    { label: "Low",    color: "#8a96aa" },
   medium: { label: "Medium", color: "#3b82f6" },
   high:   { label: "High",   color: "#f59e0b" },
   urgent: { label: "Urgent", color: "#ef4444" },
@@ -36,7 +36,7 @@ const STATUS_META: Record<TaskStatus, { label: string; color: string }> = {
   open:        { label: "Open",        color: "#3b82f6" },
   in_progress: { label: "In Progress", color: "#f59e0b" },
   done:        { label: "Done",        color: "#22c55e" },
-  cancelled:   { label: "Cancelled",   color: "#475569" },
+  cancelled:   { label: "Cancelled",   color: "#8391a7" },
 };
 
 // ── entity search result shape ────────────────────────────────────────────────

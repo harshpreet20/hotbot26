@@ -141,10 +141,11 @@ export default function NewPostPage() {
 
       <div className="flex flex-1 min-h-0">
         {/* Main editor */}
-        <main className="flex-1 p-6 min-w-0 space-y-5 overflow-y-auto">
+        <main id="main-content" tabIndex={-1} className="flex-1 p-6 min-w-0 space-y-5 overflow-y-auto focus:outline-none">
           {error && <p className="text-red-400 text-sm">{error}</p>}
 
           <textarea
+            aria-label="Post title"
             rows={2}
             className="w-full px-0 py-2 bg-transparent text-2xl font-bold text-white outline-none resize-none placeholder:text-slate-600 border-b"
             style={{ borderColor: "rgba(255,255,255,0.06)" }}
@@ -155,7 +156,7 @@ export default function NewPostPage() {
 
           <div>
             <label className="block text-xs text-slate-500 mb-1.5 uppercase tracking-wider">Category</label>
-            <select className={inputClass} style={inputStyle} value={form.category} onChange={(e) => set("category", e.target.value)}>
+            <select className={inputClass} style={inputStyle} aria-label="Category" value={form.category} onChange={(e) => set("category", e.target.value)}>
               {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
@@ -185,6 +186,7 @@ export default function NewPostPage() {
                   <span className="text-xs font-mono text-indigo-400 shrink-0">[ad:{idx + 1}]</span>
                   <div className="flex items-center gap-2 flex-1">
                     <select
+                      aria-label={`Ad slot ${idx + 1} type`}
                       value={slot.type}
                       onChange={(e) => setAdSlots((prev) => prev.map((s, i) => i === idx ? { ...s, type: e.target.value as "contextual" | "code", code: "", topic: "general" } : s))}
                       className="flex-1 px-2 py-1.5 rounded-lg text-xs text-white outline-none"
@@ -203,6 +205,7 @@ export default function NewPostPage() {
                     </button>
                     <button
                       type="button"
+                      aria-label={`Remove ad slot ${idx + 1}`}
                       onClick={() => setAdSlots((prev) => prev.filter((_, i) => i !== idx))}
                       className="text-red-500 hover:text-red-400 text-xs px-1 shrink-0 transition-colors"
                     >
@@ -212,6 +215,7 @@ export default function NewPostPage() {
                 </div>
                 {slot.type === "contextual" ? (
                   <select
+                    aria-label={`Ad slot ${idx + 1} topic`}
                     value={slot.topic ?? "general"}
                     onChange={(e) => setAdSlots((prev) => prev.map((s, i) => i === idx ? { ...s, topic: e.target.value as BlogAdTopic } : s))}
                     className="w-full px-3 py-2 rounded-lg text-xs text-white outline-none"
@@ -221,6 +225,7 @@ export default function NewPostPage() {
                   </select>
                 ) : (
                   <textarea
+                    aria-label={`Ad slot ${idx + 1} code`}
                     rows={3}
                     placeholder="Paste ad HTML or script tag here…"
                     value={slot.code ?? ""}
@@ -236,28 +241,28 @@ export default function NewPostPage() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-xs text-slate-500 mb-1.5 uppercase tracking-wider">Author</label>
-              <input className={inputClass} style={inputStyle} placeholder="HotBot Studios" value={form.author} onChange={(e) => set("author", e.target.value)} />
+              <input className={inputClass} style={inputStyle} placeholder="HotBot Studios" aria-label="Author" value={form.author} onChange={(e) => set("author", e.target.value)} />
             </div>
             <div>
               <label className="block text-xs text-slate-500 mb-1.5 uppercase tracking-wider">Read Time</label>
-              <input className={inputClass} style={inputStyle} placeholder="5 min read" value={form.readTime} onChange={(e) => set("readTime", e.target.value)} />
+              <input className={inputClass} style={inputStyle} placeholder="5 min read" aria-label="Read time" value={form.readTime} onChange={(e) => set("readTime", e.target.value)} />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-xs text-slate-500 mb-1.5 uppercase tracking-wider">Tags (comma-separated)</label>
-              <input className={inputClass} style={inputStyle} placeholder="AI, automation, n8n" value={form.tags} onChange={(e) => set("tags", e.target.value)} />
+              <input className={inputClass} style={inputStyle} placeholder="AI, automation, n8n" aria-label="Tags, comma-separated" value={form.tags} onChange={(e) => set("tags", e.target.value)} />
             </div>
             <div>
               <label className="block text-xs text-slate-500 mb-1.5 uppercase tracking-wider">Cover Image URL</label>
-              <input className={inputClass} style={inputStyle} placeholder="https://… or use uploader →" value={form.featuredImage} onChange={(e) => set("featuredImage", e.target.value)} />
+              <input className={inputClass} style={inputStyle} placeholder="https://… or use uploader →" aria-label="Cover image URL" value={form.featuredImage} onChange={(e) => set("featuredImage", e.target.value)} />
             </div>
           </div>
 
           <div>
             <label className="block text-xs text-slate-500 mb-1.5 uppercase tracking-wider">Excerpt</label>
-            <textarea rows={2} className={inputClass} style={{ ...inputStyle, resize: "vertical" }}
+            <textarea aria-label="Excerpt" rows={2} className={inputClass} style={{ ...inputStyle, resize: "vertical" }}
               placeholder="Short summary for listing pages and meta description"
               value={form.excerpt} onChange={(e) => set("excerpt", e.target.value)} />
           </div>

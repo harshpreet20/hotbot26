@@ -89,7 +89,7 @@ const SUB_SERVICES = [
 
 const STATS = [
   { value: 94, suffix: "%", label: "Buyers Judge Brands on Visuals", color: "#06b6d4" },
-  { value: 80, suffix: "+", label: "Brand Shoots Delivered", color: "#8b5cf6" },
+  { value: 80, suffix: "+", label: "Brand Shoots Delivered", color: "#a78bfa" },
   { value: 48, suffix: "hr", label: "Event Photo Turnaround", color: "#3b82f6" },
   { value: 30, suffix: "%", label: "Avg Conversion Lift from Pro Photos", color: "#22c55e" },
 ];
@@ -151,7 +151,7 @@ export default function PhotographyPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 {[
                   { pct: "94%", label: "of first impressions are design and visual driven (Stanford HCI)", color: "#06b6d4" },
-                  { pct: "30%", label: "avg conversion rate increase with professional product photography", color: "#8b5cf6" },
+                  { pct: "30%", label: "avg conversion rate increase with professional product photography", color: "#a78bfa" },
                   { pct: "67%", label: "of buyers say image quality is 'very important' in purchase decisions", color: "#3b82f6" },
                   { pct: "3×", label: "more engagement on social posts with professional vs user-generated photography", color: "#22c55e" },
                 ].map((stat, i) => (
@@ -167,7 +167,7 @@ export default function PhotographyPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {[
                   { platform: "Instagram Feed", ratio: "1:1 / 4:5", use: "Brand lifestyle & product", color: "#ec4899" },
-                  { platform: "Instagram Stories", ratio: "9:16", use: "Behind-the-scenes, promos", color: "#8b5cf6" },
+                  { platform: "Instagram Stories", ratio: "9:16", use: "Behind-the-scenes, promos", color: "#a78bfa" },
                   { platform: "LinkedIn", ratio: "1200×627px", use: "Executive portraits, brand", color: "#3b82f6" },
                   { platform: "E-commerce / Ads", ratio: "White BG cutout", use: "Product hero shots", color: "#06b6d4" },
                 ].map((item, i) => (
@@ -197,7 +197,7 @@ export default function PhotographyPage() {
           {[
             { icon: "🌐", title: "Website & Landing Pages", desc: "Hero imagery, team photos, and product shots that reduce bounce rate and increase time on page. The visual quality of your website is the single biggest trust signal for new visitors.", color: "#06b6d4" },
             { icon: "📱", title: "Social Media Feed & Ads", desc: "Thumb-stopping lifestyle imagery for Instagram, LinkedIn, and Facebook - both organic feed posts and paid ad creatives that achieve lower CPMs and higher ROAS.", color: "#ec4899" },
-            { icon: "📊", title: "Pitch Decks & Investor Materials", desc: "Professional brand photography in investor decks, partnership proposals, and press kits signals maturity and credibility - directly influencing how VCs and partners perceive your brand.", color: "#8b5cf6" },
+            { icon: "📊", title: "Pitch Decks & Investor Materials", desc: "Professional brand photography in investor decks, partnership proposals, and press kits signals maturity and credibility - directly influencing how VCs and partners perceive your brand.", color: "#a78bfa" },
           ].map((item, i) => (
             <Reveal key={i} delay={i * 0.08}>
               <GlassCard className="p-6 h-full" hover>

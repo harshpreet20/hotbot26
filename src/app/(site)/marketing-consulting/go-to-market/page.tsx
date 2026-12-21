@@ -50,7 +50,7 @@ const CONTENT = [
   {
     heading: "Why Most Product Launches Underperform - and How to Prevent It",
     body: "The majority of product launches fail not because the product is bad but because the go-to-market strategy is an afterthought. The product team spends twelve months building; the marketing team gets six weeks to prepare a launch. Positioning is defined by committee and reflects the internal team's view of the product rather than the language customers use to describe their problem. The target customer segment is defined too broadly (every business with over 50 employees) rather than precisely enough to be actionable (Series A SaaS companies with a sales team of 5 to 15 in financial services). The channel mix is selected based on what the marketing team is most comfortable with rather than where the target customer's attention actually is. HotBot Studios works with the founding team, product team, and marketing team together - before the launch - to develop a go-to-market strategy that is specific, sequenced, and executable from day one, not a slide deck that gets updated in retrospect.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Market Research, Customer Segmentation, and Competitive Landscape",

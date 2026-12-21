@@ -100,7 +100,7 @@ const inputStyle: React.CSSProperties = {
 
 export default function PortalTicketsPage() {
   return (
-    <Suspense fallback={<div style={{ padding:32, color:"#64748b", fontSize:14 }}>Loading…</div>}>
+    <Suspense fallback={<div style={{ padding:32, color:"#8a96aa", fontSize:14 }}>Loading…</div>}>
       <TicketsInner />
     </Suspense>
   );
@@ -119,11 +119,19 @@ function TicketsInner() {
   const [formError, setFormError] = useState("");
   const [form, setForm] = useState({ title: "", category: isFeatureTab ? "feature" : "general", priority: "medium", description: "" });
 
+  const [loadError, setLoadError] = useState("");
+
+  // The API returns { error } on failure. Only accept a real array, and show
+  // the failure instead of crashing the page on .filter().
   function loadTickets() {
+    setLoadError("");
     return fetch("/api/portal/tickets")
-      .then((r) => r.json())
-      .then((d) => setTickets(d.tickets ?? d ?? []))
-      .catch(console.error);
+      .then(async (r) => {
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !Array.isArray(d?.tickets)) throw new Error(d?.error || "Could not load your tickets.");
+        setTickets(d.tickets);
+      })
+      .catch((e: unknown) => setLoadError(e instanceof Error ? e.message : "Could not load your tickets."));
   }
 
   useEffect(() => {
@@ -173,7 +181,7 @@ function TicketsInner() {
           <h1 style={{ margin: "0 0 4px", fontSize: 22, fontWeight: 700, color: "#f1f5f9", letterSpacing: "-0.2px" }}>
             {isFeatureTab ? "Feature Requests" : "My Tickets"}
           </h1>
-          <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>
+          <p style={{ margin: 0, fontSize: 13, color: "#8a96aa" }}>
             {isFeatureTab
               ? "Share ideas to improve our products and services"
               : `${tickets.length} ticket${tickets.length !== 1 ? "s" : ""} total`}
@@ -298,7 +306,7 @@ function TicketsInner() {
                   fontSize: 13,
                   fontWeight: 500,
                   cursor: "pointer",
-                  color: "#64748b",
+                  color: "#8a96aa",
                   background: "transparent",
                   border: "1px solid rgba(255,255,255,0.1)",
                 }}
@@ -356,8 +364,16 @@ function TicketsInner() {
       </div>
 
       {/* Content */}
+      {loadError && !loading && (
+        <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm"
+          style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", color: "#fca5a5" }}>
+          <span>{loadError}</span>
+          <button type="button" onClick={() => { setLoading(true); void loadTickets().finally(() => setLoading(false)); }} className="rounded-lg px-3 py-1.5 text-xs font-semibold"
+            style={{ background: "rgba(239,68,68,0.15)", color: "#fecaca" }}>Try again</button>
+        </div>
+      )}
       {loading ? (
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: 200, color: "#475569", fontSize: 14 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: 200, color: "#8391a7", fontSize: 14 }}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style={{ animation: "spin 1s linear infinite", marginRight: 10 }}>
             <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.1)" strokeWidth="3" />
             <path d="M12 2a10 10 0 0 1 10 10" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
@@ -374,7 +390,7 @@ function TicketsInner() {
             borderRadius: 24,
           }}
         >
-          <p style={{ color: "#475569", fontSize: 14, margin: 0 }}>
+          <p style={{ color: "#8391a7", fontSize: 14, margin: 0 }}>
             {filter === "all"
               ? "No tickets yet. Click \"New Ticket\" to submit one."
               : `No ${filter.replace(/_/g, " ")} tickets.`}
@@ -393,7 +409,7 @@ function TicketsInner() {
                       textAlign: "left",
                       fontSize: 11,
                       fontWeight: 600,
-                      color: "#64748b",
+                      color: "#8a96aa",
                       textTransform: "uppercase",
                       letterSpacing: "0.6px",
                       whiteSpace: "nowrap",
@@ -426,7 +442,7 @@ function TicketsInner() {
                   <td style={{ padding: "12px 16px", color: "#cbd5e1", fontWeight: 500, maxWidth: 280 }}>
                     {ticket.title}
                   </td>
-                  <td style={{ padding: "12px 16px", color: "#64748b", textTransform: "capitalize", whiteSpace: "nowrap" }}>
+                  <td style={{ padding: "12px 16px", color: "#8a96aa", textTransform: "capitalize", whiteSpace: "nowrap" }}>
                     {ticket.category || "—"}
                   </td>
                   <td style={{ padding: "12px 16px", whiteSpace: "nowrap" }}>
@@ -435,7 +451,7 @@ function TicketsInner() {
                   <td style={{ padding: "12px 16px", whiteSpace: "nowrap" }}>
                     <StatusBadge status={ticket.status} />
                   </td>
-                  <td style={{ padding: "12px 16px", color: "#475569", fontSize: 12, whiteSpace: "nowrap" }}>
+                  <td style={{ padding: "12px 16px", color: "#8391a7", fontSize: 12, whiteSpace: "nowrap" }}>
                     {new Date(ticket.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                   </td>
                 </tr>

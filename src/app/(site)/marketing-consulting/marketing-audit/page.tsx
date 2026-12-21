@@ -65,7 +65,7 @@ const CONTENT = [
   {
     heading: "Delivery, Presentation, and Optional Implementation Support",
     body: "The audit is delivered as a written report (typically 40 to 60 pages) with an executive summary suitable for sharing with board members or investors, and a detailed findings section with specific, cited evidence for every recommendation. The report is accompanied by a live presentation session where we walk through the findings, answer questions, and help your team prioritise the action items. Every recommendation includes an effort estimate, an impact estimate, and the rationale - so your team can make informed decisions about sequencing rather than trying to implement everything at once. HotBot Studios also offers optional implementation support following the audit: either through our own execution teams (paid search management, SEO, content, development) or as an advisory retainer where we support your internal team or incumbent agency in implementing the recommended changes. Request a free scoping call below and we will outline the audit scope and timeline for your specific business.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
 ];
 

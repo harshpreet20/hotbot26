@@ -204,11 +204,50 @@ body {
 }
 
 /* ─── FOCUS STYLES ─── */
-input:focus,
-textarea:focus,
-button:focus-visible {
-  outline: 2px solid rgba(59, 130, 246, 0.5);
-  outline-offset: 2px;
+/* WCAG 2.4.7: every interactive element needs a visible keyboard focus ring.
+   Many components use Tailwind's outline-none / focus:outline-none, which hid
+   the ring entirely; :focus-visible restores it for keyboard users only, so
+   mouse clicks stay clean. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="menuitem"]:focus-visible,
+[role="link"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid #60a5fa !important;
+  outline-offset: 2px !important;
+}
+
+/* Skip link: hidden until focused (WCAG 2.4.1). */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 12px; }
+
+/* WCAG 2.3.3 / vestibular safety: honour the OS "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ─── MARKETING WIDGET KEYFRAMES ─── */
@@ -295,3 +334,15 @@ button:focus-visible {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* ─── TEXT CONTRAST (WCAG 1.4.3) ───
+   The whole UI is dark (#0a0e1a–#1e293b). Tailwind's slate-500/600/700 as text
+   on it measured 1.7–4.0:1, under the 4.5:1 minimum, on ~190 pages. These lift
+   each step just enough to pass while keeping 500 > 600 > 700 brightness order.
+   Backgrounds and borders using these colours are unaffected. */
+.text-slate-500 { color: #8a96aa; }
+.text-slate-600 { color: #8391a7; }
+.text-slate-700 { color: #7c8aa0; }
+.placeholder\:text-slate-500::placeholder { color: #8a96aa; }
+.placeholder\:text-slate-600::placeholder { color: #8391a7; }
+.placeholder\:text-slate-700::placeholder { color: #7c8aa0; }

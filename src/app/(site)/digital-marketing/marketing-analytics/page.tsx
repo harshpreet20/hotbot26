@@ -123,7 +123,7 @@ const faqSchema = {
 const STATS = [
     { value: 67, suffix: "%", label: "of Marketers Lack Revenue Attribution", color: "#06b6d4" },
     { value: 30, suffix: "%", label: "Average Budget Saved by Cutting Low-ROI Channels", color: "#3b82f6" },
-    { value: 14, suffix: " days", label: "Full GA4 + CRM Setup Timeline", color: "#8b5cf6" },
+    { value: 14, suffix: " days", label: "Full GA4 + CRM Setup Timeline", color: "#a78bfa" },
     { value: 100, suffix: "%", label: "First-Party Data Owned by You", color: "#22c55e" }
 ];
 
@@ -256,7 +256,7 @@ export default function AnalyticsPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Server-side GTM and Meta Conversions API restore conversion signal. Enhanced e-commerce tracking captures product-level revenue data. First-party data strategy reduces dependency on third-party cookie tracking.`}</p>
         </div>
         <div key="Multi-Channel Advertisers" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`Multi-Channel Advertisers`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`Multi-Channel Advertisers`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Running SEO, PPC, email, and social simultaneously with no unified view of which channel combinations drive acquisition.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Unified reporting dashboard aggregates all channel data with consistent attribution logic. Channel overlap analysis identifies which combinations produce the highest-LTV customers.`}</p>
         </div>

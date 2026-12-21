@@ -62,7 +62,7 @@ const CONTENT = [
   {
     heading: "Digital Reputation Management: Search Results, Social Media, and Review Platforms",
     body: "Modern crises do not stay in traditional media - they spread through social media, get indexed by Google where they surface in brand searches for months, and generate review platform activity that affects new customer acquisition. HotBot Studios manages the digital dimension of reputational crises: monitoring Twitter, LinkedIn, Reddit, and industry forums for developing narratives and responding appropriately; working with review platforms (Google, Glassdoor, Trustpilot) to flag and remove policy-violating content and to develop a strategy for building positive reviews that improve your aggregate rating over time; and creating and optimising positive content - case studies, awards, news coverage, executive profiles - that displaces negative search results from the first page of Google for branded searches. The goal is not to suppress legitimate criticism but to ensure that your organisation's authentic story is as visible as any negative coverage.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Post-Crisis: Reputation Rebuilding and Ongoing Monitoring",

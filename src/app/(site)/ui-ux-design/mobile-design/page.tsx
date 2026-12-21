@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "iOS Design: Human Interface Guidelines and the Platform Conventions Users Expect",
     body: "Apple's Human Interface Guidelines (HIG) are the most comprehensive and strictly enforced platform design specification in consumer technology - and for good reason. iOS users have been trained by years of using well-designed Apple and third-party apps to expect specific interaction patterns: the navigation bar at the top, the tab bar at the bottom, swipe-back gesture for navigation, share sheet for sharing, contextual menus for secondary actions. Apps that deviate from these conventions without strong justification feel broken to iOS users - not innovative. HotBot Studios designs iOS apps that follow HIG conventions as a default, applying custom brand expression in visual design (colour, typography, illustration, animation) rather than in interaction patterns. We design for all current iPhone and iPad form factors, including the Dynamic Island, the Face ID notch, and the various safe area insets that must be respected on different devices. We also design for iOS-specific features - widgets, Spotlight integration, App Clips, and Share Sheet extensions - where relevant to your product.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Android Design: Material Design 3 and the Flexibility of the Android Ecosystem",

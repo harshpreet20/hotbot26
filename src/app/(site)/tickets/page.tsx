@@ -12,7 +12,7 @@ const CATEGORIES: { value: TicketCategory; label: string; icon: string }[] = [
 ];
 
 const PRIORITIES: { value: TicketPriority; label: string; color: string }[] = [
-  { value: "low",      label: "Low",      color: "#64748b" },
+  { value: "low",      label: "Low",      color: "#8a96aa" },
   { value: "medium",   label: "Medium",   color: "#3b82f6" },
   { value: "high",     label: "High",     color: "#f59e0b" },
   { value: "critical", label: "Critical", color: "#ef4444" },

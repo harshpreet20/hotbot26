@@ -127,7 +127,7 @@ const faqSchema = {
 };
 
 const STATS = [
-    { value: 80, suffix: "%", label: "average reduction in time spent on targeted repetitive workflows", color: "#8b5cf6" },
+    { value: 80, suffix: "%", label: "average reduction in time spent on targeted repetitive workflows", color: "#a78bfa" },
     { value: 24, suffix: "/7", label: "agent uptime, no sick days, holidays, or overtime costs", color: "#06b6d4" },
     { value: 6, suffix: "wk", label: "average time from brief to deployed production agent", color: "#10b981" },
     { value: 12, suffix: "×", label: "average ROI in year one versus equivalent human headcount", color: "#f59e0b" }
@@ -252,7 +252,7 @@ export default function CustomAiAgentsPage() {
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div key="Sales Teams" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`Sales Teams`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`Sales Teams`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`SDRs spending 70% of their time on research and data entry instead of selling`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`AI agents that research prospects, personalise outreach, update CRM records, and flag hot leads, fully automatically`}</p>
         </div>

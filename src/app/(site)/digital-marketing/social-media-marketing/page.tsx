@@ -125,7 +125,7 @@ const faqSchema = {
 
 const STATS = [
     { value: 4.9, suffix: "B", label: "Social Media Users Worldwide", color: "#ec4899" },
-    { value: 77, suffix: "%", label: "of B2B Buyers Research on LinkedIn", color: "#8b5cf6" },
+    { value: 77, suffix: "%", label: "of B2B Buyers Research on LinkedIn", color: "#a78bfa" },
     { value: 3, suffix: "x", label: "Higher Engagement vs Paid-Only Approach", color: "#06b6d4" },
     { value: 6, suffix: " platforms", label: "LinkedIn, Instagram, TikTok, X, Facebook, YouTube", color: "#22c55e" }
 ];
@@ -254,7 +254,7 @@ export default function SocialMediaPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`LinkedIn company page + executive personal brand program. Thought leadership articles, original data posts, and case study carousels targeting ICP job titles. Organic reach supplemented with LinkedIn Sponsored Content retargeting website visitors.`}</p>
         </div>
         <div key="DTC and E-Commerce Brands" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`DTC and E-Commerce Brands`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`DTC and E-Commerce Brands`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Saturated Instagram and TikTok feeds making organic reach difficult to sustain without constant creative iteration.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`UGC content strategy, Reels-first production cadence, and trending audio integration. A/B testing organic creative before committing paid budget to winners. Creator partnership identification for cost-effective reach expansion.`}</p>
         </div>

@@ -23,7 +23,7 @@ export default function SiteLayout({
     <div className="min-h-screen relative">
       <AnimatedGrid />
       <Navbar />
-      <main className="relative">{children}</main>
+      <main id="main-content" tabIndex={-1} className="relative focus:outline-none">{children}</main>
       <Footer />
       <ProgressiveBlur />
       <FormModal />

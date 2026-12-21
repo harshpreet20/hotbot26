@@ -87,7 +87,7 @@ export default function TeamPage() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {filtered.map((m) => {
-                const badge = ROLE_BADGE[m.role] ?? { label: m.role, color: "#64748b" };
+                const badge = ROLE_BADGE[m.role] ?? { label: m.role, color: "#8a96aa" };
                 return (
                   <Link
                     key={m.username}

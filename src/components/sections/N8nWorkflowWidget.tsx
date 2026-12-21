@@ -10,7 +10,7 @@ const CANVAS_H = 320;
 // ── Node definitions ─────────────────────────────────────────────────────────
 const NODES = [
   { id: "trigger",  label: "Lead Webhook",    sub: "Trigger",       icon: "⚡", color: "#ef4444", x: 16,  y: 130 },
-  { id: "qualify",  label: "GPT-4o Agent",    sub: "AI Qualify",    icon: "🧠", color: "#8b5cf6", x: 216, y: 130 },
+  { id: "qualify",  label: "GPT-4o Agent",    sub: "AI Qualify",    icon: "🧠", color: "#a78bfa", x: 216, y: 130 },
   { id: "switch",   label: "Score Check",     sub: "IF Node",       icon: "⚖️", color: "#f59e0b", x: 420, y: 130 },
   { id: "heka",     label: "Heka Voice AI",   sub: "Place Call",    icon: "📞", color: "#06b6d4", x: 624, y: 44  },
   { id: "hubspot",  label: "HubSpot CRM",     sub: "Update Deal",   icon: "🔗", color: "#f97316", x: 832, y: 44  },
@@ -95,7 +95,7 @@ export function N8nWorkflowWidget() {
           </div>
 
           {/* Scrollable canvas */}
-          <div className="overflow-x-auto">
+          <div tabIndex={0} role="region" aria-label="Workflow steps" className="overflow-x-auto">
             <div
               className="relative"
               style={{ width: CANVAS_W, height: CANVAS_H, minWidth: CANVAS_W }}

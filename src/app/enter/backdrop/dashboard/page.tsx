@@ -60,9 +60,12 @@ export default function OverviewPage() {
           router.replace("/enter/backdrop");
           return null;
         }
+        // e.g. 403 for roles without CRM data access: show the error state
+        // instead of rendering an { error } object as the overview.
+        if (!r.ok) throw new Error(String(r.status));
         return r.json();
       })
-      .then((d) => { if (d) setData(d as DashboardOverview); })
+      .then((d) => { if (d && Array.isArray((d as DashboardOverview).recentLeads)) setData(d as DashboardOverview); else if (d) setFetchError(true); })
       .catch(() => setFetchError(true))
       .finally(() => setLoading(false));
   }, [router]);

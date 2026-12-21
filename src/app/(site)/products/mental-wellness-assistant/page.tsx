@@ -124,7 +124,7 @@ const faqSchema = {
 const STATS = [
     { value: 24, suffix: "/7", label: "Confidential Support Access", color: "#f59e0b" },
     { value: 33, suffix: "%", label: "Avg Reduction in Burnout Indicators", color: "#3b82f6" },
-    { value: 60, suffix: " sec", label: "Daily Mood Check-In Time", color: "#8b5cf6" },
+    { value: 60, suffix: " sec", label: "Daily Mood Check-In Time", color: "#a78bfa" },
     { value: 125, suffix: "B+", label: "Annual US Burnout Healthcare Cost (McKinsey)", color: "#22c55e" }
 ];
 
@@ -255,7 +255,7 @@ export default function MentalWellnessAssistantPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`24/7 access from any device means remote employees engage with wellness support during their working day, not in scheduled wellness hours. Mood tracking captures stress patterns across time zones.`}</p>
         </div>
         <div key="High-Growth Startups" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2" style={{ color: "#8b5cf6" }}>{String.raw`High-Growth Startups`}</h3>
+          <h3 className="font-semibold mb-2" style={{ color: "#a78bfa" }}>{String.raw`High-Growth Startups`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Startup culture creates intense pressure that leads to high burnout rates among early employees. Founders cannot offer comprehensive benefits packages but need to demonstrate care for team wellbeing.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Provide a low-cost, credible wellness benefit that requires no HR infrastructure to manage. Signal commitment to team mental health during a high-pressure growth period.`}</p>
         </div>

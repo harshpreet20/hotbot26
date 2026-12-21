@@ -81,9 +81,9 @@ const TYPE_LABELS: Record<string, string> = {
 function StatCard({ label, value, color, sub }: { label: string; value: number; color: string; sub?: string }) {
   return (
     <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, padding: "14px 16px" }}>
-      <p style={{ color: "#64748b", fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 4px" }}>{label}</p>
+      <p style={{ color: "#8a96aa", fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 4px" }}>{label}</p>
       <p style={{ color, fontSize: 24, fontWeight: 700, margin: 0, lineHeight: 1 }}>{value.toLocaleString()}</p>
-      {sub && <p style={{ color: "#475569", fontSize: 11, margin: "4px 0 0" }}>{sub}</p>}
+      {sub && <p style={{ color: "#8391a7", fontSize: 11, margin: "4px 0 0" }}>{sub}</p>}
     </div>
   );
 }
@@ -184,7 +184,7 @@ export default function EmailLogsPage() {
         <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 24px", borderBottom: "1px solid rgba(255,255,255,0.07)", flexShrink: 0, gap: 12, flexWrap: "wrap" }}>
           <div>
             <h1 style={{ color: "#fff", fontWeight: 700, fontSize: 18, margin: 0 }}>Email Logs</h1>
-            <p style={{ color: "#475569", fontSize: 12, margin: "3px 0 0" }}>{total.toLocaleString()} emails tracked · 100% internal tracking</p>
+            <p style={{ color: "#8391a7", fontSize: 12, margin: "3px 0 0" }}>{total.toLocaleString()} emails tracked · 100% internal tracking</p>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             {/* Live indicator */}
@@ -249,15 +249,15 @@ export default function EmailLogsPage() {
         {/* Table */}
         <div style={{ flex: 1, overflowY: "auto" }}>
           {loading ? (
-            <p style={{ color: "#475569", fontSize: 13, padding: 24 }}>Loading…</p>
+            <p style={{ color: "#8391a7", fontSize: 13, padding: 24 }}>Loading…</p>
           ) : logs.length === 0 ? (
-            <p style={{ color: "#475569", fontSize: 13, padding: 24 }}>No emails found.</p>
+            <p style={{ color: "#8391a7", fontSize: 13, padding: 24 }}>No emails found.</p>
           ) : (
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
                 <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                   {["To", "Subject", "Type", "Status", "Opens", "Clicks", "Sent"].map((h) => (
-                    <th key={h} style={{ textAlign: "left", color: "#475569", fontSize: 11, fontWeight: 600, padding: "10px 16px", whiteSpace: "nowrap", textTransform: "uppercase", letterSpacing: "0.05em" }}>{h}</th>
+                    <th key={h} style={{ textAlign: "left", color: "#8391a7", fontSize: 11, fontWeight: 600, padding: "10px 16px", whiteSpace: "nowrap", textTransform: "uppercase", letterSpacing: "0.05em" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -275,21 +275,21 @@ export default function EmailLogsPage() {
                     >
                       <td style={{ padding: "10px 16px", color: "#cbd5e1", maxWidth: 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{log.to_email}</td>
                       <td style={{ padding: "10px 16px", color: "#94a3b8", maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{log.subject}</td>
-                      <td style={{ padding: "10px 16px", color: "#64748b", whiteSpace: "nowrap" }}>{TYPE_LABELS[log.email_type] ?? log.email_type}</td>
+                      <td style={{ padding: "10px 16px", color: "#8a96aa", whiteSpace: "nowrap" }}>{TYPE_LABELS[log.email_type] ?? log.email_type}</td>
                       <td style={{ padding: "10px 16px", whiteSpace: "nowrap" }}>
                         <span style={{ background: st.bg, color: st.color, padding: "3px 9px", borderRadius: 99, fontSize: 11, fontWeight: 700 }}>{st.label}</span>
                       </td>
                       <td style={{ padding: "10px 16px", whiteSpace: "nowrap" }}>
                         {log.open_count > 0 ? (
                           <span style={{ color: "#a78bfa", fontWeight: 700 }}>{log.open_count}×</span>
-                        ) : <span style={{ color: "#334155" }}>—</span>}
+                        ) : <span style={{ color: "#7c8aa0" }}>—</span>}
                       </td>
                       <td style={{ padding: "10px 16px", whiteSpace: "nowrap" }}>
                         {log.click_count > 0 ? (
                           <span style={{ color: "#818cf8", fontWeight: 700 }}>{log.click_count}×</span>
-                        ) : <span style={{ color: "#334155" }}>—</span>}
+                        ) : <span style={{ color: "#7c8aa0" }}>—</span>}
                       </td>
-                      <td style={{ padding: "10px 16px", color: "#475569", whiteSpace: "nowrap", fontSize: 12 }}>{fmt(log.sent_at ?? log.created_at)}</td>
+                      <td style={{ padding: "10px 16px", color: "#8391a7", whiteSpace: "nowrap", fontSize: 12 }}>{fmt(log.sent_at ?? log.created_at)}</td>
                     </tr>,
 
                     // Expanded detail row
@@ -309,7 +309,7 @@ export default function EmailLogsPage() {
                                 ["Complained",log.complained_at],
                               ].filter(([, v]) => v).map(([label, value]) => (
                                 <div key={label as string} style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                                  <span style={{ color: "#64748b", fontSize: 12 }}>{label}</span>
+                                  <span style={{ color: "#8a96aa", fontSize: 12 }}>{label}</span>
                                   <span style={{ color: "#94a3b8", fontSize: 12, fontFamily: "monospace" }}>{fmt(value as string)}</span>
                                 </div>
                               ))}
@@ -321,12 +321,12 @@ export default function EmailLogsPage() {
                                 Opens {log.open_count > 0 ? `(${log.open_count}×)` : ""}
                               </p>
                               {log.open_count === 0 ? (
-                                <p style={{ color: "#334155", fontSize: 12 }}>Not opened yet</p>
+                                <p style={{ color: "#7c8aa0", fontSize: 12 }}>Not opened yet</p>
                               ) : (
                                 <div style={{ maxHeight: 120, overflowY: "auto" }}>
                                   {(log.open_history ?? []).map((ts, i) => (
                                     <div key={i} style={{ display: "flex", justifyContent: "space-between", marginBottom: 3 }}>
-                                      <span style={{ color: "#64748b", fontSize: 11 }}>Open #{i + 1}</span>
+                                      <span style={{ color: "#8a96aa", fontSize: 11 }}>Open #{i + 1}</span>
                                       <span style={{ color: "#a78bfa", fontSize: 11, fontFamily: "monospace" }}>{fmtTime(ts)}</span>
                                     </div>
                                   ))}
@@ -340,12 +340,12 @@ export default function EmailLogsPage() {
                                 Clicks {log.click_count > 0 ? `(${log.click_count}×)` : ""}
                               </p>
                               {log.click_count === 0 ? (
-                                <p style={{ color: "#334155", fontSize: 12 }}>No clicks yet</p>
+                                <p style={{ color: "#7c8aa0", fontSize: 12 }}>No clicks yet</p>
                               ) : (
                                 <div style={{ maxHeight: 120, overflowY: "auto" }}>
                                   {(log.click_history ?? []).map((ev, i) => (
                                     <div key={i} style={{ marginBottom: 5 }}>
-                                      <div style={{ color: "#64748b", fontSize: 10, marginBottom: 1 }}>
+                                      <div style={{ color: "#8a96aa", fontSize: 10, marginBottom: 1 }}>
                                         {fmtTime(ev.at)}
                                       </div>
                                       <div style={{ color: "#818cf8", fontSize: 11, wordBreak: "break-all" }} title={ev.url}>
@@ -368,9 +368,9 @@ export default function EmailLogsPage() {
                               ...(log.entity_type ? [["Entity", `${log.entity_type}:${log.entity_id ?? "—"}`]] : []),
                               ...(log.metadata ? Object.entries(log.metadata).map(([k, v]) => [k, String(v)]) : []),
                             ].map(([label, value]) => (
-                              <span key={label as string} style={{ fontSize: 11, color: "#475569" }}>
-                                <span style={{ color: "#334155" }}>{label}: </span>
-                                <span style={{ color: "#64748b", fontFamily: "monospace" }}>{value as string}</span>
+                              <span key={label as string} style={{ fontSize: 11, color: "#8391a7" }}>
+                                <span style={{ color: "#7c8aa0" }}>{label}: </span>
+                                <span style={{ color: "#8a96aa", fontFamily: "monospace" }}>{value as string}</span>
                               </span>
                             ))}
                             {role === "super_admin" && (
@@ -402,7 +402,7 @@ export default function EmailLogsPage() {
               disabled={page === 1}
               style={{ ...inputStyle, cursor: page === 1 ? "not-allowed" : "pointer", opacity: page === 1 ? 0.3 : 1 }}
             >← Prev</button>
-            <span style={{ color: "#475569", fontSize: 12 }}>Page {page} of {totalPages}</span>
+            <span style={{ color: "#8391a7", fontSize: 12 }}>Page {page} of {totalPages}</span>
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}

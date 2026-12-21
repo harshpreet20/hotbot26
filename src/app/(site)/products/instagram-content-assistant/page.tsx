@@ -124,7 +124,7 @@ const faqSchema = {
 const STATS = [
     { value: 60, suffix: " sec", label: "Caption Generation Time", color: "#ec4899" },
     { value: 80, suffix: "%", label: "Reduction in Content Writing Time", color: "#3b82f6" },
-    { value: 5, suffix: " hooks", label: "Reels Hook Formats Per Concept", color: "#8b5cf6" },
+    { value: 5, suffix: " hooks", label: "Reels Hook Formats Per Concept", color: "#a78bfa" },
     { value: 3, suffix: " tiers", label: "Hashtag Strategy Per Post", color: "#22c55e" }
 ];
 
@@ -255,7 +255,7 @@ export default function InstagramContentAssistantPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Batch generate all caption variations for a product launch in a single session. A/B test different hook styles and CTAs without additional copywriting costs.`}</p>
         </div>
         <div key="Content Creators and Influencers" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2" style={{ color: "#8b5cf6" }}>{String.raw`Content Creators and Influencers`}</h3>
+          <h3 className="font-semibold mb-2" style={{ color: "#a78bfa" }}>{String.raw`Content Creators and Influencers`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Creating captions for daily posting while producing video content is unsustainable. Quality and posting frequency both suffer.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Generate captions in bulk at the start of each week. Focus creative energy on video production. The assistant handles caption writing, hashtags, and hook formats.`}</p>
         </div>

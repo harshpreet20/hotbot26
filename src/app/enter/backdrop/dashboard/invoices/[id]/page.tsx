@@ -11,12 +11,12 @@ function newLineItem(): InvoiceLineItem {
 }
 
 const STATUS_META: Record<InvoiceStatus, { label: string; color: string }> = {
-  draft:     { label: "Draft",     color: "#64748b" },
+  draft:     { label: "Draft",     color: "#8a96aa" },
   sent:      { label: "Sent",      color: "#3b82f6" },
-  viewed:    { label: "Viewed",    color: "#8b5cf6" },
+  viewed:    { label: "Viewed",    color: "#a78bfa" },
   paid:      { label: "Paid",      color: "#22c55e" },
   overdue:   { label: "Overdue",   color: "#ef4444" },
-  cancelled: { label: "Cancelled", color: "#475569" },
+  cancelled: { label: "Cancelled", color: "#8391a7" },
 };
 
 export default function InvoiceDetailPage() {
@@ -56,7 +56,8 @@ export default function InvoiceDetailPage() {
         .then((r) => r.json() as Promise<{ tasks: CRMTask[] }>),
     ])
       .then(([invData, taskData]) => {
-        const inv = invData.invoices.find((i) => i.id === id);
+        // Any call can fail (401/403/500); treat a missing list as empty rather than crash.
+        const inv = (invData?.invoices ?? []).find((i) => i.id === id);
         if (!inv) { router.replace("/enter/backdrop/dashboard/invoices"); return; }
         setInvoice(inv);
         setLineItems(inv.lineItems);
@@ -72,7 +73,7 @@ export default function InvoiceDetailPage() {
         setTerms(inv.terms ?? "");
         setStatus(inv.status);
         setSendEmail(inv.clientEmail ?? "");
-        setTasks(taskData.tasks);
+        setTasks(taskData?.tasks ?? []);
       })
       .catch(console.error)
       .finally(() => setLoading(false));

@@ -52,7 +52,7 @@ const CONTENT = [
   {
     heading: "Why Product Videos Are the Highest-Converting Asset in Your Funnel",
     body: "Buyers who watch a product video are 85% more likely to complete a purchase, according to Wyzowl's 2025 State of Video Marketing report. That figure holds across B2B SaaS trials, e-commerce add-to-cart events, and professional services inquiry forms. The reason is simple: a well-produced product video answers every objection in 90 seconds. It shows the product in action, demonstrates the outcome the buyer is paying for, and removes the cognitive friction of imagining how something works. In competitive categories - where every vendor says they are the best - showing is infinitely more persuasive than telling. A product video embedded on your pricing page or landing page works 24 hours a day, converting visitors who would otherwise leave without contacting you.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "The HotBot Approach: Script First, Then Screen",

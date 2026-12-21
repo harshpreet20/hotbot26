@@ -125,7 +125,7 @@ const faqSchema = {
 
 const STATS = [
     { value: 100, suffix: "%", label: "of inbound calls answered, zero missed leads, zero hold times", color: "#06b6d4" },
-    { value: 40, suffix: "%", label: "average increase in qualified appointments booked in first 90 days", color: "#8b5cf6" },
+    { value: 40, suffix: "%", label: "average increase in qualified appointments booked in first 90 days", color: "#a78bfa" },
     { value: 2, suffix: "s", label: "average response time from ring to Heka answering (under 2 seconds)", color: "#10b981" },
     { value: 72, suffix: "%", label: "of callers cannot distinguish Heka from a human receptionist in blind tests", color: "#f59e0b" }
 ];
@@ -254,7 +254,7 @@ export default function VoiceAiHekaPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Heka answers every call 24/7, qualifies the project type and budget, and books an on-site estimate directly into the contractor's calendar`}</p>
         </div>
         <div key="Healthcare & Dental Practices" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`Healthcare & Dental Practices`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`Healthcare & Dental Practices`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Front desk overwhelmed with appointment scheduling, FAQs, and insurance questions during peak hours`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Heka handles appointment booking, insurance verification questions, and FAQs, freeing front desk staff for in-person patient care`}</p>
         </div>

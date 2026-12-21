@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "Our Tech Stack: React 19, Next.js 15, Node.js, and AWS",
     body: "Every web application we build uses a production-grade, battle-tested technology stack. Frontend: React 19 with TypeScript for type-safe, maintainable UI code; Next.js 15 App Router for server-side rendering, edge performance, and SEO; Tailwind CSS for consistent, responsive design systems. Backend: Node.js or Python FastAPI for API layers; PostgreSQL or MongoDB for structured and document data; Redis for caching and session management. Infrastructure: AWS (EC2, RDS, S3, Lambda, CloudFront) or Vercel for edge-deployed Next.js apps, with Docker containerisation and GitHub Actions CI/CD pipelines that deploy tested code automatically. This is the stack that reliable, scalable web applications are built on, and it is the stack our engineers know deeply enough to build fast and maintain long-term.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "From Technical Brief to Working MVP in Four Weeks",

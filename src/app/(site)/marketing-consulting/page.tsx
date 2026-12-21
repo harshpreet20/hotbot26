@@ -89,7 +89,7 @@ const SUB_SERVICES = [
 
 const STATS = [
   { value: 3, suffix: "x", label: "Avg Revenue Multiplier (12mo)", color: "#3b82f6" },
-  { value: 50, suffix: "+", label: "Consulting Engagements", color: "#8b5cf6" },
+  { value: 50, suffix: "+", label: "Consulting Engagements", color: "#a78bfa" },
   { value: 12, suffix: "wk", label: "Avg Engagement Length", color: "#22c55e" },
   { value: 100, suffix: "%", label: "Strategic Clarity Post-Audit", color: "#f59e0b" },
 ];
@@ -182,7 +182,7 @@ export default function ConsultancyPage() {
               <div className="space-y-3 max-w-2xl mx-auto">
                 {[
                   { stage: "Awareness Gap?", q: "Are the right people finding you?", tool: "SEO audit + competitor analysis", color: "#3b82f6", w: "100%" },
-                  { stage: "Engagement Gap?", q: "Is your message resonating?", tool: "Messaging audit + CRO analysis", color: "#8b5cf6", w: "85%" },
+                  { stage: "Engagement Gap?", q: "Is your message resonating?", tool: "Messaging audit + CRO analysis", color: "#a78bfa", w: "85%" },
                   { stage: "Conversion Gap?", q: "Are leads becoming customers?", tool: "Funnel analysis + attribution review", color: "#06b6d4", w: "70%" },
                   { stage: "Retention Gap?", q: "Are customers coming back?", tool: "LTV analysis + churn modelling", color: "#22c55e", w: "55%" },
                   { stage: "Scale Gap?", q: "Can growth be systematized?", tool: "MarTech + automation strategy", color: "#f59e0b", w: "40%" },
@@ -213,7 +213,7 @@ export default function ConsultancyPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {[
             { icon: "🎯", title: "Execution-Capable", desc: "Unlike pure consultants who hand you a slide deck, we can activate our full-service teams - digital marketing, AI automation, content, and software - to implement the strategy for you.", color: "#3b82f6" },
-            { icon: "📊", title: "Data-First Approach", desc: "Every recommendation is backed by your own data, industry benchmarks, and competitive intelligence - not intuition. We use GA4, SEMrush, Ahrefs, and proprietary analysis tools.", color: "#8b5cf6" },
+            { icon: "📊", title: "Data-First Approach", desc: "Every recommendation is backed by your own data, industry benchmarks, and competitive intelligence - not intuition. We use GA4, SEMrush, Ahrefs, and proprietary analysis tools.", color: "#a78bfa" },
             { icon: "🤖", title: "AI-Native Thinking", desc: "Our consultants think about AI automation from the start. Where others suggest hiring, we design systems. Where others suggest tools, we build integrations. The result: a more scalable, lower-cost growth engine.", color: "#06b6d4" },
           ].map((item, i) => (
             <Reveal key={i} delay={i * 0.1}>

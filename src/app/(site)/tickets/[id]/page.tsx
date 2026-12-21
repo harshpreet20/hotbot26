@@ -8,13 +8,13 @@ import { useRecaptcha } from "@/hooks/useRecaptcha";
 const STATUS_META: Record<string, { label: string; color: string; icon: string }> = {
   open:        { label: "Open",        color: "#3b82f6", icon: "📬" },
   in_progress: { label: "In Progress", color: "#f59e0b", icon: "🔄" },
-  waiting:     { label: "Waiting",     color: "#8b5cf6", icon: "⏳" },
+  waiting:     { label: "Waiting",     color: "#a78bfa", icon: "⏳" },
   resolved:    { label: "Resolved",    color: "#22c55e", icon: "✅" },
-  closed:      { label: "Closed",      color: "#475569", icon: "🔒" },
+  closed:      { label: "Closed",      color: "#8391a7", icon: "🔒" },
 };
 
 const PRIORITY_META: Record<string, { label: string; color: string }> = {
-  low:      { label: "Low",      color: "#64748b" },
+  low:      { label: "Low",      color: "#8a96aa" },
   medium:   { label: "Medium",   color: "#3b82f6" },
   high:     { label: "High",     color: "#f59e0b" },
   critical: { label: "Critical", color: "#ef4444" },
@@ -35,9 +35,16 @@ export default function TicketStatusPage() {
 
   useEffect(() => {
     fetch(`/api/tickets?id=${encodeURIComponent(id)}${lookupEmail ? `&email=${encodeURIComponent(lookupEmail)}` : ""}`)
-      .then((r) => { if (r.status === 404) { setNotFound(true); return null; } return r.json() as Promise<{ ticket: Ticket }>; })
-      .then((d) => { if (d) setTicket(d.ticket); })
-      .catch(console.error)
+      .then(async (r) => {
+        // Any non-OK reply (404, 403 without a matching email, 429, 5xx) or an
+        // empty/non-JSON body is shown as "not found" instead of crashing.
+        if (!r.ok) { setNotFound(true); return null; }
+        const d = (await r.json().catch(() => null)) as { ticket?: Ticket } | null;
+        if (!d?.ticket) { setNotFound(true); return null; }
+        return d;
+      })
+      .then((d) => { if (d?.ticket) setTicket(d.ticket); })
+      .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
   }, [id, lookupEmail]);
 
@@ -51,8 +58,8 @@ export default function TicketStatusPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type: "comment", ticketId: ticket!.id, text: replyText.trim(), requesterName: replyName, requesterEmail: replyMail, recaptchaToken }),
       });
-      const data = await res.json() as { error?: string; comment?: TicketComment };
-      if (!res.ok) { setError(data.error ?? "Failed to add comment."); return; }
+      const data = (await res.json().catch(() => ({}))) as { error?: string; comment?: TicketComment };
+      if (!res.ok || !data.comment) { setError(data.error ?? "Failed to add comment."); return; }
       setTicket((prev) => prev ? { ...prev, comments: [...(prev.comments ?? []), data.comment!] } : prev);
       setReplyText("");
     } finally {

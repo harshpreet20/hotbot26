@@ -124,7 +124,7 @@ const faqSchema = {
 const STATS = [
     { value: 24, suffix: "hr", label: "Briefing Frequency", color: "#06b6d4" },
     { value: 5, suffix: " domains", label: "Competitors Tracked", color: "#3b82f6" },
-    { value: 4, suffix: " hrs", label: "Monthly Reporting Time Saved Per Project", color: "#8b5cf6" },
+    { value: 4, suffix: " hrs", label: "Monthly Reporting Time Saved Per Project", color: "#a78bfa" },
     { value: 100, suffix: "+", label: "Keywords Tracked Per Account", color: "#22c55e" }
 ];
 
@@ -255,7 +255,7 @@ export default function TelegramSeoAssistantPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Daily alerts surface significant ranking movements within 24 hours of occurrence. Weekly summaries provide the strategic overview needed for monthly reporting.`}</p>
         </div>
         <div key="Digital Marketing Agencies" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2" style={{ color: "#8b5cf6" }}>{String.raw`Digital Marketing Agencies`}</h3>
+          <h3 className="font-semibold mb-2" style={{ color: "#a78bfa" }}>{String.raw`Digital Marketing Agencies`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Managing SEO reporting across 10 to 20 client accounts requires significant analyst time per reporting cycle.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Set up per-client Telegram channels. Each client receives automated daily briefings. Reduce reporting overhead by 4 to 6 hours per client per month.`}</p>
         </div>

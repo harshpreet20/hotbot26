@@ -83,7 +83,7 @@ export default function ResetPasswordPage() {
     <div style={{ minHeight: "100vh", background: "#070b17", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 24 }}>
       <div style={{ marginBottom: 28, textAlign: "center" }}>
         <Image src="/hotbot-logo.png" alt="HotBot Studios" width={48} height={48} style={{ borderRadius: 12, marginBottom: 12 }} />
-        <p style={{ color: "#475569", fontSize: 13 }}>Backdrop Dashboard</p>
+        <p style={{ color: "#8391a7", fontSize: 13 }}>Backdrop Dashboard</p>
       </div>
 
       <div style={cardStyle}>
@@ -96,12 +96,12 @@ export default function ResetPasswordPage() {
           <div style={{ textAlign: "center" }}>
             <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#22c55e18", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px", fontSize: 24 }}>✓</div>
             <p style={{ color: "#22c55e", fontWeight: 600, marginBottom: 8 }}>Password updated!</p>
-            <p style={{ color: "#475569", fontSize: 13 }}>Redirecting to dashboard…</p>
+            <p style={{ color: "#8391a7", fontSize: 13 }}>Redirecting to dashboard…</p>
           </div>
         ) : (
           <>
             <h1 style={{ color: "#fff", fontSize: 20, fontWeight: 700, marginBottom: 6 }}>Set new password</h1>
-            <p style={{ color: "#475569", fontSize: 13, marginBottom: 28 }}>Enter a new password for your account.</p>
+            <p style={{ color: "#8391a7", fontSize: 13, marginBottom: 28 }}>Enter a new password for your account.</p>
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div>
                 <label style={{ color: "#94a3b8", fontSize: 12, display: "block", marginBottom: 6 }}>New password</label>

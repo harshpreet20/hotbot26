@@ -127,11 +127,11 @@ export default function PortalDashboardPage() {
         }
         if (ticketsRes.ok) {
           const d = await ticketsRes.json();
-          setTickets(d.tickets ?? d ?? []);
+          setTickets(Array.isArray(d?.tickets) ? d.tickets : []);
         }
         if (invoicesRes.ok) {
           const d = await invoicesRes.json();
-          setInvoices(d.invoices ?? d ?? []);
+          setInvoices(Array.isArray(d?.invoices) ? d.invoices : []);
         }
       } catch {
         // ignore
@@ -223,7 +223,7 @@ export default function PortalDashboardPage() {
                 >
                   {stat.value}
                 </div>
-                <div style={{ fontSize: 13, color: "#64748b", fontWeight: 500 }}>{stat.label}</div>
+                <div style={{ fontSize: 13, color: "#8a96aa", fontWeight: 500 }}>{stat.label}</div>
               </>
             )}
           </div>
@@ -271,7 +271,7 @@ export default function PortalDashboardPage() {
                 ...cardBase,
                 padding: "36px 20px",
                 textAlign: "center",
-                color: "#475569",
+                color: "#8391a7",
                 fontSize: 14,
               }}
             >
@@ -303,7 +303,7 @@ export default function PortalDashboardPage() {
                       >
                         {ticket.title}
                       </div>
-                      <div style={{ fontSize: 12, color: "#475569" }}>
+                      <div style={{ fontSize: 12, color: "#8391a7" }}>
                         <span style={{ fontFamily: "monospace", color: "#6366f1", fontWeight: 600 }}>
                           {ticket.ticketNumber}
                         </span>
@@ -357,7 +357,7 @@ export default function PortalDashboardPage() {
                 ...cardBase,
                 padding: "36px 20px",
                 textAlign: "center",
-                color: "#475569",
+                color: "#8391a7",
                 fontSize: 14,
               }}
             >
@@ -386,7 +386,7 @@ export default function PortalDashboardPage() {
                       >
                         {formatCurrency(invoice.total, invoice.currency)}
                       </div>
-                      <div style={{ fontSize: 12, color: "#475569" }}>
+                      <div style={{ fontSize: 12, color: "#8391a7" }}>
                         <span style={{ fontFamily: "monospace", color: "#6366f1", fontWeight: 600 }}>
                           {invoice.invoiceNumber}
                         </span>

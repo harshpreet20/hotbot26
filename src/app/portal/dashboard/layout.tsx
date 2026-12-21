@@ -120,7 +120,7 @@ export default function PortalDashboardLayout({ children }: { children: React.Re
           <div style={{ fontSize:15, fontWeight:700, color:"#ffffff", letterSpacing:"-0.2px", marginBottom:8 }}>
             HotBot Studios
           </div>
-          <span style={{ display:"inline-block", fontSize:11, fontWeight:500, color:"#8b5cf6", background:"rgba(139,92,246,0.12)", border:"1px solid rgba(139,92,246,0.2)", borderRadius:20, padding:"3px 10px", letterSpacing:"0.4px", textTransform:"uppercase" }}>
+          <span style={{ display:"inline-block", fontSize:11, fontWeight:500, color:"#a78bfa", background:"rgba(139,92,246,0.12)", border:"1px solid rgba(139,92,246,0.2)", borderRadius:20, padding:"3px 10px", letterSpacing:"0.4px", textTransform:"uppercase" }}>
             Client Portal
           </span>
         </div>
@@ -129,7 +129,7 @@ export default function PortalDashboardLayout({ children }: { children: React.Re
         <nav style={{ flex:1, padding:"8px 10px 12px" }}>
           {NAV_GROUPS.map(group => (
             <div key={group.label}>
-              <p style={{ padding:"12px 14px 4px", fontSize:9, fontWeight:700, letterSpacing:"0.1em", textTransform:"uppercase", color:"#334155" }}>
+              <p style={{ padding:"12px 14px 4px", fontSize:9, fontWeight:700, letterSpacing:"0.1em", textTransform:"uppercase", color:"#7c8aa0" }}>
                 {group.label}
               </p>
               {group.items.map(item => {
@@ -164,13 +164,13 @@ export default function PortalDashboardLayout({ children }: { children: React.Re
               <div style={{ fontSize:13, fontWeight:500, color:"#e2e8f0", marginBottom:2, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
                 {user.name || user.email}
               </div>
-              <div style={{ fontSize:11, color:"#475569", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
+              <div style={{ fontSize:11, color:"#8391a7", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
                 {user.email}
               </div>
             </div>
           )}
           <button onClick={handleSignOut}
-            style={{ width:"100%", padding:"9px 12px", background:"transparent", border:"1px solid rgba(255,255,255,0.08)", borderRadius:14, color:"#64748b", fontSize:13, fontWeight:500, cursor:"pointer", display:"flex", alignItems:"center", gap:8, transition:"all 0.15s", marginBottom:8 }}
+            style={{ width:"100%", padding:"9px 12px", background:"transparent", border:"1px solid rgba(255,255,255,0.08)", borderRadius:14, color:"#8a96aa", fontSize:13, fontWeight:500, cursor:"pointer", display:"flex", alignItems:"center", gap:8, transition:"all 0.15s", marginBottom:8 }}
             onMouseEnter={e=>{e.currentTarget.style.color="#e2e8f0";e.currentTarget.style.borderColor="rgba(255,255,255,0.15)";}}
             onMouseLeave={e=>{e.currentTarget.style.color="#64748b";e.currentTarget.style.borderColor="rgba(255,255,255,0.08)";}}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -187,7 +187,7 @@ export default function PortalDashboardLayout({ children }: { children: React.Re
       </aside>
 
       {/* Main content */}
-      <main style={{ flex:1, overflow:"auto", minWidth:0 }}>
+      <main id="main-content" tabIndex={-1} style={{ flex:1, overflow:"auto", minWidth:0, outline:"none" }}>
         {children}
       </main>
 

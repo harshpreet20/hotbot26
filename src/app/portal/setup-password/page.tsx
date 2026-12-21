@@ -225,7 +225,7 @@ function SetupPasswordContent() {
                   readOnly
                   style={{
                     ...inputStyle,
-                    color: "#64748b",
+                    color: "#8a96aa",
                     cursor: "not-allowed",
                     background: "rgba(255,255,255,0.02)",
                   }}
@@ -376,7 +376,7 @@ function SetupPasswordContent() {
           </div>
         )}
 
-        <p style={{ textAlign: "center", marginTop: 20, fontSize: 13, color: "#475569" }}>
+        <p style={{ textAlign: "center", marginTop: 20, fontSize: 13, color: "#8391a7" }}>
           Need help? Contact your account manager.
         </p>
       </div>

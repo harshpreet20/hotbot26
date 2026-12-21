@@ -52,7 +52,7 @@ const CONTENT = [
   {
     heading: "What Separates a Press Release That Gets Covered from One That Gets Deleted",
     body: "Most press releases fail at the first sentence. They open with the company name, the product name, and a generic claim about being excited to announce something - which tells a journalist nothing useful in the two seconds they spend scanning before moving to the next email. Journalists are trained to answer one question instantly: why does this matter to my readers today? A press release that cannot answer that question in its headline and first paragraph will not be read past the second sentence. HotBot Studios employs former print and digital journalists who write press releases the way a journalist would write a news story: leading with the most newsworthy element, supporting it with concrete data and named sources, and framing it in the context of a broader trend that makes the story relevant beyond the company's own interests. The result is press releases that journalists can pull quotes from and use as the basis for their own coverage - rather than releases that require complete rewriting to become publishable.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "PR Newswire, BusinessWire, and Direct Editorial Distribution",

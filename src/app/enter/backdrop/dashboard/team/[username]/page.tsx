@@ -65,12 +65,12 @@ const PRIORITY_COLORS: Record<TicketPriority, string> = {
 };
 
 const STATUS_META: Record<TicketStatus, { label: string; color: string }> = {
-  draft:       { label: "Draft",       color: "#64748b" },
+  draft:       { label: "Draft",       color: "#8a96aa" },
   open:        { label: "Open",        color: "#3b82f6" },
   in_progress: { label: "In Progress", color: "#f59e0b" },
-  waiting:     { label: "Waiting",     color: "#8b5cf6" },
+  waiting:     { label: "Waiting",     color: "#a78bfa" },
   resolved:    { label: "Resolved",    color: "#22c55e" },
-  closed:      { label: "Closed",      color: "#475569" },
+  closed:      { label: "Closed",      color: "#8391a7" },
 };
 
 const ACTIVITY_TYPE_LABELS: Record<string, string> = {
@@ -124,7 +124,7 @@ export default function TeamMemberPage() {
       .finally(() => setLoading(false));
   }, [username, router]);
 
-  const badge = profile ? (ROLE_BADGE[profile.member.role] ?? { label: profile.member.role, color: "#64748b" }) : null;
+  const badge = profile ? (ROLE_BADGE[profile.member.role] ?? { label: profile.member.role, color: "#8a96aa" }) : null;
 
   return (
     <DashboardShell>
@@ -222,7 +222,7 @@ export default function TeamMemberPage() {
                       <tbody>
                         {profile.internalIssues.map((t, i) => {
                           const pColor = PRIORITY_COLORS[t.priority] ?? "#64748b";
-                          const sMeta  = STATUS_META[t.status]       ?? { label: t.status, color: "#64748b" };
+                          const sMeta  = STATUS_META[t.status]       ?? { label: t.status, color: "#8a96aa" };
                           return (
                             <tr
                               key={t.id}

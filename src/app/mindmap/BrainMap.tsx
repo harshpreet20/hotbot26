@@ -669,7 +669,7 @@ export default function BrainMap() {
         <h1 style={{ color: "#e0e7ff", fontSize: 24, fontWeight: 800, margin: 0, lineHeight: 1.15 }}>
           HotBot Studios
         </h1>
-        <p style={{ color: "#334155", fontSize: 11, margin: "5px 0 0", fontWeight: 500 }}>
+        <p style={{ color: "#7c8aa0", fontSize: 11, margin: "5px 0 0", fontWeight: 500 }}>
           AI-Native Digital Agency · Built with Claude + MCP Servers
         </p>
       </div>
@@ -686,7 +686,7 @@ export default function BrainMap() {
         pointerEvents: "none",
         userSelect: "none",
       }}>
-        <p style={{ color: "#475569", fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 9px" }}>
+        <p style={{ color: "#8391a7", fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", margin: "0 0 9px" }}>
           Systems
         </p>
         {(Object.entries(CAT_NAMES) as [Cat, string][]).map(([cat, label]) => (
@@ -697,7 +697,7 @@ export default function BrainMap() {
               boxShadow: `0 0 7px ${COLORS[cat]}99`,
               flexShrink: 0,
             }} />
-            <span style={{ color: "#64748b", fontSize: 11 }}>{label}</span>
+            <span style={{ color: "#8a96aa", fontSize: 11 }}>{label}</span>
           </div>
         ))}
       </div>
@@ -725,7 +725,7 @@ export default function BrainMap() {
             style={{
               position: "absolute", top: 12, right: 12,
               background: "rgba(255,255,255,0.06)", border: "none",
-              borderRadius: 6, color: "#475569", fontSize: 14,
+              borderRadius: 6, color: "#8391a7", fontSize: 14,
               width: 24, height: 24, cursor: "pointer",
               display: "flex", alignItems: "center", justifyContent: "center",
             }}
@@ -743,7 +743,7 @@ export default function BrainMap() {
             </span>
           </div>
 
-          <p style={{ color: "#64748b", fontSize: 12, margin: "0 0 12px", lineHeight: 1.5 }}>
+          <p style={{ color: "#8a96aa", fontSize: 12, margin: "0 0 12px", lineHeight: 1.5 }}>
             {selected.desc}
           </p>
 
@@ -761,7 +761,7 @@ export default function BrainMap() {
           {/* Connected nodes */}
           {(CONNECTIONS.get(selected.id) ?? []).length > 0 && (
             <div>
-              <p style={{ color: "#334155", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 8px" }}>
+              <p style={{ color: "#7c8aa0", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 8px" }}>
                 Connected Systems ({(CONNECTIONS.get(selected.id) ?? []).length})
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -818,7 +818,7 @@ export default function BrainMap() {
               {tooltip.node.label}
             </span>
           </div>
-          <p style={{ color: "#64748b", fontSize: 11, margin: 0, lineHeight: 1.5 }}>
+          <p style={{ color: "#8a96aa", fontSize: 11, margin: 0, lineHeight: 1.5 }}>
             {tooltip.node.desc}
           </p>
           <p style={{
@@ -866,9 +866,9 @@ export default function BrainMap() {
         WebkitBackdropFilter: "blur(12px)",
         pointerEvents: "none", userSelect: "none",
       }}>
-        <span style={{ fontSize: 10, color: "#334155", fontWeight: 500 }}>Built with</span>
+        <span style={{ fontSize: 10, color: "#7c8aa0", fontWeight: 500 }}>Built with</span>
         <span style={{ fontSize: 10, color: "#818cf8", fontWeight: 700 }}>Claude Code</span>
-        <span style={{ fontSize: 10, color: "#334155" }}>+</span>
+        <span style={{ fontSize: 10, color: "#7c8aa0" }}>+</span>
         <span style={{ fontSize: 10, color: "#fbbf24", fontWeight: 700 }}>MCP Servers</span>
       </div>
 

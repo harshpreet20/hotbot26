@@ -134,7 +134,7 @@ export default function PortalProjectDetailPage() {
   ];
 
   if (loading) return (
-    <div style={{ minHeight:"100vh", background:"#0a0f1e", display:"flex", alignItems:"center", justifyContent:"center", color:"#64748b" }}>Loading…</div>
+    <div style={{ minHeight:"100vh", background:"#0a0f1e", display:"flex", alignItems:"center", justifyContent:"center", color:"#8a96aa" }}>Loading…</div>
   );
   if (!project) return null;
 
@@ -143,19 +143,19 @@ export default function PortalProjectDetailPage() {
 
       {/* Header */}
       <div style={{ marginBottom:24 }}>
-        <Link href="/portal/dashboard/projects" style={{ color:"#64748b", fontSize:13, textDecoration:"none", display:"inline-flex", alignItems:"center", gap:6, marginBottom:12 }}>
+        <Link href="/portal/dashboard/projects" style={{ color:"#8a96aa", fontSize:13, textDecoration:"none", display:"inline-flex", alignItems:"center", gap:6, marginBottom:12 }}>
           ← Projects
         </Link>
         <div style={{ display:"flex", alignItems:"flex-start", gap:16 }}>
           <div style={{ width:14, height:14, borderRadius:"50%", background:project.color??STATUS_COLORS[project.status], flexShrink:0, marginTop:6 }} />
           <div style={{ flex:1 }}>
             <h1 style={{ fontSize:22, fontWeight:700, color:"#ffffff", margin:0 }}>{project.name}</h1>
-            {project.description && <p style={{ color:"#64748b", fontSize:13, marginTop:4 }}>{project.description}</p>}
+            {project.description && <p style={{ color:"#8a96aa", fontSize:13, marginTop:4 }}>{project.description}</p>}
             <div style={{ display:"flex", gap:12, flexWrap:"wrap", marginTop:8 }}>
               <span style={{ fontSize:11, padding:"3px 10px", borderRadius:20, background:`${STATUS_COLORS[project.status]}22`, color:STATUS_COLORS[project.status], border:`1px solid ${STATUS_COLORS[project.status]}44`, fontWeight:600, textTransform:"uppercase", letterSpacing:"0.5px" }}>
                 {project.status.replace("_"," ")}
               </span>
-              {project.startDate && <span style={{ fontSize:12, color:"#64748b" }}>📅 {fmtDate(project.startDate)} → {fmtDate(project.endDate)}</span>}
+              {project.startDate && <span style={{ fontSize:12, color:"#8a96aa" }}>📅 {fmtDate(project.startDate)} → {fmtDate(project.endDate)}</span>}
             </div>
           </div>
         </div>
@@ -190,7 +190,7 @@ export default function PortalProjectDetailPage() {
                   <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:8 }}>
                     <div style={{ width:8, height:8, borderRadius:"50%", background:TASK_STATUS_COLORS[col] }} />
                     <span style={{ fontSize:11, fontWeight:600, color:"#94a3b8", textTransform:"uppercase", letterSpacing:"0.5px" }}>{COL_LABELS[col]}</span>
-                    <span style={{ fontSize:11, color:"#475569", marginLeft:"auto" }}>{tasks.filter(t=>t.status===col).length}</span>
+                    <span style={{ fontSize:11, color:"#8391a7", marginLeft:"auto" }}>{tasks.filter(t=>t.status===col).length}</span>
                   </div>
                   <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
                     {tasks.filter(t=>t.status===col).map(task => (
@@ -198,12 +198,12 @@ export default function PortalProjectDetailPage() {
                         <p style={{ color:"#e2e8f0", fontSize:13, fontWeight:500, marginBottom:6 }}>{task.title}</p>
                         <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
                           <span style={{ fontSize:10, padding:"2px 8px", borderRadius:20, background:`${PRIORITY_COLORS[task.priority]}22`, color:PRIORITY_COLORS[task.priority] }}>{task.priority}</span>
-                          {task.dueDate && <span style={{ fontSize:10, color:"#64748b" }}>{fmtDate(task.dueDate)}</span>}
+                          {task.dueDate && <span style={{ fontSize:10, color:"#8a96aa" }}>{fmtDate(task.dueDate)}</span>}
                         </div>
                       </div>
                     ))}
                     {tasks.filter(t=>t.status===col).length === 0 && (
-                      <div style={{ ...CARD, padding:"16px", textAlign:"center" }}><p style={{ color:"#334155", fontSize:12 }}>Empty</p></div>
+                      <div style={{ ...CARD, padding:"16px", textAlign:"center" }}><p style={{ color:"#7c8aa0", fontSize:12 }}>Empty</p></div>
                     )}
                   </div>
                 </div>
@@ -217,19 +217,19 @@ export default function PortalProjectDetailPage() {
                 <thead>
                   <tr style={{ background:"rgba(255,255,255,0.03)" }}>
                     {["Task","Priority","Status","Due Date"].map(h => (
-                      <th key={h} style={{ padding:"10px 14px", textAlign:"left", fontSize:11, fontWeight:600, color:"#64748b", textTransform:"uppercase", letterSpacing:"0.5px" }}>{h}</th>
+                      <th key={h} style={{ padding:"10px 14px", textAlign:"left", fontSize:11, fontWeight:600, color:"#8a96aa", textTransform:"uppercase", letterSpacing:"0.5px" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {tasks.length === 0 ? (
-                    <tr><td colSpan={4} style={{ padding:"24px", textAlign:"center", color:"#475569", fontSize:13 }}>No tasks yet</td></tr>
+                    <tr><td colSpan={4} style={{ padding:"24px", textAlign:"center", color:"#8391a7", fontSize:13 }}>No tasks yet</td></tr>
                   ) : tasks.map(task => (
                     <tr key={task.id} style={{ borderTop:"1px solid rgba(255,255,255,0.05)" }}>
                       <td style={{ padding:"10px 14px", fontSize:13, color:"#e2e8f0" }}>{task.title}</td>
                       <td style={{ padding:"10px 14px" }}><span style={{ fontSize:11, padding:"2px 8px", borderRadius:20, background:`${PRIORITY_COLORS[task.priority]}22`, color:PRIORITY_COLORS[task.priority] }}>{task.priority}</span></td>
                       <td style={{ padding:"10px 14px" }}><span style={{ fontSize:11, padding:"2px 8px", borderRadius:20, background:`${TASK_STATUS_COLORS[task.status]}22`, color:TASK_STATUS_COLORS[task.status] }}>{task.status.replace("_"," ")}</span></td>
-                      <td style={{ padding:"10px 14px", fontSize:12, color:"#64748b" }}>{fmtDate(task.dueDate)}</td>
+                      <td style={{ padding:"10px 14px", fontSize:12, color:"#8a96aa" }}>{fmtDate(task.dueDate)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -240,7 +240,7 @@ export default function PortalProjectDetailPage() {
           {view === "gantt" && (
             <div style={{ ...CARD, overflowX:"auto" }}>
               {ganttTasks.length === 0 ? (
-                <p style={{ color:"#64748b", fontSize:13, textAlign:"center", padding:"24px" }}>No tasks with due dates to display on Gantt</p>
+                <p style={{ color:"#8a96aa", fontSize:13, textAlign:"center", padding:"24px" }}>No tasks with due dates to display on Gantt</p>
               ) : (
                 <div style={{ minWidth:500 }}>
                   {ganttTasks.map(task => {
@@ -278,7 +278,7 @@ export default function PortalProjectDetailPage() {
               <div key={f.id} style={{ ...CARD }}>
                 <div style={{ fontSize:28, marginBottom:8 }}>{f.mimeType.startsWith("image/")?"🖼️":f.mimeType==="application/pdf"?"📄":f.mimeType.includes("word")?"📝":"📁"}</div>
                 <p style={{ fontSize:13, fontWeight:500, color:"#e2e8f0", marginBottom:4, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{f.fileName}</p>
-                <p style={{ fontSize:11, color:"#64748b", marginBottom:8 }}>{fmt(f.fileSize)} · {f.uploadedBy}</p>
+                <p style={{ fontSize:11, color:"#8a96aa", marginBottom:8 }}>{fmt(f.fileSize)} · {f.uploadedBy}</p>
                 <div style={{ display:"flex", gap:6 }}>
                   <a href={f.fileUrl} target="_blank" rel="noreferrer" style={{ fontSize:11, padding:"4px 10px", borderRadius:8, background:"rgba(255,255,255,0.06)", color:"#94a3b8", textDecoration:"none" }}>Download</a>
                   {f.uploadedByType === "client" && (
@@ -287,7 +287,7 @@ export default function PortalProjectDetailPage() {
                 </div>
               </div>
             ))}
-            {files.length === 0 && <p style={{ color:"#64748b", fontSize:13, gridColumn:"1/-1", textAlign:"center", padding:"32px" }}>No shared files yet.</p>}
+            {files.length === 0 && <p style={{ color:"#8a96aa", fontSize:13, gridColumn:"1/-1", textAlign:"center", padding:"32px" }}>No shared files yet.</p>}
           </div>
         </div>
       )}
@@ -295,12 +295,12 @@ export default function PortalProjectDetailPage() {
       {/* ── MEETINGS TAB ── */}
       {tab === "meetings" && (
         <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-          {meetings.length === 0 && <p style={{ color:"#64748b", fontSize:13, textAlign:"center", padding:"32px" }}>No meetings scheduled for this project.</p>}
+          {meetings.length === 0 && <p style={{ color:"#8a96aa", fontSize:13, textAlign:"center", padding:"32px" }}>No meetings scheduled for this project.</p>}
           {meetings.map(m => (
             <div key={m.id} style={{ ...CARD, display:"flex", alignItems:"center", gap:16, flexWrap:"wrap" }}>
               <div style={{ flex:1 }}>
                 <p style={{ color:"#e2e8f0", fontSize:14, fontWeight:600, marginBottom:4 }}>{m.title}</p>
-                <p style={{ color:"#64748b", fontSize:12 }}>{fmtDate(m.startTime)} · {new Date(m.startTime).toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"})} – {new Date(m.endTime).toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"})}</p>
+                <p style={{ color:"#8a96aa", fontSize:12 }}>{fmtDate(m.startTime)} · {new Date(m.startTime).toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"})} – {new Date(m.endTime).toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"})}</p>
               </div>
               {m.meetLink && <a href={m.meetLink} target="_blank" rel="noreferrer" style={{ fontSize:12, padding:"6px 14px", borderRadius:10, background:"rgba(99,102,241,0.12)", color:"#818cf8", border:"1px solid rgba(99,102,241,0.25)", textDecoration:"none" }}>Join</a>}
               <span style={{ fontSize:11, padding:"3px 10px", borderRadius:20, background:"rgba(255,255,255,0.06)", color:"#94a3b8" }}>{m.status}</span>
@@ -312,7 +312,7 @@ export default function PortalProjectDetailPage() {
       {/* ── DOCUMENTS TAB ── */}
       {tab === "documents" && (
         <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
-          {docs.length === 0 && <p style={{ color:"#64748b", fontSize:13, textAlign:"center", padding:"32px" }}>No documents shared yet.</p>}
+          {docs.length === 0 && <p style={{ color:"#8a96aa", fontSize:13, textAlign:"center", padding:"32px" }}>No documents shared yet.</p>}
           {docs.map(doc => (
             <div key={doc.id} style={{ ...CARD }}>
               <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:12 }}>
@@ -323,10 +323,10 @@ export default function PortalProjectDetailPage() {
               {/* Comments */}
               {doc.comments.length > 0 && (
                 <div style={{ marginBottom:10 }}>
-                  <p style={{ fontSize:11, fontWeight:600, color:"#64748b", marginBottom:6, textTransform:"uppercase", letterSpacing:"0.5px" }}>Comments</p>
+                  <p style={{ fontSize:11, fontWeight:600, color:"#8a96aa", marginBottom:6, textTransform:"uppercase", letterSpacing:"0.5px" }}>Comments</p>
                   {doc.comments.map(c => (
                     <div key={c.id} style={{ background:"rgba(255,255,255,0.03)", borderRadius:10, padding:"8px 12px", marginBottom:6 }}>
-                      <p style={{ fontSize:12, color:"#94a3b8", fontWeight:500, marginBottom:2 }}>{c.author} <span style={{ color:"#475569", fontWeight:400 }}>· {fmtDate(c.createdAt)}</span></p>
+                      <p style={{ fontSize:12, color:"#94a3b8", fontWeight:500, marginBottom:2 }}>{c.author} <span style={{ color:"#8391a7", fontWeight:400 }}>· {fmtDate(c.createdAt)}</span></p>
                       <p style={{ fontSize:13, color:"#e2e8f0" }}>{c.text}</p>
                     </div>
                   ))}
@@ -339,7 +339,7 @@ export default function PortalProjectDetailPage() {
                   <button onClick={() => { setCommentDocId(null); setCommentText(""); }} style={{ padding:"8px 12px", borderRadius:12, fontSize:13, cursor:"pointer", background:"rgba(255,255,255,0.06)", border:"1px solid rgba(255,255,255,0.1)", color:"#94a3b8" }}>✕</button>
                 </div>
               ) : (
-                <button onClick={() => setCommentDocId(doc.id)} style={{ fontSize:12, padding:"5px 12px", borderRadius:10, cursor:"pointer", background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", color:"#64748b" }}>+ Comment</button>
+                <button onClick={() => setCommentDocId(doc.id)} style={{ fontSize:12, padding:"5px 12px", borderRadius:10, cursor:"pointer", background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", color:"#8a96aa" }}>+ Comment</button>
               )}
             </div>
           ))}

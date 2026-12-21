@@ -34,7 +34,7 @@ const FORM_COLORS: Record<string, string> = {
 
 const STATUS_META: Record<LeadStatus, { label: string; color: string }> = {
   new:          { label: "New",          color: "#3b82f6" },
-  contacted:    { label: "Contacted",    color: "#8b5cf6" },
+  contacted:    { label: "Contacted",    color: "#a78bfa" },
   qualified:    { label: "Qualified",    color: "#06b6d4" },
   proposal:     { label: "Proposal",     color: "#f59e0b" },
   negotiation:  { label: "Negotiation",  color: "#f97316" },

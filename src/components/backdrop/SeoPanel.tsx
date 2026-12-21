@@ -31,7 +31,7 @@ const STATUS_COLOR: Record<SeoCheckStatus, string> = {
 
 const TAB_META: Record<AnalysisTab, { label: string; desc: string; color: string }> = {
   seo: { label: "SEO", desc: "Google search ranking", color: "#3b82f6" },
-  aeo: { label: "AEO", desc: "AI answer engines", color: "#8b5cf6" },
+  aeo: { label: "AEO", desc: "AI answer engines", color: "#a78bfa" },
   geo: { label: "GEO", desc: "GenAI citations", color: "#06b6d4" },
   local: { label: "Local", desc: "Maps & local pack", color: "#22c55e" },
   readability: { label: "Read", desc: "Readability & style", color: "#f97316" },

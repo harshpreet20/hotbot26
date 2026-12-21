@@ -125,7 +125,7 @@ const faqSchema = {
 
 const STATS = [
     { value: 68, suffix: "%", label: "of B2B Buyers Start with Search", color: "#3b82f6" },
-    { value: 14, suffix: "x", label: "Higher Close Rate vs Outbound", color: "#8b5cf6" },
+    { value: 14, suffix: "x", label: "Higher Close Rate vs Outbound", color: "#a78bfa" },
     { value: 90, suffix: " days", label: "To First Ranking Movements", color: "#06b6d4" },
     { value: 0, suffix: " cost per click", label: "Organic Traffic", color: "#22c55e" }
 ];
@@ -254,7 +254,7 @@ export default function SeoPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Topical authority strategy targeting mid-funnel buyer intent keywords where established players have gaps. Cluster content builds authority faster than trying to outrank pillar pages head-on.`}</p>
         </div>
         <div key="Professional Services Firms" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#8b5cf6" }}>{String.raw`Professional Services Firms`}</h3>
+          <h3 className="font-semibold mb-2 text-sm" style={{ color: "#a78bfa" }}>{String.raw`Professional Services Firms`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Generating qualified inbound inquiry without over-reliance on referrals and networking.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Expertise-led content targeting high-intent service queries. FAQ content optimized for AI overviews. Local SEO capturing geographic service area searches.`}</p>
         </div>

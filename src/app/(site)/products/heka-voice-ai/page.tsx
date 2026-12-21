@@ -123,7 +123,7 @@ const faqSchema = {
 
 const STATS = [
     { value: 100, suffix: "%", label: "Call Answer Rate", color: "#3b82f6" },
-    { value: 40, suffix: "%", label: "Avg Qualification Improvement", color: "#8b5cf6" },
+    { value: 40, suffix: "%", label: "Avg Qualification Improvement", color: "#a78bfa" },
     { value: 7, suffix: " days", label: "Average Deploy Time", color: "#06b6d4" },
     { value: 500, suffix: "+", label: "Calls Handled Monthly Per Client", color: "#22c55e" }
 ];
@@ -250,7 +250,7 @@ export default function HekaVoiceAiPage() {
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Heka qualifies every inquiry against buyer budget, timeline, and property criteria. Books viewings directly into agent calendars. No lead falls through between showing appointments.`}</p>
         </div>
         <div key="Medical and Dental Practices" className="p-6 rounded-2xl border" style={{ background: "#8b5cf608", borderColor: "#8b5cf620" }}>
-          <h3 className="font-semibold mb-2" style={{ color: "#8b5cf6" }}>{String.raw`Medical and Dental Practices`}</h3>
+          <h3 className="font-semibold mb-2" style={{ color: "#a78bfa" }}>{String.raw`Medical and Dental Practices`}</h3>
           <p className="text-slate-400 text-xs leading-relaxed mb-3"><strong className="text-slate-300">Challenge:</strong> {String.raw`Front desk staff cannot handle peak appointment request volume without placing callers on hold.`}</p>
           <p className="text-slate-400 text-xs leading-relaxed"><strong className="text-slate-300">Solution:</strong> {String.raw`Heka handles new patient intake, insurance questions, and appointment scheduling. Frees clinical staff for patient care while reducing caller wait time.`}</p>
         </div>

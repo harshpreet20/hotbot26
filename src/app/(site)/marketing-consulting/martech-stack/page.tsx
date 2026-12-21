@@ -61,7 +61,7 @@ const CONTENT = [
   {
     heading: "Marketing Automation: Building the Sequences and Workflows That Run While You Sleep",
     body: "Marketing automation done well creates a personalised, timely experience for every lead and customer at every stage of the lifecycle - without your team manually triggering each communication. HotBot Studios designs and implements automation architectures across the full customer lifecycle: lead nurturing sequences that respond to specific behaviour signals (page visits, content downloads, email engagement) rather than sending the same generic drip to every subscriber; lead scoring models that surface the contacts most likely to convert based on fit and intent signals; handoff workflows that route qualified leads to the right sales rep with full context at the right moment; and post-purchase sequences that drive product adoption, reduce churn, and generate referrals. We implement these workflows on your chosen automation platform (HubSpot, ActiveCampaign, Marketo, Klaviyo, or Braze), document every flow for your team to maintain, and build the monitoring dashboards that show you whether each automation is performing as designed.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Analytics Infrastructure: Building the Single Source of Truth Your Team Needs",

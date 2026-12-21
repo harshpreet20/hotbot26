@@ -126,7 +126,7 @@ const faqSchema = {
 
 const STATS = [
   { value: 100, suffix: "%", label: "Inbound Call Coverage", color: "#3b82f6" },
-  { value: 40, suffix: "%", label: "Qualification Improvement", color: "#8b5cf6" },
+  { value: 40, suffix: "%", label: "Qualification Improvement", color: "#a78bfa" },
   { value: 0, suffix: " manual entry", label: "After Each Call", color: "#06b6d4" },
   { value: 7, suffix: " days", label: "Enterprise Deployment", color: "#22c55e" },
 ];
@@ -207,7 +207,7 @@ const USE_CASES = [
   {
     segment: "Healthcare Networks",
     desc: "Route patients by specialty, capture intake data securely, and reduce front desk call volume without sacrificing patient experience.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     segment: "Professional Services Firms",
@@ -343,7 +343,7 @@ export default function EnterpriseAIVoiceReceptionistPage() {
                 n: "03",
                 title: "Intake Variability",
                 desc: "Different representatives gather different information on the same call type. Data quality degrades across locations, reducing operational consistency.",
-                color: "#8b5cf6",
+                color: "#a78bfa",
               },
             ].map((item) => (
               <div

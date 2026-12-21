@@ -493,7 +493,7 @@ export default function UsersPage() {
                 ))}
                 <div
                   className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs"
-                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "#64748b" }}
+                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "#8a96aa" }}
                 >
                   <span className="font-bold">{users.length}</span>
                   <span>total</span>

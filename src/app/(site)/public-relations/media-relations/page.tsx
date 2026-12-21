@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "500+ Active Journalist Relationships Across National, Trade, and Digital Media",
     body: "Our media relations team maintains active working relationships with journalists and editors at major national publications (Forbes, Inc., Entrepreneur, Fast Company, Wall Street Journal, Business Insider), sector-specific trade publications (TechCrunch, VentureBeat, and vertical-specific trade press for your industry), and high-traffic digital publications that drive referral traffic and SEO value alongside brand credibility. These relationships are built through years of delivering reliable, well-sourced stories - which means our pitches get read, our follow-up calls get returned, and our clients get featured in publications where cold outreach from most agencies goes unanswered. When we pitch your story to a journalist, we are putting our credibility on the line as well as yours - which is why we only pitch stories we genuinely believe will interest their readership.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Story Development: Turning Your Business into a Coverage-Worthy Narrative",

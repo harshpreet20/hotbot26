@@ -61,7 +61,7 @@ const CONTENT = [
   {
     heading: "Interview Frameworks and Candidate Assessment: Separating Signal from Story",
     body: "Marketing candidates are, by professional training, good at presenting themselves effectively. Standard interview processes - CV review, competency-based questions, a 30-minute call with the hiring manager - do not reliably distinguish between candidates who have genuinely built the capabilities your business needs and candidates who are skilled at describing capabilities they have observed in others. HotBot Studios designs structured interview processes that include a technical screen appropriate to the role (channel knowledge test for a performance marketer, editorial assessment for a content lead, attribution model question set for a marketing analyst), a case study exercise based on a real challenge your business faces, and a structured reference check process that asks the right questions of previous managers. We also help hiring managers interpret candidate signals - the signs that indicate genuine ownership mindset, creative problem-solving, and the ability to operate in ambiguity - and avoid the common biases that lead to selecting articulate presenters over effective practitioners.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Onboarding, Coaching, and Ongoing Team Development",

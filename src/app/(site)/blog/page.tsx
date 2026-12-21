@@ -148,7 +148,7 @@ export default function BlogPage() {
               { label: "AI & Automation", href: "/ai-automation", color: "#3b82f6" },
               { label: "SEO & Marketing", href: "/digital-marketing", color: "#22c55e" },
               { label: "Content Production", href: "/content-studio", color: "#ec4899" },
-              { label: "Software Dev", href: "/software-development", color: "#8b5cf6" },
+              { label: "Software Dev", href: "/software-development", color: "#a78bfa" },
               { label: "Public Relations", href: "/public-relations", color: "#f59e0b" },
               { label: "UI/UX Design", href: "/ui-ux-design", color: "#06b6d4" },
             ].map((topic, i) => (

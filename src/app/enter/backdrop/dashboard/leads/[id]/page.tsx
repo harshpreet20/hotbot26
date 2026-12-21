@@ -15,7 +15,7 @@ function getRole() {
 
 const STATUS_META: Record<LeadStatus, { label: string; color: string }> = {
   new:         { label: "New",         color: "#3b82f6" },
-  contacted:   { label: "Contacted",   color: "#8b5cf6" },
+  contacted:   { label: "Contacted",   color: "#a78bfa" },
   qualified:   { label: "Qualified",   color: "#06b6d4" },
   proposal:    { label: "Proposal",    color: "#f59e0b" },
   negotiation: { label: "Negotiation", color: "#f97316" },
@@ -84,15 +84,16 @@ export default function LeadDetailPage() {
         .then((r) => r.json() as Promise<{ invoices: Invoice[] }>),
     ])
       .then(([leadData, updateData, taskData, invoiceData]) => {
-        const l = leadData.leads.find((lead) => lead.id === id);
+        // Any call can fail (401/403/500); treat a missing list as empty rather than crash.
+        const l = (leadData?.leads ?? []).find((lead) => lead.id === id);
         if (!l) { router.replace("/enter/backdrop/dashboard/leads"); return; }
         setLead(l);
         setAssignedTo(l.assignedTo ?? "");
         setStatus(l.status ?? "new");
         setNotes(l.notes ?? "");
-        setUpdates(updateData.updates);
-        setTasks(taskData.tasks);
-        setInvoices(invoiceData.invoices);
+        setUpdates(updateData?.updates ?? []);
+        setTasks(taskData?.tasks ?? []);
+        setInvoices(invoiceData?.invoices ?? []);
       })
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -267,7 +268,7 @@ export default function LeadDetailPage() {
                               onMouseEnter={e=>(e.currentTarget.style.background="rgba(255,255,255,0.05)")}
                               onMouseLeave={e=>(e.currentTarget.style.background="transparent")}>
                               <span style={{ fontWeight:600, color:"#e2e8f0" }}>{m.username}</span>
-                              <span style={{ fontSize:11, color:"#64748b", marginLeft:6 }}>{m.role}</span>
+                              <span style={{ fontSize:11, color:"#8a96aa", marginLeft:6 }}>{m.role}</span>
                             </div>
                           ))}
                         </div>

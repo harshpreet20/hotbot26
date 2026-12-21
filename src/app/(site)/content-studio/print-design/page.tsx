@@ -89,7 +89,7 @@ const SUB_SERVICES = [
 
 const STATS = [
   { value: 3, suffix: "×", label: "More Shares for Infographic Content", color: "#f59e0b" },
-  { value: 200, suffix: "+", label: "Collateral Projects Delivered", color: "#8b5cf6" },
+  { value: 200, suffix: "+", label: "Collateral Projects Delivered", color: "#a78bfa" },
   { value: 5, suffix: "days", label: "Standard Brochure Turnaround", color: "#3b82f6" },
   { value: 48, suffix: "hr", label: "Rush Delivery Available", color: "#22c55e" },
 ];
@@ -151,7 +151,7 @@ export default function PrintDesignPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 {[
                   { pct: "3×", label: "more social shares for infographic content vs plain text articles", color: "#f59e0b" },
-                  { pct: "76%", label: "of B2B buyers say printed or designed materials influence their purchase decision", color: "#8b5cf6" },
+                  { pct: "76%", label: "of B2B buyers say printed or designed materials influence their purchase decision", color: "#a78bfa" },
                   { pct: "40%", label: "higher meeting-to-proposal conversion when pitch decks are professionally designed", color: "#3b82f6" },
                   { pct: "65%", label: "of people are visual learners - design is comprehension, not decoration", color: "#22c55e" },
                 ].map((stat, i) => (
@@ -167,7 +167,7 @@ export default function PrintDesignPage() {
               <div className="space-y-3">
                 {[
                   { stage: "Awareness & Outbound", collateral: "One-pagers, infographics, branded social graphics", priority: "High reach, shareable", color: "#3b82f6", width: 90 },
-                  { stage: "Lead Nurture", collateral: "Brochures, capability documents, case study PDFs", priority: "Builds credibility", color: "#8b5cf6", width: 75 },
+                  { stage: "Lead Nurture", collateral: "Brochures, capability documents, case study PDFs", priority: "Builds credibility", color: "#a78bfa", width: 75 },
                   { stage: "Sales Meetings", collateral: "Pitch decks, product sheets, ROI calculators", priority: "Drives decisions", color: "#f59e0b", width: 85 },
                   { stage: "Trade Shows & Events", collateral: "Pull-up banners, booths, event programmes, swag", priority: "Physical brand presence", color: "#ec4899", width: 70 },
                   { stage: "Post-Sale & Retention", collateral: "Onboarding guides, product manuals, thank-you packaging", priority: "Reduces churn", color: "#22c55e", width: 60 },
@@ -211,7 +211,7 @@ export default function PrintDesignPage() {
               icon: "🖨️",
               title: "Print-Ready by Default",
               desc: "All files are designed with correct bleed (3mm), trim marks, CMYK colour profiles, and 300dpi resolution - ready to send to any commercial printer without pre-press corrections. No surprises when the materials arrive.",
-              color: "#8b5cf6",
+              color: "#a78bfa",
             },
             {
               icon: "📲",
@@ -238,7 +238,7 @@ export default function PrintDesignPage() {
       <section className="relative z-10 px-6 max-w-5xl mx-auto py-10">
         <Reveal>
           <h2 className="text-2xl font-bold text-white text-center mb-6">HotBot Studios Design vs. Freelancer vs. DIY Tools</h2>
-          <div className="overflow-x-auto rounded-2xl" style={{ border: "1px solid rgba(255,255,255,0.08)" }}>
+          <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto rounded-2xl" style={{ border: "1px solid rgba(255,255,255,0.08)" }}>
             <table className="w-full text-sm">
               <thead>
                 <tr style={{ background: "rgba(245,158,11,0.08)" }}>

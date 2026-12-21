@@ -57,7 +57,7 @@ const CONTENT = [
   {
     heading: "Thought Leadership Article Placement in Major Publications",
     body: "Getting an opinion article or bylined piece placed in Forbes, Harvard Business Review, Fast Company, Entrepreneur, or a respected industry trade publication is fundamentally different from getting a company news story covered - it requires a publication to trust that your executive has a perspective worth giving their platform to. HotBot Studios develops thought leadership content through a structured process: identifying the two or three topics where your executive has a genuinely differentiated point of view (not just received wisdom restated), developing that perspective into a compelling argument supported by data and real-world examples, writing the article in a voice that reflects the executive's authentic way of thinking, and pitching it to the editors of the right publications. We maintain relationships with editors at major publications who accept contributor submissions, and we know the content standards and editorial angle that each publication is looking for - dramatically improving placement rates versus cold outreach.",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     heading: "Industry Award Submissions: A Systematic Approach to Winning Recognition",

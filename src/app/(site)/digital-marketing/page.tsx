@@ -95,7 +95,7 @@ const SUB_SERVICES = [
 
 const STATS = [
   { value: 200, suffix: "%", label: "Average Conversion Increase", color: "#3b82f6" },
-  { value: 3, suffix: "x", label: "Average ROAS", color: "#8b5cf6" },
+  { value: 3, suffix: "x", label: "Average ROAS", color: "#a78bfa" },
   { value: 85, suffix: "%", label: "Client Retention Rate", color: "#22c55e" },
   { value: 150, suffix: "+", label: "Campaigns Managed", color: "#f59e0b" },
 ];
@@ -165,7 +165,7 @@ export default function MarketingServicesPage() {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
                 {[
                   { channel: "Google Search Ads", roas: "4.2×", color: "#3b82f6" },
-                  { channel: "SEO (Organic)", roas: "5.8×", color: "#8b5cf6" },
+                  { channel: "SEO (Organic)", roas: "5.8×", color: "#a78bfa" },
                   { channel: "Meta Ads", roas: "3.1×", color: "#06b6d4" },
                   { channel: "Email Marketing", roas: "42×", color: "#22c55e" },
                   { channel: "LinkedIn Ads (B2B)", roas: "2.4×", color: "#f59e0b" },
@@ -183,7 +183,7 @@ export default function MarketingServicesPage() {
               <div className="flex h-8 rounded-full overflow-hidden gap-0.5">
                 {[
                   { label: "Google Ads", pct: 35, color: "#3b82f6" },
-                  { label: "SEO/Content", pct: 25, color: "#8b5cf6" },
+                  { label: "SEO/Content", pct: 25, color: "#a78bfa" },
                   { label: "Meta Ads", pct: 20, color: "#06b6d4" },
                   { label: "Email", pct: 10, color: "#22c55e" },
                   { label: "Other", pct: 10, color: "#f59e0b" },
@@ -198,7 +198,7 @@ export default function MarketingServicesPage() {
               <div className="flex flex-wrap gap-3 mt-3 justify-center">
                 {[
                   { label: "Google Ads 35%", color: "#3b82f6" },
-                  { label: "SEO/Content 25%", color: "#8b5cf6" },
+                  { label: "SEO/Content 25%", color: "#a78bfa" },
                   { label: "Meta Ads 20%", color: "#06b6d4" },
                   { label: "Email 10%", color: "#22c55e" },
                   { label: "Other 10%", color: "#f59e0b" },
@@ -226,7 +226,7 @@ export default function MarketingServicesPage() {
       <section className="relative z-10 px-6 max-w-5xl mx-auto py-10">
         <Reveal>
           <h2 className="text-2xl font-bold text-white text-center mb-6">HotBot Studios Digital Marketing vs. Other Options</h2>
-          <div className="overflow-x-auto rounded-2xl" style={{ border: "1px solid rgba(255,255,255,0.08)" }}>
+          <div tabIndex={0} role="region" aria-label="Scrollable table" className="overflow-x-auto rounded-2xl" style={{ border: "1px solid rgba(255,255,255,0.08)" }}>
             <table className="w-full text-sm">
               <thead>
                 <tr style={{ background: "rgba(59,130,246,0.08)" }}>

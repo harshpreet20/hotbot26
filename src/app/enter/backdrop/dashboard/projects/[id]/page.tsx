@@ -456,7 +456,7 @@ export default function ProjectDetailPage() {
 
   if (loading) return (
     <DashboardShell>
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"center", height:"60vh", color:"#64748b" }}>Loading project…</div>
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"center", height:"60vh", color:"#8a96aa" }}>Loading project…</div>
     </DashboardShell>
   );
 
@@ -490,21 +490,21 @@ export default function ProjectDetailPage() {
 
         {/* Header */}
         <div style={{ marginBottom:24 }}>
-          <Link href="/enter/backdrop/dashboard/projects" style={{ color:"#64748b", fontSize:13, textDecoration:"none", display:"inline-flex", alignItems:"center", gap:6, marginBottom:12 }}>
+          <Link href="/enter/backdrop/dashboard/projects" style={{ color:"#8a96aa", fontSize:13, textDecoration:"none", display:"inline-flex", alignItems:"center", gap:6, marginBottom:12 }}>
             ← Projects
           </Link>
           <div style={{ display:"flex", alignItems:"flex-start", gap:16, flexWrap:"wrap" }}>
             <div style={{ width:14, height:14, borderRadius:"50%", background:project.color??STATUS_COLORS[project.status], flexShrink:0, marginTop:6 }} />
             <div style={{ flex:1 }}>
               <h1 style={{ fontSize:22, fontWeight:700, color:"#ffffff", margin:0 }}>{project.name}</h1>
-              {project.description && <p style={{ color:"#64748b", fontSize:13, marginTop:4 }}>{project.description}</p>}
+              {project.description && <p style={{ color:"#8a96aa", fontSize:13, marginTop:4 }}>{project.description}</p>}
               <div style={{ display:"flex", gap:12, flexWrap:"wrap", marginTop:8 }}>
                 <span style={{ fontSize:11, padding:"3px 10px", borderRadius:20, background:`${STATUS_COLORS[project.status]}22`, color:STATUS_COLORS[project.status], border:`1px solid ${STATUS_COLORS[project.status]}44`, fontWeight:600, textTransform:"uppercase", letterSpacing:"0.5px" }}>
                   {project.status.replace("_"," ")}
                 </span>
                 {project.clientName && <span style={{ fontSize:12, color:"#94a3b8" }}>👤 {project.clientName}</span>}
-                {project.startDate  && <span style={{ fontSize:12, color:"#64748b" }}>📅 {fmtDate(project.startDate)} → {fmtDate(project.endDate)}</span>}
-                {project.budget     && <span style={{ fontSize:12, color:"#64748b" }}>💰 {project.currency??""} {(project.budget/100).toLocaleString()}</span>}
+                {project.startDate  && <span style={{ fontSize:12, color:"#8a96aa" }}>📅 {fmtDate(project.startDate)} → {fmtDate(project.endDate)}</span>}
+                {project.budget     && <span style={{ fontSize:12, color:"#8a96aa" }}>💰 {project.currency??""} {(project.budget/100).toLocaleString()}</span>}
               </div>
             </div>
           </div>
@@ -538,21 +538,21 @@ export default function ProjectDetailPage() {
             {showTaskForm && (
               <div style={{ ...CARD, marginBottom:16, display:"flex", gap:12, flexWrap:"wrap", alignItems:"flex-end" }}>
                 <div style={{ flex:1, minWidth:160 }}>
-                  <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Task Title *</label>
+                  <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Task Title *</label>
                   <input style={INPUT} value={taskTitle} onChange={e=>setTaskTitle(e.target.value)} placeholder="Task title…" />
                 </div>
                 <div>
-                  <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Priority</label>
+                  <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Priority</label>
                   <select style={{ ...INPUT, width:"auto" }} value={taskPriority} onChange={e=>setTaskPriority(e.target.value as TaskPriority)}>
                     {["low","medium","high","urgent"].map(p => <option key={p} value={p}>{p}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Due Date</label>
+                  <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Due Date</label>
                   <input type="date" style={{ ...INPUT, width:"auto" }} value={taskDue} onChange={e=>setTaskDue(e.target.value)} />
                 </div>
                 <div style={{ position:"relative" }} ref={assigneeDDRef}>
-                  <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Assignee</label>
+                  <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Assignee</label>
                   <input style={{ ...INPUT, width:150 }} value={taskAssignee}
                     onChange={e=>{ setTaskAssignee(e.target.value); setShowAssigneeDD(true); }}
                     onFocus={()=>setShowAssigneeDD(true)}
@@ -565,7 +565,7 @@ export default function ProjectDetailPage() {
                           onMouseEnter={e=>(e.currentTarget.style.background="rgba(255,255,255,0.05)")}
                           onMouseLeave={e=>(e.currentTarget.style.background="transparent")}>
                           <span style={{ fontWeight:600, color:"#e2e8f0" }}>{m.username}</span>
-                          <span style={{ fontSize:11, color:"#64748b", marginLeft:6 }}>{m.role}</span>
+                          <span style={{ fontSize:11, color:"#8a96aa", marginLeft:6 }}>{m.role}</span>
                         </div>
                       ))}
                     </div>
@@ -585,7 +585,7 @@ export default function ProjectDetailPage() {
                     <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
                       <div style={{ width:8, height:8, borderRadius:"50%", background:TASK_STATUS_COLORS[col] }} />
                       <span style={{ fontSize:11, fontWeight:600, color:"#94a3b8", textTransform:"uppercase", letterSpacing:"0.5px" }}>{COL_LABELS[col]}</span>
-                      <span style={{ fontSize:11, color:"#475569", marginLeft:"auto" }}>{tasks.filter(t=>t.status===col).length}</span>
+                      <span style={{ fontSize:11, color:"#8391a7", marginLeft:"auto" }}>{tasks.filter(t=>t.status===col).length}</span>
                     </div>
                     <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
                       {tasks.filter(t=>t.status===col).map(task => (
@@ -593,13 +593,13 @@ export default function ProjectDetailPage() {
                           <p style={{ color:"#e2e8f0", fontSize:13, fontWeight:500, marginBottom:6 }}>{task.title}</p>
                           <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
                             <span style={{ fontSize:10, padding:"2px 8px", borderRadius:20, background:`${PRIORITY_COLORS[task.priority]}22`, color:PRIORITY_COLORS[task.priority], border:`1px solid ${PRIORITY_COLORS[task.priority]}33` }}>{task.priority}</span>
-                            {task.dueDate && <span style={{ fontSize:10, color:"#64748b" }}>{fmtDate(task.dueDate)}</span>}
-                            {task.assignedTo && <span style={{ fontSize:10, color:"#64748b" }}>@{task.assignedTo}</span>}
+                            {task.dueDate && <span style={{ fontSize:10, color:"#8a96aa" }}>{fmtDate(task.dueDate)}</span>}
+                            {task.assignedTo && <span style={{ fontSize:10, color:"#8a96aa" }}>@{task.assignedTo}</span>}
                           </div>
                           <div style={{ display:"flex", gap:4, marginTop:8, flexWrap:"wrap" }}>
                             {KANBAN_COLS.filter(c=>c!==col).map(c => (
                               <button key={c} onClick={() => void patchTask(task.id, { status:c as TaskStatus })}
-                                style={{ fontSize:9, padding:"2px 7px", borderRadius:8, cursor:"pointer", background:"rgba(255,255,255,0.06)", border:"1px solid rgba(255,255,255,0.08)", color:"#64748b" }}>
+                                style={{ fontSize:9, padding:"2px 7px", borderRadius:8, cursor:"pointer", background:"rgba(255,255,255,0.06)", border:"1px solid rgba(255,255,255,0.08)", color:"#8a96aa" }}>
                                 → {COL_LABELS[c]}
                               </button>
                             ))}
@@ -622,20 +622,20 @@ export default function ProjectDetailPage() {
                   <thead>
                     <tr style={{ background:"rgba(255,255,255,0.03)" }}>
                       {["Title","Priority","Status","Assignee","Due Date","Actions"].map(h => (
-                        <th key={h} style={{ padding:"10px 14px", textAlign:"left", fontSize:11, fontWeight:600, color:"#64748b", textTransform:"uppercase", letterSpacing:"0.5px" }}>{h}</th>
+                        <th key={h} style={{ padding:"10px 14px", textAlign:"left", fontSize:11, fontWeight:600, color:"#8a96aa", textTransform:"uppercase", letterSpacing:"0.5px" }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {tasks.length === 0 ? (
-                      <tr><td colSpan={6} style={{ padding:"24px", textAlign:"center", color:"#475569", fontSize:13 }}>No tasks yet</td></tr>
+                      <tr><td colSpan={6} style={{ padding:"24px", textAlign:"center", color:"#8391a7", fontSize:13 }}>No tasks yet</td></tr>
                     ) : tasks.map(task => (
                       <tr key={task.id} style={{ borderTop:"1px solid rgba(255,255,255,0.05)" }}>
                         <td style={{ padding:"10px 14px", fontSize:13, color:"#e2e8f0" }}>{task.title}</td>
                         <td style={{ padding:"10px 14px" }}><span style={{ fontSize:11, padding:"2px 8px", borderRadius:20, background:`${PRIORITY_COLORS[task.priority]}22`, color:PRIORITY_COLORS[task.priority] }}>{task.priority}</span></td>
                         <td style={{ padding:"10px 14px" }}><span style={{ fontSize:11, padding:"2px 8px", borderRadius:20, background:`${TASK_STATUS_COLORS[task.status]}22`, color:TASK_STATUS_COLORS[task.status] }}>{task.status.replace("_"," ")}</span></td>
                         <td style={{ padding:"10px 14px", fontSize:12, color:"#94a3b8" }}>{task.assignedTo ?? "—"}</td>
-                        <td style={{ padding:"10px 14px", fontSize:12, color:"#64748b" }}>{fmtDate(task.dueDate)}</td>
+                        <td style={{ padding:"10px 14px", fontSize:12, color:"#8a96aa" }}>{fmtDate(task.dueDate)}</td>
                         <td style={{ padding:"10px 14px" }}>
                           <div style={{ display:"flex", gap:6, alignItems:"center", flexWrap:"wrap" }}>
                             <select value={task.status} onChange={e=>void patchTask(task.id, { status:e.target.value as TaskStatus })}
@@ -656,7 +656,7 @@ export default function ProjectDetailPage() {
             {view === "gantt" && (
               <div style={{ ...CARD, overflowX:"auto" }}>
                 {ganttTasks.length === 0 ? (
-                  <p style={{ color:"#64748b", fontSize:13, textAlign:"center", padding:"24px" }}>No tasks with due dates to display on Gantt</p>
+                  <p style={{ color:"#8a96aa", fontSize:13, textAlign:"center", padding:"24px" }}>No tasks with due dates to display on Gantt</p>
                 ) : (
                   <div style={{ minWidth:600 }}>
                     {ganttTasks.map(task => {
@@ -702,7 +702,7 @@ export default function ProjectDetailPage() {
                 <div key={f.id} style={{ ...CARD }}>
                   <div style={{ fontSize:28, marginBottom:8 }}>{f.mimeType.startsWith("image/")?"🖼️":f.mimeType==="application/pdf"?"📄":f.mimeType.includes("word")?"📝":"📁"}</div>
                   <p style={{ fontSize:13, fontWeight:500, color:"#e2e8f0", marginBottom:4, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{f.fileName}</p>
-                  <p style={{ fontSize:11, color:"#64748b", marginBottom:8 }}>{fmt(f.fileSize)} • {f.uploadedBy}</p>
+                  <p style={{ fontSize:11, color:"#8a96aa", marginBottom:8 }}>{fmt(f.fileSize)} • {f.uploadedBy}</p>
                   <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
                     <a href={f.fileUrl} target="_blank" rel="noreferrer" style={{ fontSize:11, padding:"4px 10px", borderRadius:8, background:"rgba(255,255,255,0.06)", color:"#94a3b8", textDecoration:"none" }}>Download</a>
                     <button onClick={() => void toggleVisibility(f.id, f.visibility)}
@@ -714,7 +714,7 @@ export default function ProjectDetailPage() {
                 </div>
               ))}
               {files.filter(f => fileTab === "team" || f.visibility === "both").length === 0 && (
-                <p style={{ color:"#64748b", fontSize:13, gridColumn:"1/-1", textAlign:"center", padding:"32px" }}>No files yet. Upload one to get started.</p>
+                <p style={{ color:"#8a96aa", fontSize:13, gridColumn:"1/-1", textAlign:"center", padding:"32px" }}>No files yet. Upload one to get started.</p>
               )}
             </div>
           </div>
@@ -730,19 +730,19 @@ export default function ProjectDetailPage() {
               <div style={{ ...CARD, marginBottom:16 }}>
                 <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, marginBottom:12 }}>
                   <div style={{ gridColumn:"1/-1" }}>
-                    <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Title *</label>
+                    <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Title *</label>
                     <input style={INPUT} value={meetTitle} onChange={e=>setMeetTitle(e.target.value)} placeholder="Meeting title" />
                   </div>
                   <div>
-                    <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Start *</label>
+                    <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Start *</label>
                     <input type="datetime-local" style={INPUT} value={meetStart} onChange={e=>setMeetStart(e.target.value)} />
                   </div>
                   <div>
-                    <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>End *</label>
+                    <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>End *</label>
                     <input type="datetime-local" style={INPUT} value={meetEnd} onChange={e=>setMeetEnd(e.target.value)} />
                   </div>
                   <div style={{ gridColumn:"1/-1" }}>
-                    <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Meet Link</label>
+                    <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Meet Link</label>
                     <input style={INPUT} value={meetLink} onChange={e=>setMeetLink(e.target.value)} placeholder="https://meet.google.com/…" />
                   </div>
                 </div>
@@ -753,12 +753,12 @@ export default function ProjectDetailPage() {
               </div>
             )}
             <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-              {meetings.length === 0 && <p style={{ color:"#64748b", fontSize:13, textAlign:"center", padding:"32px" }}>No meetings scheduled for this project.</p>}
+              {meetings.length === 0 && <p style={{ color:"#8a96aa", fontSize:13, textAlign:"center", padding:"32px" }}>No meetings scheduled for this project.</p>}
               {meetings.map(m => (
                 <div key={m.id} style={{ ...CARD, display:"flex", alignItems:"center", gap:16, flexWrap:"wrap" }}>
                   <div style={{ flex:1 }}>
                     <p style={{ color:"#e2e8f0", fontSize:14, fontWeight:600, marginBottom:4 }}>{m.title}</p>
-                    <p style={{ color:"#64748b", fontSize:12 }}>{fmtDate(m.startTime)} · {new Date(m.startTime).toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"})} – {new Date(m.endTime).toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"})}</p>
+                    <p style={{ color:"#8a96aa", fontSize:12 }}>{fmtDate(m.startTime)} · {new Date(m.startTime).toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"})} – {new Date(m.endTime).toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"})}</p>
                     {m.notes && <p style={{ color:"#94a3b8", fontSize:12, marginTop:4 }}>{m.notes}</p>}
                   </div>
                   {m.meetLink && <a href={m.meetLink} target="_blank" rel="noreferrer" style={{ fontSize:12, padding:"6px 14px", borderRadius:10, background:"rgba(99,102,241,0.12)", color:"#818cf8", border:"1px solid rgba(99,102,241,0.25)", textDecoration:"none" }}>Join</a>}
@@ -786,10 +786,10 @@ export default function ProjectDetailPage() {
               {boards.map(b => (
                 <div key={b.id} onClick={() => openBoard(b)} style={{ ...CARD, cursor:"pointer", padding:"12px 14px", border:activeBoard?.id===b.id?"1px solid rgba(99,102,241,0.4)":CARD.border, background:activeBoard?.id===b.id?"rgba(99,102,241,0.08)":CARD.background }}>
                   <p style={{ color:"#e2e8f0", fontSize:13, fontWeight:500 }}>{b.name}</p>
-                  {b.lastEditedBy && <p style={{ color:"#64748b", fontSize:10, marginTop:2 }}>By {b.lastEditedBy}</p>}
+                  {b.lastEditedBy && <p style={{ color:"#8a96aa", fontSize:10, marginTop:2 }}>By {b.lastEditedBy}</p>}
                 </div>
               ))}
-              {boards.length === 0 && !showBoardForm && <p style={{ color:"#64748b", fontSize:12, textAlign:"center", padding:"16px 0" }}>No boards yet</p>}
+              {boards.length === 0 && !showBoardForm && <p style={{ color:"#8a96aa", fontSize:12, textAlign:"center", padding:"16px 0" }}>No boards yet</p>}
             </div>
             <div style={{ flex:1, minWidth:0 }}>
               {activeBoard ? (
@@ -800,7 +800,7 @@ export default function ProjectDetailPage() {
                     ))}
                     <input type="color" value={wbColor} onChange={e=>setWbColor(e.target.value)} style={{ width:32, height:32, borderRadius:8, cursor:"pointer", border:"none", background:"none" }} />
                     <input type="range" min={1} max={12} value={wbWidth} onChange={e=>setWbWidth(+e.target.value)} style={{ width:80 }} />
-                    <span style={{ fontSize:11, color:"#64748b" }}>{wbWidth}px</span>
+                    <span style={{ fontSize:11, color:"#8a96aa" }}>{wbWidth}px</span>
                     <div style={{ marginLeft:"auto", display:"flex", gap:8 }}>
                       <button onClick={() => setWbElements([])} style={{ padding:"6px 12px", borderRadius:10, fontSize:12, cursor:"pointer", background:"rgba(248,113,113,0.1)", border:"1px solid rgba(248,113,113,0.2)", color:"#f87171" }}>Clear</button>
                       <button onClick={() => void saveBoard()} disabled={wbSaving} style={{ ...BTN, opacity:wbSaving?0.6:1 }}>{wbSaving?"Saving…":"Save"}</button>
@@ -812,7 +812,7 @@ export default function ProjectDetailPage() {
                   />
                 </div>
               ) : (
-                <div style={{ ...CARD, display:"flex", alignItems:"center", justifyContent:"center", minHeight:300, color:"#475569", fontSize:13 }}>
+                <div style={{ ...CARD, display:"flex", alignItems:"center", justifyContent:"center", minHeight:300, color:"#8391a7", fontSize:13 }}>
                   Select a board to start drawing
                 </div>
               )}
@@ -832,11 +832,11 @@ export default function ProjectDetailPage() {
                 <div style={{ display:"grid", gap:12, marginBottom:16 }}>
                   <div style={{ display:"grid", gridTemplateColumns:"1fr auto", gap:12 }}>
                     <div>
-                      <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Title *</label>
+                      <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Title *</label>
                       <input style={INPUT} value={docTitle} onChange={e=>setDocTitle(e.target.value)} placeholder="e.g. Website Redesign Proposal" />
                     </div>
                     <div>
-                      <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Type</label>
+                      <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Type</label>
                       <select style={{ ...INPUT, width:"auto" }} value={docType} onChange={e=>setDocType(e.target.value as "proposal"|"contract")}>
                         <option value="proposal">Proposal</option>
                         <option value="contract">Contract</option>
@@ -845,7 +845,7 @@ export default function ProjectDetailPage() {
                   </div>
                   {docType === "proposal" && (
                     <div>
-                      <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Project Brief (for AI generation)</label>
+                      <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Project Brief (for AI generation)</label>
                       <textarea rows={3} style={{ ...INPUT, resize:"vertical" }} value={briefInput} onChange={e=>setBriefInput(e.target.value)} placeholder="Describe what the client needs, goals, requirements…" />
                       <button onClick={() => void generateProposal()} disabled={generating||!briefInput.trim()} style={{ marginTop:8, ...BTN, background:"rgba(139,92,246,0.15)", color:"#a78bfa", border:"1px solid rgba(139,92,246,0.3)", opacity:generating||!briefInput.trim()?0.5:1 }}>
                         {generating ? "✨ Generating…" : "✨ Generate with AI"}
@@ -853,7 +853,7 @@ export default function ProjectDetailPage() {
                     </div>
                   )}
                   <div>
-                    <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Content (Markdown)</label>
+                    <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Content (Markdown)</label>
                     <textarea rows={12} style={{ ...INPUT, resize:"vertical", fontFamily:"monospace", fontSize:12 }} value={docContent} onChange={e=>setDocContent(e.target.value)} placeholder="Write or paste document content here…" />
                   </div>
                 </div>
@@ -865,7 +865,7 @@ export default function ProjectDetailPage() {
             )}
 
             <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-              {docs.length === 0 && !showDocForm && <p style={{ color:"#64748b", fontSize:13, textAlign:"center", padding:"32px" }}>No documents yet.</p>}
+              {docs.length === 0 && !showDocForm && <p style={{ color:"#8a96aa", fontSize:13, textAlign:"center", padding:"32px" }}>No documents yet.</p>}
               {docs.map(doc => (
                 <div key={doc.id} style={{ ...CARD, display:"flex", alignItems:"center", gap:16, flexWrap:"wrap" }}>
                   <div style={{ flex:1 }}>
@@ -874,7 +874,7 @@ export default function ProjectDetailPage() {
                       <span style={{ fontSize:11, padding:"2px 8px", borderRadius:20, background:"rgba(255,255,255,0.06)", color:"#94a3b8", textTransform:"capitalize" }}>{doc.type}</span>
                       <span style={{ fontSize:11, padding:"2px 8px", borderRadius:20, background:doc.status==="draft"?"rgba(255,255,255,0.06)":doc.status==="sent"?"rgba(99,102,241,0.15)":doc.status==="signed"?"rgba(34,197,94,0.15)":"rgba(248,113,113,0.15)", color:doc.status==="draft"?"#64748b":doc.status==="sent"?"#818cf8":doc.status==="signed"?"#22c55e":"#f87171", textTransform:"capitalize" }}>{doc.status}</span>
                     </div>
-                    <p style={{ fontSize:11, color:"#64748b" }}>By {doc.createdBy} · {fmtDate(doc.createdAt)}</p>
+                    <p style={{ fontSize:11, color:"#8a96aa" }}>By {doc.createdBy} · {fmtDate(doc.createdAt)}</p>
                   </div>
                   {doc.status === "draft" && isManager && (
                     <button onClick={() => void sendDoc(doc.id)} style={{ fontSize:12, padding:"6px 14px", borderRadius:10, cursor:"pointer", background:"rgba(99,102,241,0.12)", color:"#818cf8", border:"1px solid rgba(99,102,241,0.25)" }}>Send to Client</button>
@@ -894,7 +894,7 @@ export default function ProjectDetailPage() {
                   <div key={s.id} style={{ ...CARD, display:"flex", alignItems:"center", gap:16, cursor:"pointer" }} onClick={() => { setActiveSOP(s); setSopContent(s.content); }}>
                     <div style={{ flex:1 }}>
                       <p style={{ color:"#e2e8f0", fontSize:14, fontWeight:600 }}>{s.title}</p>
-                      <p style={{ color:"#64748b", fontSize:11, marginTop:2 }}>By {s.createdBy} · {fmtDate(s.createdAt)}</p>
+                      <p style={{ color:"#8a96aa", fontSize:11, marginTop:2 }}>By {s.createdBy} · {fmtDate(s.createdAt)}</p>
                     </div>
                     <span style={{ fontSize:12, color:"#818cf8" }}>Edit →</span>
                   </div>
@@ -916,11 +916,11 @@ export default function ProjectDetailPage() {
                 <h3 style={{ color:"#e2e8f0", fontSize:15, fontWeight:600, marginBottom:16 }}>Generate New SOP</h3>
                 <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
                   <div>
-                    <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>SOP Title</label>
+                    <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>SOP Title</label>
                     <input style={INPUT} value={sopTitle} onChange={e=>setSopTitle(e.target.value)} placeholder={`${project.name} SOP`} />
                   </div>
                   <div>
-                    <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Project Brief *</label>
+                    <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Project Brief *</label>
                     <textarea rows={6} style={{ ...INPUT, resize:"vertical" }} value={sopBrief} onChange={e=>setSopBrief(e.target.value)} placeholder="Describe the project scope, goals, stakeholders, technical requirements, deliverables, timeline…" />
                   </div>
                   <button onClick={() => void generateSOP()} disabled={generatingSOP||!sopBrief.trim()} style={{ ...BTN, alignSelf:"flex-start", background:"rgba(139,92,246,0.15)", color:"#a78bfa", border:"1px solid rgba(139,92,246,0.3)", opacity:generatingSOP||!sopBrief.trim()?0.5:1 }}>
@@ -943,21 +943,21 @@ export default function ProjectDetailPage() {
             <div style={{ width:"100%", maxWidth:480, borderRadius:20, padding:24, background:"#0f1629", border:"1px solid rgba(255,255,255,0.12)", display:"flex", flexDirection:"column", gap:16 }}>
               <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
                 <h2 style={{ color:"#e2e8f0", fontSize:16, fontWeight:600 }}>Edit Task</h2>
-                <button onClick={()=>setEditingTask(null)} style={{ color:"#64748b", fontSize:18, background:"none", border:"none", cursor:"pointer", lineHeight:1 }}>✕</button>
+                <button onClick={()=>setEditingTask(null)} style={{ color:"#8a96aa", fontSize:18, background:"none", border:"none", cursor:"pointer", lineHeight:1 }}>✕</button>
               </div>
               <div>
-                <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Title *</label>
+                <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Title *</label>
                 <input style={INPUT} value={editForm.title ?? ""} onChange={e=>setEditForm(f=>({...f,title:e.target.value}))} autoFocus />
               </div>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
                 <div>
-                  <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Priority</label>
+                  <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Priority</label>
                   <select style={INPUT} value={editForm.priority ?? "medium"} onChange={e=>setEditForm(f=>({...f,priority:e.target.value as TaskPriority}))}>
                     {(["low","medium","high","urgent"] as TaskPriority[]).map(p=><option key={p} value={p}>{p}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Status</label>
+                  <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Status</label>
                   <select style={INPUT} value={editForm.status ?? "open"} onChange={e=>setEditForm(f=>({...f,status:e.target.value as TaskStatus}))}>
                     {(["open","in_progress","done","cancelled"] as TaskStatus[]).map(c=><option key={c} value={c}>{{"open":"Open","in_progress":"In Progress","done":"Done","cancelled":"Cancelled"}[c]}</option>)}
                   </select>
@@ -965,7 +965,7 @@ export default function ProjectDetailPage() {
               </div>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
                 <div style={{ position:"relative" }} ref={editAssigneeDDRef}>
-                  <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Assignee</label>
+                  <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Assignee</label>
                   <input style={INPUT} value={editForm.assignedTo ?? ""}
                     onChange={e=>{ setEditForm(f=>({...f,assignedTo:e.target.value})); setShowEditAssigneeDD(true); }}
                     onFocus={()=>setShowEditAssigneeDD(true)}
@@ -978,14 +978,14 @@ export default function ProjectDetailPage() {
                           onMouseEnter={e=>(e.currentTarget.style.background="rgba(255,255,255,0.05)")}
                           onMouseLeave={e=>(e.currentTarget.style.background="transparent")}>
                           <span style={{ fontWeight:600, color:"#e2e8f0" }}>{m.username}</span>
-                          <span style={{ fontSize:11, color:"#64748b", marginLeft:6 }}>{m.role}</span>
+                          <span style={{ fontSize:11, color:"#8a96aa", marginLeft:6 }}>{m.role}</span>
                         </div>
                       ))}
                     </div>
                   )}
                 </div>
                 <div>
-                  <label style={{ fontSize:11, color:"#64748b", display:"block", marginBottom:4 }}>Due Date</label>
+                  <label style={{ fontSize:11, color:"#8a96aa", display:"block", marginBottom:4 }}>Due Date</label>
                   <input type="date" style={INPUT} value={editForm.dueDate ?? ""} onChange={e=>setEditForm(f=>({...f,dueDate:e.target.value||undefined}))} />
                 </div>
               </div>
