@@ -17,15 +17,9 @@ const ADMIN_FILE = process.env.VERCEL
 
 const ADMIN_DEFAULTS_FILE = path.join(process.cwd(), "data", "admin.defaults.json");
 
-// ── Bootstrap credential (bcrypt fallback only) ───────────────────────────────
-const BOOTSTRAP_HASH = "$2b$12$nMk6oS00R.r9/qLpZbClSODAXxibghu4SBa7fv.QqVFUUJqay6Qiu";
-export const BOOTSTRAP_USER: UserRecord = {
-  id:           "bootstrap",
-  username:     "admin",
-  passwordHash: BOOTSTRAP_HASH,
-  role:         "admin",
-  createdAt:    "",
-};
+// There is deliberately no hardcoded fallback admin. A built-in bcrypt hash
+// shipped in source is a password anyone with the repo can read. For an
+// env-only admin, set BLOG_ADMIN_PASSWORD_HASH (see getEnvFallbackUser).
 
 interface LegacyAdminCreds {
   username: string;
@@ -132,9 +126,6 @@ export async function getUserByUsername(username: string): Promise<UserRecord | 
   const found = store?.users.find((u) => u.username.toLowerCase() === username.toLowerCase());
   if (found) return found;
 
-  if (username.toLowerCase() === BOOTSTRAP_USER.username.toLowerCase()) {
-    return BOOTSTRAP_USER;
-  }
   return null;
 }
 

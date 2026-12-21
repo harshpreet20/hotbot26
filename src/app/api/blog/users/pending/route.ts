@@ -3,6 +3,7 @@ import { sb, isSupabaseEnabled } from "@/lib/supabase";
 import { requireRole } from "@/lib/dashboardAuth";
 import { log } from "@/lib/logger";
 import type { Role } from "@/types/dashboard";
+import { ROLE_HIERARCHY, canAssignRole } from "@/lib/permissions";
 import { sendUserApprovedEmail, sendUserRejectedEmail } from "@/lib/resend";
 
 // GET - list users pending approval (admin only)
@@ -84,6 +85,11 @@ export async function PATCH(req: NextRequest) {
 
   if (action === "approve") {
     const finalRole = (roleOverride as Role) || (userRow.role as Role);
+    // An approver may only grant roles they are allowed to manage. Without this,
+    // an admin could approve a sign-up as super_admin via roleOverride.
+    if (!(finalRole in ROLE_HIERARCHY) || !canAssignRole(session.role, finalRole)) {
+      return NextResponse.json({ error: "You cannot assign that role." }, { status: 403 });
+    }
 
     const { error: updateErr } = await sb().from("backdrop_users").update({
       status:      "approved",

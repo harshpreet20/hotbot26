@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { sessionCanAny } from "@/lib/agents/accessControl";
 import { requireAuth } from "@/lib/dashboardAuth";
 import { readAll, insert, updateById, removeById, newId } from "@/lib/store";
 import { rateLimitResponse } from "@/lib/rateLimit";
@@ -12,6 +13,9 @@ function ip(req: NextRequest) {
 export async function GET(req: NextRequest) {
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["crm:read"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const { searchParams } = new URL(req.url);
   const clientId  = searchParams.get("clientId");
@@ -34,6 +38,9 @@ export async function POST(req: NextRequest) {
   if (limited) return limited;
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["crm:write"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const body = await req.json() as Partial<Meeting> & { createGoogleMeet?: boolean };
   if (!body.title?.trim()) return NextResponse.json({ error: "title required" }, { status: 400 });
@@ -95,6 +102,9 @@ export async function PATCH(req: NextRequest) {
   if (limited) return limited;
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["crm:write"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const body = await req.json() as Partial<Meeting> & { id: string };
   if (!body.id) return NextResponse.json({ error: "id required" }, { status: 400 });
@@ -140,6 +150,9 @@ export async function DELETE(req: NextRequest) {
   if (limited) return limited;
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["crm:write"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const id = new URL(req.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });

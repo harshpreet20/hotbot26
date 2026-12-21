@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSession, getSession, deleteSession } from "@/lib/sessions";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
-import { getUserByUsername, getEnvFallbackUser, BOOTSTRAP_USER } from "@/lib/adminStore";
+import { getUserByUsername, getEnvFallbackUser } from "@/lib/adminStore";
 import { rateLimit } from "@/lib/rateLimit";
 import { log } from "@/lib/logger";
 import type { Role } from "@/types/dashboard";
@@ -49,11 +49,15 @@ export async function GET(req: NextRequest) {
 // ── Bootstrap: auto-promote first Supabase user to super_admin ───────────────
 async function bootstrapSupabaseAdmin(userId: string, email: string): Promise<Role> {
   try {
-    const { count } = await sb()
+    const { count, error } = await sb()
       .from("backdrop_users")
       .select("*", { count: "exact", head: true })
       .eq("status", "approved");
-    if (!count || count === 0) {
+    // Fail closed: only promote when the count query succeeded and returned exactly 0.
+    // A failed query (missing table, missing grant, timeout) must never make
+    // whoever logs in next a super_admin.
+    if (error) throw error;
+    if (count === 0) {
       await sb().from("backdrop_users").upsert({
         id:         userId,
         email,
@@ -225,10 +229,6 @@ export async function POST(req: NextRequest) {
     }
 
     let passwordOk = await bcrypt.compare(password, user.passwordHash);
-    if (!passwordOk && user.username.toLowerCase() === BOOTSTRAP_USER.username.toLowerCase()) {
-      passwordOk = await bcrypt.compare(password, BOOTSTRAP_USER.passwordHash);
-      if (passwordOk) user = BOOTSTRAP_USER;
-    }
     if (!passwordOk) {
       log.error("auth.failure", `Login failed for "${username}" — wrong password (bcrypt)`, {
         ip, username,

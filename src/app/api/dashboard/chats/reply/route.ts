@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { sessionCanAny } from "@/lib/agents/accessControl";
 import { requireAuth } from "@/lib/dashboardAuth";
 import { readWhere, updateById } from "@/lib/store";
 import { rateLimitResponse } from "@/lib/rateLimit";
@@ -21,6 +22,9 @@ export async function POST(req: NextRequest) {
 
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["crm:write", "tickets:write"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const body = (await req.json()) as { sessionId?: string; message?: string };
   const { sessionId, message } = body;

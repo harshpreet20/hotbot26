@@ -6,7 +6,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSession, getSession, deleteSession } from "@/lib/sessions";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
-import { getUserByUsername, getEnvFallbackUser, BOOTSTRAP_USER } from "@/lib/adminStore";
+import { getUserByUsername, getEnvFallbackUser } from "@/lib/adminStore";
 import { rateLimit } from "@/lib/rateLimit";
 import type { Role } from "@/types/dashboard";
 
@@ -134,10 +134,6 @@ export async function POST(req: NextRequest) {
     }
 
     let passwordOk = await bcrypt.compare(password, user.passwordHash);
-    if (!passwordOk && user.username.toLowerCase() === BOOTSTRAP_USER.username.toLowerCase()) {
-      passwordOk = await bcrypt.compare(password, BOOTSTRAP_USER.passwordHash);
-      if (passwordOk) user = BOOTSTRAP_USER;
-    }
     if (!passwordOk) {
       return NextResponse.json(
         { success: false, error: "Invalid username or password." },

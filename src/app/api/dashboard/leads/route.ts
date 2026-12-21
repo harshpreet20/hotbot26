@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { sessionCanAny } from "@/lib/agents/accessControl";
 import { requireAuth, requireDataAccess } from "@/lib/dashboardAuth";
 import { readAll, insert, updateById, removeById, newId } from "@/lib/store";
 import { rateLimitResponse } from "@/lib/rateLimit";
@@ -107,6 +108,9 @@ export async function PATCH(req: NextRequest) {
 
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["crm:write"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   let body: z.infer<typeof UpdateLeadSchema>;
   try {

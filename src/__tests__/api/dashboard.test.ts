@@ -27,7 +27,7 @@ vi.mock("@/lib/postsStore", () => ({
   readPosts: vi.fn().mockReturnValue({ posts: [] }),
 }));
 
-import { extractToken, requireDataAccess, isAuthorized } from "@/lib/dashboardAuth";
+import { extractToken, requireDataAccess, requireAuth, isAuthorized } from "@/lib/dashboardAuth";
 import { readAll, updateById } from "@/lib/store";
 import { readPosts } from "@/lib/postsStore";
 
@@ -281,9 +281,14 @@ describe("PATCH /api/dashboard/callbacks - mark as called", () => {
 
 describe("GET /api/dashboard/chats", () => {
   beforeEach(() => {
-    vi.mocked(extractToken).mockReturnValue("admin-token");
-    vi.mocked(isAuthorized).mockReturnValue(true);
+    vi.mocked(requireAuth).mockResolvedValue({ userId: "u1", username: "admin", role: "admin" });
     vi.mocked(readAll).mockResolvedValue([CHAT]);
+  });
+
+  it("returns 403 for a role without CRM or ticket access", async () => {
+    vi.mocked(requireAuth).mockResolvedValue({ userId: "u2", username: "ed", role: "editor" });
+    const res = await getChats(makeReq("http://localhost/api/dashboard/chats", "editor-token"));
+    expect(res.status).toBe(403);
   });
 
   it("returns sessions array", async () => {
@@ -293,8 +298,8 @@ describe("GET /api/dashboard/chats", () => {
     expect(Array.isArray(body.sessions)).toBe(true);
   });
 
-  it("returns 401 when isAuthorized returns false", async () => {
-    vi.mocked(isAuthorized).mockReturnValue(false);
+  it("returns 401 when there is no session", async () => {
+    vi.mocked(requireAuth).mockResolvedValue(null);
     const res = await getChats(makeReq("http://localhost/api/dashboard/chats"));
     expect(res.status).toBe(401);
   });

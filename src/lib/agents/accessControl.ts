@@ -105,3 +105,16 @@ export async function resolvePermissions(
     canAny: (...ps) => ps.some((p) => perms.has(p)),
   };
 }
+
+/**
+ * True when a resolved session has any of the given permissions, counting the
+ * user's per-user grants/revokes as well as their role defaults. Use this in
+ * route handlers that already have a SessionInfo (e.g. from requireAuth).
+ */
+export async function sessionCanAny(session: SessionInfo, permissions: Permission[]): Promise<boolean> {
+  let overrides: UserModulePermissions | null = null;
+  if (session.userId && session.userId !== "publish-secret") {
+    try { overrides = await fetchOverrides(session.userId); } catch { overrides = null; }
+  }
+  return hasAnyPermission(session.role, permissions, overrides);
+}

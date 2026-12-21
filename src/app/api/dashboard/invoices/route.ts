@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { sessionCanAny } from "@/lib/agents/accessControl";
 import { requireAuth } from "@/lib/dashboardAuth";
 import { readAll, insert, updateById, removeById, newId } from "@/lib/store";
 import { rateLimitResponse } from "@/lib/rateLimit";
@@ -30,6 +31,9 @@ function calcTotals(lineItems: InvoiceLineItem[], taxRate: number, discount: num
 export async function GET(req: NextRequest) {
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["invoice:read"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const invoices = await readAll<Invoice>("invoices");
   const leadId   = new URL(req.url).searchParams.get("leadId");

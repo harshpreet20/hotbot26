@@ -15,7 +15,7 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
-import { getUserByUsername, getEnvFallbackUser, BOOTSTRAP_USER } from "@/lib/adminStore";
+import { getUserByUsername, getEnvFallbackUser } from "@/lib/adminStore";
 import type { Role } from "@/types/dashboard";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -104,10 +104,6 @@ async function authorizeViaBcrypt(username: string, password: string) {
   if (!user || user.username.toLowerCase() !== username.toLowerCase()) return null;
 
   let ok = await bcrypt.compare(password, user.passwordHash);
-  if (!ok && user.username.toLowerCase() === BOOTSTRAP_USER.username.toLowerCase()) {
-    ok = await bcrypt.compare(password, BOOTSTRAP_USER.passwordHash);
-    if (ok) user = BOOTSTRAP_USER;
-  }
   if (!ok) return null;
 
   return {

@@ -2,8 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
 import fs from "fs";
 import path from "path";
+import crypto from "crypto";
+import { requireRole, authorizeBlogDraft } from "@/lib/dashboardAuth";
+import { getPublishSecret } from "@/lib/adminStore";
 
-const PUBLISH_SECRET = process.env.BLOG_PUBLISH_SECRET ?? "";
+function safeEqual(a: string, b: string): boolean {
+  const x = Buffer.from(a), y = Buffer.from(b);
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
 const UPLOAD_DIR = path.join(process.cwd(), "public", "images", "blog");
 
 const MAX_WIDTH = 1200;
@@ -13,9 +20,13 @@ const MAX_FILE_MB = 10;
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
-  // Validate secret
-  const secret = req.headers.get("x-backdrop-secret") || "";
-  if (secret !== PUBLISH_SECRET) {
+  // Accept a logged-in blog author (session cookie / bearer) or the publish
+  // secret in x-backdrop-secret. An unset secret never matches.
+  const headerSecret = req.headers.get("x-backdrop-secret") || "";
+  const publishSecret = getPublishSecret();
+  const secretOk = !!publishSecret && !!headerSecret && safeEqual(headerSecret, publishSecret);
+  const session = secretOk ? null : await requireRole(req, "super_admin", "admin", "editor", "contributor");
+  if (!secretOk && !session && !(headerSecret && (await authorizeBlogDraft(headerSecret)))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

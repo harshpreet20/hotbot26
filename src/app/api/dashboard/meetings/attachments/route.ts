@@ -5,6 +5,7 @@
  * DELETE /api/dashboard/meetings/attachments?id=          delete a file
  */
 import { NextRequest, NextResponse } from "next/server";
+import { sessionCanAny } from "@/lib/agents/accessControl";
 import { requireAuth } from "@/lib/dashboardAuth";
 import { readAll, insert, removeById, newId } from "@/lib/store";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
@@ -47,6 +48,9 @@ function ip(req: NextRequest) {
 export async function GET(req: NextRequest) {
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["crm:read"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const meetingId = new URL(req.url).searchParams.get("meetingId");
   if (!meetingId) return NextResponse.json({ error: "meetingId required" }, { status: 400 });
@@ -61,6 +65,9 @@ export async function POST(req: NextRequest) {
 
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["crm:write"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const formData   = await req.formData();
   const file       = formData.get("file") as File | null;
@@ -127,6 +134,9 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   const session = await requireAuth(req);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await sessionCanAny(session, ["crm:write"]))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
 
   const id = new URL(req.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });

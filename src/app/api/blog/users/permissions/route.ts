@@ -9,9 +9,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { authorizeAdmin } from "@/lib/dashboardAuth";
 import { readWhere, insert, updateById } from "@/lib/store";
 import { resolvePermissions, invalidatePermissionCache } from "@/lib/agents/accessControl";
-import { ROLE_DEFAULT_PERMISSIONS } from "@/lib/permissions";
+import { ROLE_DEFAULT_PERMISSIONS, canManageRole } from "@/lib/permissions";
+import { sb, isSupabaseEnabled } from "@/lib/supabase";
 import { logAction } from "@/lib/agents/monitoring";
-import type { Permission, UserModulePermissions } from "@/types/dashboard";
+import type { Permission, Role, UserModulePermissions } from "@/types/dashboard";
+
+async function getTargetRole(userId: string): Promise<Role | null> {
+  if (!isSupabaseEnabled()) return null;
+  const { data } = await sb().from("backdrop_users").select("role").eq("id", userId).maybeSingle();
+  return (data?.role as Role) ?? null;
+}
 
 const ALL_PERMISSIONS: Permission[] = [
   "blog:read", "blog:write", "blog:publish", "blog:admin",
@@ -74,6 +81,24 @@ export async function PUT(req: NextRequest) {
   const invalid = [...grants, ...revokes].filter((p) => !ALL_PERMISSIONS.includes(p as Permission));
   if (invalid.length) {
     return NextResponse.json({ error: `Invalid permissions: ${invalid.join(", ")}` }, { status: 400 });
+  }
+
+  // Hierarchy: only super_admin may change anyone's overrides freely. An admin
+  // may not edit their own overrides, may only touch users whose role they can
+  // manage, and may only grant permissions they hold themselves.
+  if (session.role !== "super_admin") {
+    if (userId === session.userId) {
+      return NextResponse.json({ error: "You cannot change your own permissions." }, { status: 403 });
+    }
+    const targetRole = await getTargetRole(userId);
+    if (!targetRole || !canManageRole(session.role, targetRole)) {
+      return NextResponse.json({ error: "You cannot change permissions for this user." }, { status: 403 });
+    }
+    const own = new Set(ROLE_DEFAULT_PERMISSIONS[session.role] ?? []);
+    const beyond = grants.filter((g) => !own.has(g as Permission));
+    if (beyond.length) {
+      return NextResponse.json({ error: `You cannot grant: ${beyond.join(", ")}` }, { status: 403 });
+    }
   }
 
   const rows = await readWhere<UserModulePermissions>("user_permissions", "user_id", userId);
