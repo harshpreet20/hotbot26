@@ -5,9 +5,11 @@
  * POST  /api/tickets/comment - add a public comment to a ticket
  */
 import { NextRequest, NextResponse } from "next/server";
+import { verifyRecaptcha } from "@/lib/recaptcha";
 import { z } from "zod";
 import { readAll, updateById, insert, newId } from "@/lib/store";
 import { rateLimitResponse } from "@/lib/rateLimit";
+import { requireAuth } from "@/lib/dashboardAuth";
 import { sendTicketConfirmation } from "@/lib/ticketEmail";
 import { fireJourneyEvent } from "@/lib/journey";
 import type { Ticket, TicketComment, Client, Lead } from "@/types/dashboard";
@@ -28,26 +30,11 @@ const PublicCommentSchema = z.object({
   ticketId:      z.string({ error: "ticketId is required" }).min(1),
   text:          z.string({ error: "text is required" }).min(1, "text is required").max(4_000),
   requesterName: z.string().max(200).optional(),
+  requesterEmail: z.string().max(200).optional(),
+  recaptchaToken: z.string().max(4_000).optional(),
 });
 
-const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY;
-const RECAPTCHA_MIN = 0.4;
 
-async function verifyRecaptcha(token: string | null): Promise<boolean> {
-  if (!RECAPTCHA_SECRET) return true;
-  if (!token) return true; // Client has no site key configured — allow through
-  try {
-    const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `secret=${RECAPTCHA_SECRET}&response=${token}`,
-    });
-    const d = await res.json() as { success: boolean; score: number };
-    return d.success && d.score >= RECAPTCHA_MIN;
-  } catch {
-    return true;
-  }
-}
 
 function getNextTicketNumber(tickets: Ticket[]): string {
   const nums = tickets
@@ -62,12 +49,31 @@ export async function GET(req: NextRequest) {
   const id = searchParams.get("id");
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
 
-  const tickets = await readAll<Ticket>("tickets");
-  const ticket  = tickets.find((t) => t.id === id || t.ticketNumber === id.toUpperCase());
-  if (!ticket) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
+  const limited = await rateLimitResponse(ip, "ticket-lookup", { limit: 30, windowMs: 10 * 60_000 });
+  if (limited) return limited;
 
-  // Return ticket without internal IP
-  const { ip: _ip, ...safe } = ticket;
+  const tickets = await readAll<Ticket>("tickets");
+  const staff = await requireAuth(req);
+  if (staff) {
+    const ticket = tickets.find((t) => t.id === id || t.ticketNumber === id.toUpperCase());
+    if (!ticket) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return NextResponse.json({ ticket });
+  }
+
+  // Public access. The internal id (in the confirmation email link) is
+  // unguessable. Ticket numbers are sequential, so looking one up also needs
+  // the requester's email; a wrong email gets the same 404 as a missing ticket.
+  const email = (searchParams.get("email") ?? "").trim().toLowerCase();
+  const ticket = tickets.find((t) =>
+    t.id === id ||
+    (!!email && t.ticketNumber === id.toUpperCase() && (t.requesterEmail ?? "").toLowerCase() === email)
+  );
+  if (!ticket || ticket.isInternal) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
+  // Never expose the requester IP or private staff notes publicly.
+  const { ip: _ip, ...rest } = ticket;
+  const safe = { ...rest, comments: (rest.comments ?? []).filter((c) => !c.isInternal) };
   return NextResponse.json({ ticket: safe });
 }
 
@@ -94,9 +100,20 @@ export async function POST(req: NextRequest) {
         const msg = err instanceof z.ZodError ? err.issues[0]?.message : "Invalid request body";
         return NextResponse.json({ error: msg }, { status: 400 });
       }
+      if (!(await verifyRecaptcha(body.recaptchaToken ?? null))) {
+        return NextResponse.json({ error: "Bot check failed. Please try again." }, { status: 403 });
+      }
       const tickets = await readAll<Ticket>("tickets");
       const ticket = tickets.find((t) => t.id === body.ticketId);
-      if (!ticket) return NextResponse.json({ error: "Ticket not found" }, { status: 404 });
+      if (!ticket || ticket.isInternal) return NextResponse.json({ error: "Ticket not found" }, { status: 404 });
+      // Only the person who raised the ticket may reply from the public page.
+      const replyEmail = (body.requesterEmail ?? "").trim().toLowerCase();
+      if (!replyEmail || replyEmail !== (ticket.requesterEmail ?? "").toLowerCase()) {
+        return NextResponse.json(
+          { error: "Please enter the email address this ticket was raised with." },
+          { status: 403 },
+        );
+      }
 
       const comment: TicketComment = {
         id:         newId(),

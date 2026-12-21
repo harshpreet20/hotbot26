@@ -37,6 +37,7 @@ export default function SubmitTicketPage() {
 
   // Lookup form
   const [lookupId,   setLookupId]   = useState("");
+  const [lookupEmail, setLookupEmail] = useState("");
   const [lookupMode, setLookupMode] = useState(false);
 
   async function verifyClientId() {
@@ -124,7 +125,7 @@ export default function SubmitTicketPage() {
           /* Lookup form */
           <div className="rounded-3xl p-8" style={{ border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.02)" }}>
             <h2 className="text-white font-semibold mb-4">Track Existing Ticket</h2>
-            <div className="flex gap-3">
+            <div className="flex flex-col sm:flex-row gap-3">
               <input
                 value={lookupId}
                 onChange={(e) => setLookupId(e.target.value)}
@@ -132,8 +133,16 @@ export default function SubmitTicketPage() {
                 className="flex-1 px-4 py-3 rounded-xl text-white placeholder:text-slate-600 outline-none"
                 style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}
               />
+              <input
+                type="email"
+                value={lookupEmail}
+                onChange={(e) => setLookupEmail(e.target.value)}
+                placeholder="Email used on the ticket"
+                className="flex-1 px-4 py-3 rounded-xl text-white placeholder:text-slate-600 outline-none"
+                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}
+              />
               <a
-                href={lookupId.trim() ? `/tickets/${lookupId.trim()}` : "#"}
+                href={lookupId.trim() && lookupEmail.trim() ? `/tickets/${encodeURIComponent(lookupId.trim())}?email=${encodeURIComponent(lookupEmail.trim())}` : "#"}
                 className="px-5 py-3 rounded-xl text-sm font-medium text-white"
                 style={{ background: "rgba(99,102,241,0.8)" }}
               >

@@ -11,6 +11,7 @@
  * at /api/webhooks/resend.
  */
 import { Resend } from "resend";
+import { signValue } from "@/lib/linkSigning";
 import type { Ticket, TicketComment } from "@/types/dashboard";
 import { isSupabaseEnabled, sb } from "@/lib/supabase";
 
@@ -30,16 +31,28 @@ export function isResendEnabled(): boolean {
 
 // ── Branded HTML wrapper ──────────────────────────────────────────────────────
 
+// Escape user-supplied text before it goes into email HTML. Names, messages,
+// subjects and chat text come from public forms; unescaped they let anyone
+// inject links and markup into mail sent from our domain.
+function esc(v: unknown): string {
+  return String(v ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+// Marks an infoBox value as trusted HTML built by this file (not user input).
+const RAW = "\u0000raw:";
+function raw(html: string): string { return RAW + html; }
+
 function wrap(title: string, preheader: string, body: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>${title}</title>
+  <title>${esc(title)}</title>
 </head>
 <body style="margin:0;padding:0;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${preheader}&nbsp;&#x200C;&#x200B;&#x200D;&#xFEFF;</div>
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${esc(preheader)}&nbsp;&#x200C;&#x200B;&#x200D;&#xFEFF;</div>
   <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f1f5f9;">
     <tr><td align="center" style="padding:40px 16px 20px;">
       <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;">
@@ -53,7 +66,7 @@ function wrap(title: string, preheader: string, body: string): string {
               </td>
               <td style="padding-left:12px;">
                 <p style="margin:0;color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-0.3px;">${FROM_NAME}</p>
-                <p style="margin:2px 0 0;color:#a5b4fc;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;">${title}</p>
+                <p style="margin:2px 0 0;color:#a5b4fc;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;">${esc(title)}</p>
               </td>
             </tr>
           </table>
@@ -83,14 +96,14 @@ function btn(label: string, href: string, color = "#6366f1"): string {
 function infoBox(rows: [string, string][]): string {
   return `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f8fafc;border-radius:10px;padding:6px 0;margin-bottom:24px;">
     ${rows.map(([label, value]) => `<tr>
-      <td style="padding:8px 20px;font-size:11px;color:#9ca3af;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:38%;">${label}</td>
-      <td style="padding:8px 20px 8px 0;font-size:14px;color:#374151;">${value}</td>
+      <td style="padding:8px 20px;font-size:11px;color:#9ca3af;font-weight:700;text-transform:uppercase;letter-spacing:1px;width:38%;">${esc(label)}</td>
+      <td style="padding:8px 20px 8px 0;font-size:14px;color:#374151;">${value.startsWith(RAW) ? value.slice(RAW.length) : esc(value)}</td>
     </tr>`).join("")}
   </table>`;
 }
 
 function greeting(name: string): string {
-  return `<p style="margin:0 0 6px;font-size:16px;font-weight:700;color:#111827;">Hi ${name},</p>`;
+  return `<p style="margin:0 0 6px;font-size:16px;font-weight:700;color:#111827;">Hi ${esc(name)},</p>`;
 }
 
 function para(text: string): string {
@@ -99,8 +112,8 @@ function para(text: string): string {
 
 function quoteBox(label: string, text: string): string {
   return `<div style="background:#eff6ff;border-left:3px solid #6366f1;padding:14px 16px;border-radius:0 8px 8px 0;margin-bottom:24px;">
-    <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#6366f1;text-transform:uppercase;letter-spacing:1px;">${label}</p>
-    <p style="margin:0;font-size:13px;color:#374151;line-height:1.6;white-space:pre-wrap;">${text}</p>
+    <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#6366f1;text-transform:uppercase;letter-spacing:1px;">${esc(label)}</p>
+    <p style="margin:0;font-size:13px;color:#374151;line-height:1.6;white-space:pre-wrap;">${esc(text)}</p>
   </div>`;
 }
 
@@ -113,7 +126,8 @@ function wrapLinks(html: string, logId: string): string {
     if (href.startsWith("mailto:") || href.startsWith("tel:") || href.includes("/api/track/")) {
       return match;
     }
-    const tracked = `${SITE_URL}/api/track/click?id=${logId}&url=${encodeURIComponent(href)}`;
+    const sig = signValue("click", `${logId}\n${href}`);
+    const tracked = `${SITE_URL}/api/track/click?id=${logId}&url=${encodeURIComponent(href)}${sig ? `&sig=${sig}` : ""}`;
     return `${pre}${tracked}${post}`;
   });
 }
@@ -223,7 +237,7 @@ export async function sendRegistrationConfirmation(opts: {
 export async function sendPasswordResetAcknowledgment(email: string): Promise<void> {
   const html = wrap("Password Reset", "A password reset link has been sent.", `
     ${greeting("there")}
-    ${para(`A password reset link has been sent to <strong>${email}</strong>. Click it within the next hour to set a new password.`)}
+    ${para(`A password reset link has been sent to <strong>${esc(email)}</strong>. Click it within the next hour to set a new password.`)}
     <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
       <p style="margin:0;font-size:13px;color:#9a3412;line-height:1.6;">
         <strong>Didn't request this?</strong> You can safely ignore this email. Your password won't change unless you click the link and set a new one.
@@ -274,7 +288,7 @@ export async function sendLeadConfirmation(opts: {
   const subjectLine = service ? `Your ${service} enquiry` : "Your enquiry";
   const html = wrap("Enquiry Received", `Thanks for your interest, ${name}!`, `
     ${greeting(name)}
-    ${para(`Thanks for getting in touch! We've received your enquiry about <strong>${service || "our services"}</strong> and will send you a personalised response within <strong>24 hours</strong>.`)}
+    ${para(`Thanks for getting in touch! We've received your enquiry about <strong>${esc(service || "our services")}</strong> and will send you a personalised response within <strong>24 hours</strong>.`)}
     ${infoBox([
       ...(service ? [["Service", service] as [string, string]] : []),
       ...(formType && formType !== "get-started" ? [["Enquiry type", formType.replace(/-/g, " ")] as [string, string]] : []),
@@ -360,9 +374,9 @@ export async function sendChatTranscript(opts: {
     <tr>
       <td style="padding:8px 0;">
         <p style="margin:0 0 3px;font-size:10px;font-weight:700;color:${m.role === "user" ? "#6366f1" : "#64748b"};text-transform:uppercase;letter-spacing:1px;">
-          ${m.role === "user" ? name : FROM_NAME + " AI"}
+          ${m.role === "user" ? esc(name) : FROM_NAME + " AI"}
         </p>
-        <p style="margin:0;font-size:13px;color:#374151;line-height:1.6;">${m.text}</p>
+        <p style="margin:0;font-size:13px;color:#374151;line-height:1.6;white-space:pre-wrap;">${esc(m.text)}</p>
       </td>
     </tr>
   `).join('<tr><td style="padding:2px 0;"><div style="height:1px;background:#f1f5f9;"></div></td></tr>');
@@ -392,7 +406,7 @@ export async function sendTicketConfirmation(ticket: Ticket): Promise<void> {
     ${greeting(ticket.requesterName)}
     ${para(`We've received your support request. Our team will get back to you as soon as possible.`)}
     ${infoBox([
-      ["Ticket #", `<strong>${ticket.ticketNumber}</strong>`],
+      ["Ticket #", raw(`<strong>${esc(ticket.ticketNumber)}</strong>`)],
       ["Subject", ticket.title],
       ["Category", ticket.category.charAt(0).toUpperCase() + ticket.category.slice(1)],
       ["Priority", ticket.priority.charAt(0).toUpperCase() + ticket.priority.slice(1)],
@@ -420,7 +434,7 @@ export async function sendStaffReplyNotification(ticket: Ticket, comment: Ticket
   const viewUrl = `${SITE_URL}/tickets?id=${ticket.id}`;
   const html = wrap(`New Reply on ${ticket.ticketNumber}`, "Our team responded to your ticket.", `
     ${greeting(ticket.requesterName)}
-    ${para(`Our support team has replied to your ticket <strong>${ticket.ticketNumber}: ${ticket.title}</strong>.`)}
+    ${para(`Our support team has replied to your ticket <strong>${esc(ticket.ticketNumber)}: ${esc(ticket.title)}</strong>.`)}
     ${quoteBox(`Reply from ${FROM_NAME}`, comment.text)}
     ${btn("View Full Conversation", viewUrl)}
     ${para(`You can reply directly from the ticket page above.`)}
@@ -453,7 +467,7 @@ export async function sendStatusUpdateNotification(ticket: Ticket, newStatus: st
   const isResolved = newStatus === "resolved" || newStatus === "closed";
   const html = wrap(`Ticket ${ticket.ticketNumber} Updated`, `Status changed to ${meta.label}`, `
     ${greeting(ticket.requesterName)}
-    ${para(`The status of your ticket <strong>${ticket.ticketNumber}: ${ticket.title}</strong> has been updated.`)}
+    ${para(`The status of your ticket <strong>${esc(ticket.ticketNumber)}: ${esc(ticket.title)}</strong> has been updated.`)}
     <div style="background:${meta.bg};border-radius:10px;padding:16px 20px;margin-bottom:24px;">
       <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;">New Status</p>
       <span style="display:inline-block;padding:5px 16px;border-radius:100px;background:${meta.color}22;color:${meta.color};font-size:13px;font-weight:700;">${meta.label}</span>
@@ -635,7 +649,7 @@ export async function sendTaskAssignedEmail(opts: {
       ${taskDescription ? `<p style="margin:6px 0 0;font-size:13px;color:#374151;line-height:1.6;">${taskDescription}</p>` : ""}
     </div>
     ${infoBox([
-      ["Priority", `<span style="color:${priorityColor};font-weight:700;text-transform:capitalize;">${priority}</span>`],
+      ["Priority", raw(`<span style="color:${priorityColor};font-weight:700;text-transform:capitalize;">${esc(priority)}</span>`)],
       ...(dueDate ? [["Due Date", new Date(dueDate).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" })] as [string, string]] : []),
       ...(linkedEntityType && linkedEntityLabel ? [[linkedEntityType.charAt(0).toUpperCase() + linkedEntityType.slice(1), linkedEntityLabel] as [string, string]] : []),
       ["Assigned by", assignedBy],

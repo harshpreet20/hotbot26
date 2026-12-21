@@ -5,6 +5,7 @@
  * DELETE /api/dashboard/meetings/attachments?id=          delete a file
  */
 import { NextRequest, NextResponse } from "next/server";
+import { withSignedUrls } from "@/lib/storageUrls";
 import { sessionCanAny } from "@/lib/agents/accessControl";
 import { requireAuth } from "@/lib/dashboardAuth";
 import { readAll, insert, removeById, newId } from "@/lib/store";
@@ -56,7 +57,7 @@ export async function GET(req: NextRequest) {
   if (!meetingId) return NextResponse.json({ error: "meetingId required" }, { status: 400 });
 
   const all = await readAll<MeetingAttachment>("meeting_attachments");
-  return NextResponse.json({ attachments: all.filter((a) => a.meetingId === meetingId) });
+  return NextResponse.json({ attachments: await withSignedUrls("meeting-files", all.filter((a) => a.meetingId === meetingId)) });
 }
 
 export async function POST(req: NextRequest) {

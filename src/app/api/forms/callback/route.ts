@@ -1,23 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import { verifyRecaptcha } from "@/lib/recaptcha";
 import { insert, newId } from "@/lib/store";
 import { rateLimitResponse } from "@/lib/rateLimit";
 import { fireJourneyEvent } from "@/lib/journey";
 import type { CallbackRequest, Lead } from "@/types/dashboard";
 
-const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY;
-const RECAPTCHA_MIN = 0.4;
 
-async function verifyRecaptcha(token: string | null): Promise<boolean> {
-  if (!RECAPTCHA_SECRET) return true;
-  if (!token) return true; // Client has no site key configured — allow through
-  const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: `secret=${RECAPTCHA_SECRET}&response=${token}`,
-  });
-  const d = await res.json() as { success: boolean; score: number };
-  return d.success && d.score >= RECAPTCHA_MIN;
-}
 
 export async function POST(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()

@@ -11,26 +11,10 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
+import { verifyRecaptcha } from "@/lib/recaptcha";
 import { rateLimitResponse } from "@/lib/rateLimit";
 
-const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY;
-const RECAPTCHA_MIN = 0.4;
 
-async function verifyRecaptcha(token: string | null): Promise<boolean> {
-  if (!RECAPTCHA_SECRET) return true;
-  if (!token) return true; // Client has no site key configured — allow through
-  try {
-    const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `secret=${RECAPTCHA_SECRET}&response=${token}`,
-    });
-    const d = await res.json() as { success: boolean; score: number };
-    return d.success && d.score >= RECAPTCHA_MIN;
-  } catch {
-    return true; // Fail open on reCAPTCHA outage
-  }
-}
 
 interface CompetitorRequest {
   competitorUrl: string;

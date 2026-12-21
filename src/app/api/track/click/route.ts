@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
+import { verifyValue } from "@/lib/linkSigning";
 
 export async function GET(req: NextRequest) {
   const id  = req.nextUrl.searchParams.get("id");
@@ -32,7 +33,23 @@ export async function GET(req: NextRequest) {
       .eq("id", id);
   }
 
-  // Redirect to the original destination (fall back to homepage if missing/invalid)
-  const dest = url && /^https?:\/\//.test(url) ? url : process.env.NEXT_PUBLIC_SITE_URL ?? "/";
+  // Redirect only to our own site, or to a URL this server signed when it sent
+  // the email. Anything else goes to the homepage, so the endpoint cannot be
+  // used as an open redirect on our domain for phishing links.
+  const home = process.env.NEXT_PUBLIC_SITE_URL ?? req.nextUrl.origin;
+  let dest = home;
+  if (url && /^https?:\/\//i.test(url)) {
+    const sig = req.nextUrl.searchParams.get("sig");
+    if ((id && verifyValue("click", `${id}\n${url}`, sig)) || isOwnSite(url, home, req.nextUrl.origin)) dest = url;
+  }
   return NextResponse.redirect(dest, { status: 302 });
+}
+
+function isOwnSite(url: string, ...origins: string[]): boolean {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    return origins.some((o) => { try { return new URL(o).hostname.replace(/^www\./, "") === host; } catch { return false; } });
+  } catch {
+    return false;
+  }
 }

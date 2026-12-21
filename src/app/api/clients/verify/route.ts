@@ -16,7 +16,8 @@ export async function POST(req: NextRequest) {
     || req.headers.get("x-real-ip")
     || "unknown";
 
-  const limited = await rateLimitResponse(ip, "client-verify", { limit: 10, windowMs: 60_000 });
+  const limited = await rateLimitResponse(ip, "client-verify", { limit: 10, windowMs: 60_000 })
+    ?? await rateLimitResponse(ip, "client-verify-hourly", { limit: 40, windowMs: 3_600_000 });
   if (limited) return limited;
 
   const body = await req.json().catch(() => ({})) as { clientId?: string };
@@ -29,9 +30,16 @@ export async function POST(req: NextRequest) {
 
   if (!match) return NextResponse.json({ valid: false });
 
+  // Confirm the ID without disclosing who the client is: anyone can call this,
+  // so return a masked name ("Priya S.") and no account status.
   return NextResponse.json({
     valid:      true,
-    clientName: match.name,
-    status:     match.status,
+    clientName: maskName(match.name),
   });
+}
+
+function maskName(name: string | undefined): string {
+  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "client";
+  return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0];
 }

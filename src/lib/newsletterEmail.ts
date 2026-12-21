@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { signValue, verifyValue } from "@/lib/linkSigning";
 import type { NewsletterSubscriber } from "@/types/dashboard";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
 
@@ -10,13 +11,27 @@ export function isNewsletterEmailConfigured(): boolean {
   return !!process.env.RESEND_API_KEY;
 }
 
+/**
+ * Unsubscribe token: base64url(email) + "." + HMAC. The old format was the
+ * bare base64 of the address, so anyone could unsubscribe anyone.
+ * Tokens in newsletters sent before this change have no signature; they keep
+ * working unless REJECT_LEGACY_UNSUB_TOKENS=true, so those readers can still opt out.
+ */
 export function unsubToken(email: string): string {
-  return Buffer.from(email.toLowerCase()).toString("base64url");
+  const e = email.toLowerCase();
+  const body = Buffer.from(e).toString("base64url");
+  const sig = signValue("unsub", e);
+  return sig ? `${body}.${sig}` : body;
 }
 
 export function emailFromToken(token: string): string | null {
-  try { return Buffer.from(token, "base64url").toString("utf-8"); }
+  const [body, sig] = token.split(".");
+  let email: string;
+  try { email = Buffer.from(body, "base64url").toString("utf-8").toLowerCase(); }
   catch { return null; }
+  if (!email.includes("@")) return null;
+  if (sig) return verifyValue("unsub", email, sig) ? email : null;
+  return process.env.REJECT_LEGACY_UNSUB_TOKENS === "true" ? null : email;
 }
 
 export function generateNewsletterHtml(

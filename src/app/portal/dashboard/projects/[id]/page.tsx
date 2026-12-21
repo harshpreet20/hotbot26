@@ -70,7 +70,7 @@ export default function PortalProjectDetailPage() {
     try {
       const [pRes, tRes, fRes, mRes, dRes] = await Promise.all([
         fetch(`/api/portal/projects/${id}`),
-        fetch(`/api/dashboard/tasks?projectId=${id}`).catch(() => null),
+        fetch(`/api/portal/tasks?projectId=${encodeURIComponent(id)}`).catch(() => null),
         fetch(`/api/portal/files?projectId=${id}`).catch(() => ({ json: async () => ({ files: [] }) } as unknown as Response)),
         fetch(`/api/portal/meetings?projectId=${id}`).catch(() => null),
         fetch(`/api/portal/documents`).catch(() => null),

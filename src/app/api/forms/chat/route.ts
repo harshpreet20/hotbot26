@@ -3,6 +3,7 @@ import OpenAI from "openai";
 import { insert, updateById, readWhere, readAll, newId } from "@/lib/store";
 import { sendChatTranscript } from "@/lib/resend";
 import { fireJourneyEvent } from "@/lib/journey";
+import { rateLimit } from "@/lib/rateLimit";
 import type { ChatSession, ChatMessage, Lead, KnowledgeEntry, Ticket, Client } from "@/types/dashboard";
 
 const SYSTEM_PROMPT = `You are HotBot, the AI assistant for HotBot Studios - a digital marketing and AI automation agency. Help visitors learn about services, answer pricing and process questions, and guide them toward action (booking a call, filling a form, or contacting via WhatsApp).
@@ -25,6 +26,14 @@ const HANDOFF_TRIGGERS = [
   "talk to a person",
 ];
 
+const MAX_MESSAGE = 1000;
+const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+function clip(v: unknown, max: number): string | undefined {
+  return typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined;
+}
+const sameEmail = (a?: string | null, b?: string | null) =>
+  !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
+
 const openai = process.env.OPENAI_API_KEY ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY }) : null;
 
 export async function POST(req: NextRequest) {
@@ -45,6 +54,38 @@ export async function POST(req: NextRequest) {
 
   const message = (body.message || "").trim();
   if (!message) return NextResponse.json({ error: "Message required" }, { status: 400 });
+  if (message.length > MAX_MESSAGE) {
+    return NextResponse.json({ error: `Message too long (max ${MAX_MESSAGE} characters)` }, { status: 400 });
+  }
+
+  // This endpoint is public and every call can reach OpenAI and the database,
+  // so it is rate limited per IP (burst + hourly) and per chat session.
+  const [burst, hourly] = await Promise.all([
+    rateLimit(ip, "chat-burst", { limit: 8, windowMs: 60_000 }),
+    rateLimit(ip, "chat-hourly", { limit: 60, windowMs: 3_600_000 }),
+  ]);
+  if (!burst.allowed || !hourly.allowed) {
+    return NextResponse.json({ error: "Too many messages. Please wait a moment." }, { status: 429 });
+  }
+  if (body.sessionId) {
+    if (typeof body.sessionId !== "string" || body.sessionId.length > 64) {
+      return NextResponse.json({ error: "Invalid session" }, { status: 400 });
+    }
+    const perSession = await rateLimit(body.sessionId, "chat-session", { limit: 40, windowMs: 3_600_000 });
+    if (!perSession.allowed) {
+      return NextResponse.json({ error: "Too many messages. Please wait a moment." }, { status: 429 });
+    }
+  }
+
+  // Bound everything the client sends before it reaches the model or storage.
+  body.guestName  = clip(body.guestName, 100);
+  body.guestEmail = clip(body.guestEmail, 254);
+  body.guestPhone = clip(body.guestPhone, 32);
+  if (body.guestEmail && !EMAIL_RE.test(body.guestEmail)) body.guestEmail = undefined;
+  body.history = (Array.isArray(body.history) ? body.history : [])
+    .filter((m) => m && typeof m.content === "string")
+    .slice(-10)
+    .map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.content.slice(0, MAX_MESSAGE) }));
 
   // Create/update CRM lead from pre-form data (first message only)
   if (body.guestName && body.guestEmail && !body.history?.length) {
@@ -89,7 +130,10 @@ export async function POST(req: NextRequest) {
     try {
       const tickets = await readAll<Ticket>("tickets");
       const ticket = tickets.find(t => t.ticketNumber.toUpperCase() === ticketId.toUpperCase());
-      ticketContext = ticket
+      const owns = ticket && (sameEmail(ticket.requesterEmail, body.guestEmail));
+      ticketContext = ticket && !owns
+        ? `\n\n[TICKET LOOKUP]\nTicket ${ticketId} exists, but the visitor's email does not match it. Do not reveal any details; ask them to check the ticket from their client portal or the email they received.`
+        : ticket
         ? `\n\n[TICKET LOOKUP]\nTicket ${ticket.ticketNumber}: "${ticket.title}"\nStatus: ${ticket.status} | Priority: ${ticket.priority} | Category: ${ticket.category}\nCreated: ${ticket.createdAt}\nLast Updated: ${ticket.updatedAt}`
         : `\n\n[TICKET LOOKUP]\nNo ticket found with ID ${ticketId}.`;
     } catch (err) {
@@ -102,7 +146,10 @@ export async function POST(req: NextRequest) {
     try {
       const clients = await readAll<Client>("clients");
       const client = clients.find(c => c.clientId.toUpperCase() === clientId.toUpperCase());
-      clientContext = client
+      const ownsClient = client && sameEmail(client.email, body.guestEmail);
+      clientContext = client && !ownsClient
+        ? `\n\n[CLIENT LOOKUP]\nClient ${clientId} exists, but the visitor's email does not match it. Do not reveal any details; ask them to sign in to the client portal.`
+        : client
         ? `\n\n[CLIENT LOOKUP]\nClient ${client.clientId}: ${client.name} (${client.company})\nStatus: ${client.status}`
         : `\n\n[CLIENT LOOKUP]\nNo client found with ID ${clientId}.`;
     } catch (err) {
@@ -138,7 +185,10 @@ export async function POST(req: NextRequest) {
   if (wantsHuman) {
     botReply = "I'm connecting you with a human agent right now. Please hold on — someone from our team will join this conversation shortly. You can continue chatting and they'll see everything.";
     needsHuman = true;
-    if (body.guestEmail) {
+    const mailOk = body.guestEmail
+      ? (await rateLimit(body.guestEmail.toLowerCase(), "chat-transcript", { limit: 2, windowMs: 86_400_000 })).allowed
+      : false;
+    if (body.guestEmail && mailOk) {
       const transcriptMsgs = [
         ...(body.history || []).map(m => ({ role: m.role as "user" | "bot", text: m.content })),
         { role: "user" as const, text: message },

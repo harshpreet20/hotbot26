@@ -362,12 +362,21 @@ describe("POST /api/tickets - add public comment", () => {
       ticketId:      "tkt-1",
       text:          "Any update?",
       requesterName: "Alice",
+      requesterEmail: "alice@example.com",
     }));
     const body = await res.json() as { comment: { text: string; isStaff: boolean } };
     expect(res.status).toBe(201);
     expect(body.comment.text).toBe("Any update?");
     expect(body.comment.isStaff).toBe(false);
     expect(updateById).toHaveBeenCalled();
+  });
+
+  it("rejects a comment from someone other than the requester", async () => {
+    const res = await pubPost(makeReq("POST", "http://localhost/api/tickets", {
+      type: "comment", ticketId: "tkt-1", text: "spam", requesterName: "M", requesterEmail: "mallory@example.com",
+    }));
+    expect(res.status).toBe(403);
+    expect(updateById).not.toHaveBeenCalled();
   });
 
   it("returns 404 if ticket not found when commenting", async () => {
@@ -383,6 +392,7 @@ describe("POST /api/tickets - add public comment", () => {
 
 describe("GET /api/tickets - public lookup", () => {
   beforeEach(() => {
+    vi.mocked(requireAuth).mockResolvedValue(null);
     vi.mocked(readAll).mockResolvedValue([TICKET_FIXTURE]);
   });
 
@@ -393,8 +403,28 @@ describe("GET /api/tickets - public lookup", () => {
     expect(body.ticket.id).toBe("tkt-1");
   });
 
-  it("returns ticket by ticketNumber (case-insensitive)", async () => {
-    const res  = await pubGet(makeReq("GET", "http://localhost/api/tickets?id=tkt-0001"));
+  it("does not return a ticket by number without the requester email", async () => {
+    const res = await pubGet(makeReq("GET", "http://localhost/api/tickets?id=TKT-0001"));
+    expect(res.status).toBe(404);
+  });
+
+  it("does not return a ticket by number with someone else's email", async () => {
+    const res = await pubGet(makeReq("GET", "http://localhost/api/tickets?id=TKT-0001&email=mallory@example.com"));
+    expect(res.status).toBe(404);
+  });
+
+  it("hides private staff notes", async () => {
+    vi.mocked(readAll).mockResolvedValue([{ ...TICKET_FIXTURE, comments: [
+      { id: "c1", ticketId: "tkt-1", text: "public", authorName: "S", isStaff: true, createdAt: "" },
+      { id: "c2", ticketId: "tkt-1", text: "secret", authorName: "S", isStaff: true, isInternal: true, createdAt: "" },
+    ] }]);
+    const res  = await pubGet(makeReq("GET", "http://localhost/api/tickets?id=tkt-1"));
+    const body = await res.json() as { ticket: { comments: { text: string }[] } };
+    expect(body.ticket.comments.map((c) => c.text)).toEqual(["public"]);
+  });
+
+  it("returns ticket by ticketNumber (case-insensitive) with the requester email", async () => {
+    const res  = await pubGet(makeReq("GET", "http://localhost/api/tickets?id=tkt-0001&email=Alice@Example.com"));
     const body = await res.json() as { ticket: { ticketNumber: string } };
     expect(res.status).toBe(200);
     expect(body.ticket.ticketNumber).toBe("TKT-0001");

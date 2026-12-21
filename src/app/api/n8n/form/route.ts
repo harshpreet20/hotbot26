@@ -1,29 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
+import { hasServiceSecret } from "@/lib/dashboardAuth";
+import { verifyRecaptcha } from "@/lib/recaptcha";
 import { triggerN8n } from "@/lib/n8n";
 
-const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET_KEY;
-const RECAPTCHA_MIN_SCORE = 0.4; // 0.0 = bot, 1.0 = human
 
-async function verifyRecaptcha(token: string | null): Promise<boolean> {
-  if (!RECAPTCHA_SECRET) return true; // Skip if not configured
-  if (!token) return true; // Client has no site key configured — allow through
-  try {
-    const res = await fetch("https://www.google.com/recaptcha/api/siteverify", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `secret=${RECAPTCHA_SECRET}&response=${token}`,
-    });
-    const data = await res.json() as { success: boolean; score: number; action: string };
-    return data.success && data.score >= RECAPTCHA_MIN_SCORE;
-  } catch {
-    return true; // Fail open — don't block legitimate users on reCAPTCHA outage
-  }
-}
 
 // Unified lead capture endpoint.
 // All forms (get-started, strategy-call, consultation, contact) POST here.
 // n8n handles: → Google Sheets (primary store) → Telegram notification → AI Sensy WhatsApp follow-up
 export async function POST(req: NextRequest) {
+  // Server-to-server only: nothing on the website calls these routes, and
+  // unauthenticated they let anyone trigger n8n workflows (including outbound calls).
+  if (!hasServiceSecret(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
     const body = await req.json();
     const { name, email, phone, company, service, budget, message, formType, page, recaptchaToken } = body;

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authorizeAny } from "@/lib/dashboardAuth";
+import { verifyValue } from "@/lib/linkSigning";
+import { safeReturnPath, GOOGLE_NONCE_COOKIE } from "@/lib/googleState";
 import { exchangeCode, saveGoogleToken } from "@/lib/googleAuth";
 
 // GET /api/auth/google/callback — Google OAuth2 callback
@@ -15,29 +16,29 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  let token: string;
-  let returnTo = "/enter/backdrop/dashboard/meetings";
+  // Verify the signed state, its expiry, and the nonce cookie set when the
+  // flow started in this browser.
+  const [payload, sig] = state.split(".");
+  let decoded: { u?: string; r?: string; x?: number; n?: string } = {};
   try {
-    const decoded = JSON.parse(Buffer.from(state, "base64url").toString("utf8")) as {
-      token?: string;
-      returnTo?: string;
-    };
-    token   = decoded.token ?? "";
-    returnTo = decoded.returnTo ?? returnTo;
+    if (!payload || !verifyValue("google-oauth", payload, sig)) throw new Error("bad signature");
+    decoded = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
   } catch {
     return NextResponse.redirect(new URL("/enter/backdrop/dashboard/meetings?google_error=invalid_state", req.url));
   }
-
-  // Validate the dashboard session from state
-  const session = await authorizeAny(token);
-  if (!session) {
-    return NextResponse.redirect(new URL("/enter/backdrop?google_error=session_expired", req.url));
+  const nonceCookie = req.cookies.get(GOOGLE_NONCE_COOKIE)?.value;
+  if (!decoded.u || !decoded.x || decoded.x < Date.now() || !decoded.n || decoded.n !== nonceCookie) {
+    return NextResponse.redirect(new URL("/enter/backdrop/dashboard/meetings?google_error=invalid_state", req.url));
   }
+  const returnTo = safeReturnPath(decoded.r);
+  const session = { userId: decoded.u };
 
   try {
     const data = await exchangeCode(code);
     await saveGoogleToken(session.userId, data);
-    return NextResponse.redirect(new URL(`${returnTo}?google_connected=1`, req.url));
+    const res = NextResponse.redirect(new URL(`${returnTo}?google_connected=1`, req.url));
+    res.cookies.set(GOOGLE_NONCE_COOKIE, "", { path: "/api/auth/google", maxAge: 0 });
+    return res;
   } catch (err) {
     console.error("[google/callback] token exchange error:", err);
     return NextResponse.redirect(

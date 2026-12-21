@@ -11,6 +11,7 @@
  *  - Query param ?secret=  (legacy / N8N fallback)
  */
 import { NextRequest } from "next/server";
+import { timingSafeEqual } from "crypto";
 import { getSession } from "@/lib/sessions";
 import { getPublishSecret } from "@/lib/adminStore";
 import type { Role, SessionInfo } from "@/types/dashboard";
@@ -182,4 +183,20 @@ export async function requireDataAccess(req: NextRequest): Promise<SessionInfo |
   const ps    = getPublishSecret();
   if (ps && token === ps) return { userId: "publish-secret", username: "publish-secret", role: "admin" };
   return null;
+}
+
+/**
+ * Server-to-server calls (n8n, automation tools) authenticate with the publish
+ * secret in `x-backdrop-secret` or `Authorization: Bearer`. Constant-time compare;
+ * an unset secret never matches.
+ */
+export function hasServiceSecret(req: NextRequest): boolean {
+  const ps = getPublishSecret();
+  if (!ps) return false;
+  const auth = req.headers.get("authorization");
+  const given = req.headers.get("x-backdrop-secret")
+    || (auth?.startsWith("Bearer ") ? auth.slice(7).trim() : "");
+  if (!given) return false;
+  const a = Buffer.from(given), b = Buffer.from(ps);
+  return a.length === b.length && timingSafeEqual(a, b);
 }

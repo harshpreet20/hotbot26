@@ -67,8 +67,13 @@ export async function POST(req: NextRequest) {
     const event = JSON.parse(rawBody) as ResendEvent;
     await handleEvent(event);
   } else {
-    // No secret configured — accept but log a warning
-    console.warn("[resend-webhook] RESEND_WEBHOOK_SECRET not set; skipping signature verification");
+    // Without a signing secret anyone could forge delivery events (mark mail as
+    // bounced, opened, etc.). Refuse in production; allow only in local dev.
+    if (process.env.NODE_ENV === "production") {
+      console.error("[resend-webhook] RESEND_WEBHOOK_SECRET not set; rejecting unsigned event");
+      return NextResponse.json({ error: "Webhook signing secret not configured." }, { status: 503 });
+    }
+    console.warn("[resend-webhook] RESEND_WEBHOOK_SECRET not set; skipping signature verification (dev only)");
     const event = await req.json() as ResendEvent;
     await handleEvent(event);
   }

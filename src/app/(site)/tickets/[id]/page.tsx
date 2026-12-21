@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { Ticket, TicketComment } from "@/types/dashboard";
 import { useRecaptcha } from "@/hooks/useRecaptcha";
@@ -22,26 +22,27 @@ const PRIORITY_META: Record<string, { label: string; color: string }> = {
 
 export default function TicketStatusPage() {
   const { id } = useParams() as { id: string };
+  const lookupEmail = useSearchParams()?.get("email") ?? "";
   const [ticket,    setTicket]    = useState<Ticket | null>(null);
   const [loading,   setLoading]   = useState(true);
   const [notFound,  setNotFound]  = useState(false);
   const [replyText, setReplyText] = useState("");
   const [replyName, setReplyName] = useState("");
-  const [replyMail, setReplyMail] = useState("");
+  const [replyMail, setReplyMail] = useState(lookupEmail);
   const [sending,   setSending]   = useState(false);
   const [error,     setError]     = useState("");
   const { getToken } = useRecaptcha();
 
   useEffect(() => {
-    fetch(`/api/tickets?id=${encodeURIComponent(id)}`)
+    fetch(`/api/tickets?id=${encodeURIComponent(id)}${lookupEmail ? `&email=${encodeURIComponent(lookupEmail)}` : ""}`)
       .then((r) => { if (r.status === 404) { setNotFound(true); return null; } return r.json() as Promise<{ ticket: Ticket }>; })
       .then((d) => { if (d) setTicket(d.ticket); })
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, lookupEmail]);
 
   async function addReply() {
-    if (!replyText.trim() || !replyName.trim()) return;
+    if (!replyText.trim() || !replyName.trim() || !replyMail.trim()) { setError("Name, email and message are required."); return; }
     setError(""); setSending(true);
     try {
       const recaptchaToken = await getToken("ticket_comment");
@@ -185,7 +186,7 @@ export default function TicketStatusPage() {
               {error && <p className="text-red-400 text-xs">{error}</p>}
               <div className="grid grid-cols-2 gap-3">
                 <input value={replyName} onChange={(e) => setReplyName(e.target.value)} placeholder="Your name *" className="input-field text-sm" />
-                <input type="email" value={replyMail} onChange={(e) => setReplyMail(e.target.value)} placeholder="Email (optional)" className="input-field text-sm" />
+                <input type="email" value={replyMail} onChange={(e) => setReplyMail(e.target.value)} placeholder="Email used on the ticket" className="input-field text-sm" />
               </div>
               <div className="flex gap-3">
                 <textarea

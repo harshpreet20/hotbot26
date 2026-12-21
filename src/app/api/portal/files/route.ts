@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { withSignedUrls } from "@/lib/storageUrls";
 import { getPortalUser } from "@/lib/portalAuth";
 import { readAll, removeById, newId, insert } from "@/lib/store";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
@@ -65,7 +66,7 @@ export async function GET(req: NextRequest) {
   try {
     const all = await readAll<ClientResource>("client_resources");
     const files = all.filter(f => f.clientId === clientRef && f.visibility !== "admin_only");
-    return NextResponse.json({ files });
+    return NextResponse.json({ files: await withSignedUrls("client-files", files) });
   } catch {
     return NextResponse.json({ error: "Failed to retrieve files" }, { status: 500 });
   }
