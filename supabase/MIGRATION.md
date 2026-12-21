@@ -2,17 +2,24 @@
 
 `wsucqpunleplgyrrroae` (old) → `ugusopwzziztnxhqlotp` (new)
 
-Status as of the last run. Steps 1–2 are done and verified; step 3 needs one
-manual action before steps 4–6 can run.
+Status as of the last run.
 
 | # | Step | Status |
 |---|---|---|
 | 1 | Repository references repointed | **Done** |
 | 2 | Storage buckets and objects copied | **Done, verified** |
-| 3 | Schema + grants applied to the new project | **Done** — 26/26 tables |
-| 4 | Table data copied | **Done, verified** — 146/146 rows |
-| 5 | Auth users | **Done, verified** — no orphans |
-| 6 | Deployment env vars + verification | **Outstanding — the last step** |
+| 3 | Schema + grants applied to the new project | **26/26 Prisma tables done.** 6 more tables need `004_missing_tables.sql` |
+| 4 | Table data copied | **146/146 rows done.** The 6 tables from 004 still need copying (≈7,200 rows) |
+| 5 | Auth users | **Done, verified** — passwords must be set (hashes cannot be exported) |
+| 6 | Deployment env vars + verification | **Outstanding** |
+| 7 | Make client/meeting file buckets private | **After deploy** — `005_private_file_buckets.sql` |
+
+> **The new project is currently paused** (Supabase status `INACTIVE`).
+> Restore it from the Supabase dashboard before running 004 or deploying.
+
+Region: the new project is in **ap-south-1 (Mumbai)**; the old one is in
+ap-northeast-2 (Seoul). `vercel.json` pins functions to `bom1` (Mumbai) so the
+app and database are co-located.
 
 The new project was empty when this started: no tables, no buckets, no data.
 Nothing was overwritten.
@@ -229,19 +236,38 @@ from a dashboard, where UUIDs cannot be chosen.
 
 ## 6. Deployment and verification
 
-Update all six variables in Vercel → Settings → Environment Variables:
+Order:
+
+1. Restore the paused project, run `004_missing_tables.sql`, then copy the six
+   tables:
+   ```bash
+   node scripts/migrate-supabase-data.mjs \
+     --only=client_users,email_logs,site_sessions,site_page_views,site_events,site_journey_events
+   ```
+2. Set the variables below in Vercel → Settings → Environment Variables.
+3. Redeploy.
+4. Run `005_private_file_buckets.sql`, only once the new code is live.
+
+Database and Supabase:
 
 | Variable | Value |
 |---|---|
-| `POSTGRES_PRISMA_URL` | new project, port **6543**, `?pgbouncer=true&connection_limit=1` |
+| `POSTGRES_PRISMA_URL` | new project pooler (`aws-0-ap-south-1.pooler.supabase.com`), port **6543**, `?pgbouncer=true&connection_limit=1` |
 | `POSTGRES_URL_NON_POOLING` | new project, port **5432** |
 | `SUPABASE_URL` | `https://ugusopwzziztnxhqlotp.supabase.co` |
 | `SUPABASE_SERVICE_ROLE_KEY` | new project's `service_role` key |
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://ugusopwzziztnxhqlotp.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | new project's anon key |
 
-The two `NEXT_PUBLIC_*` values are inlined into the client bundle at build
-time, so they need a **redeploy**, not a restart.
+Security (required by the leak fixes):
+
+| Variable | Why |
+|---|---|
+| `INTERNAL_SECRET` | 32+ random chars. Signs impersonation links, email links, unsubscribe tokens, Google OAuth state. Without it "view as client" and Google connect refuse to run. |
+| `BLOG_PUBLISH_SECRET` | **Rotate it.** The old value was committed to the repo. Update any n8n workflow that sends it. |
+| `BLOG_ADMIN_PASSWORD_HASH` | Leave empty unless you want an env-only admin. The built-in fallback admin was removed. |
+| `RESEND_WEBHOOK_SECRET` | From Resend → Webhooks. Unsigned events are rejected in production. |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Shared rate limits across instances (pick the Mumbai region). Optional but strongly recommended. |
 
 Then regenerate the Prisma client against the new database:
 
