@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPortalUser } from "@/lib/portalAuth";
+import { getPortalUser, belongsToPortalUser } from "@/lib/portalAuth";
 import { readAll, updateById, newId } from "@/lib/store";
 import type { PortalDocument, DocumentComment, DocumentSuggestion, DocumentSignature } from "@/app/api/dashboard/documents/route";
 
@@ -12,7 +12,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
   const all = await readAll<PortalDocument>("documents");
   const docs = all.filter(d =>
-    (d.clientId === user.clientRef || d.clientId === user.clientId || d.clientEmail === user.email)
+    belongsToPortalUser(user, d)
     && d.status !== "draft"
   );
 
@@ -40,7 +40,7 @@ export async function PATCH(req: NextRequest): Promise<NextResponse> {
   const all = await readAll<PortalDocument>("documents");
   const existing = all.find(d =>
     d.id === body.id &&
-    (d.clientId === user.clientRef || d.clientId === user.clientId || d.clientEmail === user.email) &&
+    belongsToPortalUser(user, d) &&
     d.status !== "draft"
   );
   if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 });

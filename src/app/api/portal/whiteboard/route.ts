@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPortalUser } from "@/lib/portalAuth";
+import { getPortalUser, belongsToPortalUser } from "@/lib/portalAuth";
 import { readAll, updateById } from "@/lib/store";
 import type { Whiteboard } from "@/types/dashboard";
 
@@ -11,7 +11,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   const id = searchParams.get("id");
   const all = await readAll<Whiteboard>("whiteboards");
   const boards = all.filter(
-    (b) => b.clientId === user.clientRef || b.clientId === user.clientId || b.clientEmail === user.email
+    (b) => belongsToPortalUser(user, b)
   );
 
   if (id) {
@@ -32,7 +32,7 @@ export async function PATCH(req: NextRequest): Promise<NextResponse> {
 
   const all = await readAll<Whiteboard>("whiteboards");
   const existing = all.find(
-    (b) => b.id === body.id && (b.clientId === user.clientRef || b.clientId === user.clientId || b.clientEmail === user.email)
+    (b) => b.id === body.id && belongsToPortalUser(user, b)
   );
   if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 });
 

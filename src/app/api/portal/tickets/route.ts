@@ -12,11 +12,12 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
   if (isSupabaseEnabled()) {
     // Match on: requester_email, client_email, or client_id (HBS-xxx ref or internal UUID)
+    const q = (v: string) => `"${v.replace(/["\\]/g, "")}"`;
     const orFilter = [
-      `requester_email.eq.${user.email}`,
-      `client_email.eq.${user.email}`,
-      ...(user.clientRef ? [`client_id.eq.${user.clientRef}`] : []),
-      ...(user.clientId ? [`client_id.eq.${user.clientId}`] : []),
+      `requester_email.eq.${q(user.email)}`,
+      `client_email.eq.${q(user.email)}`,
+      ...(user.clientRef ? [`client_id.eq.${q(user.clientRef)}`] : []),
+      ...(user.clientId ? [`client_id.eq.${q(user.clientId)}`] : []),
     ].join(",");
 
     const { data: rows, error } = await sb()

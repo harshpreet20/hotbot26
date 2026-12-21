@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
-import { createPortalSession, cachePortalSession, PortalUser } from "@/lib/portalAuth";
+import { createPortalSession, cachePortalSession, resolvePortalClient, PortalUser } from "@/lib/portalAuth";
+import { redeemImpersonationToken } from "@/lib/portalImpersonation";
 
 const COOKIE_NAME = "portal_session";
 const MAX_AGE = 2 * 60 * 60; // 2-hour impersonation session
@@ -12,18 +13,10 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     return NextResponse.redirect(new URL("/portal/login", req.url));
   }
 
-  // Validate the token via the impersonation API (same process, privileged internal call)
-  const internalSecret = process.env.INTERNAL_SECRET ?? "";
-  const tokenRes = await fetch(
-    `${new URL(req.url).origin}/api/dashboard/clients/portal-impersonate?t=${encodeURIComponent(t)}`,
-    { method: "GET", headers: { "x-internal-secret": internalSecret } }
-  );
-
-  if (!tokenRes.ok) {
+  const clientEmail = redeemImpersonationToken(t);
+  if (!clientEmail) {
     return NextResponse.redirect(new URL("/portal/login?error=expired", req.url));
   }
-
-  const { clientEmail } = await tokenRes.json() as { clientEmail: string };
 
   if (!isSupabaseEnabled()) {
     return NextResponse.redirect(new URL("/portal/login", req.url));
@@ -41,17 +34,16 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     return NextResponse.redirect(new URL("/portal/login", req.url));
   }
 
-  const { data: clientRow } = await sb()
-    .from("clients")
-    .select("id, client_id")
-    .eq("id", userRow.client_id)
-    .single();
+  const client = await resolvePortalClient(userRow.client_id as string);
+  if (!client) {
+    return NextResponse.redirect(new URL("/portal/login?error=unlinked", req.url));
+  }
 
   const sessionToken = await createPortalSession(userRow.id as string);
   const portalUser: PortalUser = {
     id:        userRow.id as string,
-    clientId:  userRow.client_id as string,
-    clientRef: (clientRow?.client_id as string) ?? "",
+    clientId:  client.clientId,
+    clientRef: client.clientRef,
     email:     userRow.email as string,
     name:      userRow.name as string,
     role:      (userRow.role as string) ?? "client",

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPortalUser } from "@/lib/portalAuth";
+import { getPortalUser, belongsToPortalUser } from "@/lib/portalAuth";
 import { readAll } from "@/lib/store";
 
 interface RawTask {
@@ -25,7 +25,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   const allTasks = await readAll<RawTask>("crm_tasks");
 
   const tasks = allTasks
-    .filter((t) => t.clientId === user.clientRef || t.clientId === user.clientId)
+    .filter((t) => belongsToPortalUser(user, { clientId: t.clientId }))
     .map((t) => ({
       id: t.id,
       title: t.title,

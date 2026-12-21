@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPortalUser } from "@/lib/portalAuth";
+import { getPortalUser, belongsToPortalUser } from "@/lib/portalAuth";
 import { readAll } from "@/lib/store";
 import type { Project } from "@/types/dashboard";
 
@@ -14,7 +14,7 @@ export async function GET(
   const all = await readAll<Project>("projects");
   const project = all.find(
     p => p.id === id && (
-      p.clientId === user.clientRef || p.clientId === user.clientId || p.clientEmail === user.email
+      belongsToPortalUser(user, p)
     )
   );
 

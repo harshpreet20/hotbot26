@@ -7,6 +7,7 @@ import {
   getPortalSession,
   deletePortalSession,
   cachePortalSession,
+  resolvePortalClient,
   PortalUser,
 } from "@/lib/portalAuth";
 
@@ -129,19 +130,20 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     );
   }
 
-  // Resolve clientRef from clients table
-  const { data: clientRow } = await sb()
-    .from("clients")
-    .select("id, client_id")
-    .eq("id", userRow.client_id)
-    .single();
+  const client = await resolvePortalClient(userRow.client_id);
+  if (!client) {
+    return NextResponse.json(
+      { error: "Your portal account is not linked to a client. Please contact support." },
+      { status: 403 }
+    );
+  }
 
   const token = await createPortalSession(userRow.id);
 
   const portalUser: PortalUser = {
     id: userRow.id,
-    clientId: userRow.client_id,
-    clientRef: clientRow?.client_id ?? "",
+    clientId: client.clientId,
+    clientRef: client.clientRef,
     email: userRow.email,
     name: userRow.name,
     role: userRow.role,

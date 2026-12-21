@@ -161,3 +161,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON
   public.site_page_views,
   public.site_sessions
 TO service_role;
+
+-- The portal's "delete my account" action (DELETE /api/portal/auth?action=delete-account)
+-- writes deleted_at. The old project never had this column, so that update failed
+-- silently and the account stayed active. Added here so the action works.
+ALTER TABLE public."client_users" ADD COLUMN IF NOT EXISTS "deleted_at" timestamp with time zone;

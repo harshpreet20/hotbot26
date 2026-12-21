@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
+import { resolvePortalClient } from "@/lib/portalAuth";
 
 // GET — validate invite token
 export async function GET(req: NextRequest): Promise<NextResponse> {
@@ -127,10 +128,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   // Enable portal access on the client record
-  await sb()
-    .from("clients")
-    .update({ portal_enabled: true })
-    .eq("id", userRow.client_id);
+  const client = await resolvePortalClient(userRow.client_id);
+  if (client) {
+    await sb()
+      .from("clients")
+      .update({ portal_enabled: true })
+      .eq("id", client.clientId);
+  }
 
   return NextResponse.json({ success: true, email: userRow.email });
 }

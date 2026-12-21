@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPortalUser } from "@/lib/portalAuth";
+import { getPortalUser, belongsToPortalUser } from "@/lib/portalAuth";
 import { readAll, insert, newId } from "@/lib/store";
 import type { Meeting } from "@/types/dashboard";
 
@@ -9,7 +9,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
   const all = await readAll<Meeting>("meetings");
   const meetings = all.filter(
-    (m) => m.clientId === user.clientRef || m.clientId === user.clientId || m.clientEmail === user.email
+    (m) => belongsToPortalUser(user, m)
   );
 
   return NextResponse.json({ meetings });

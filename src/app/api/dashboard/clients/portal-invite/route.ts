@@ -96,7 +96,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const { error: insertError } = await sb()
       .from("client_users")
       .insert({
-        client_id: client.id,
+        // FK: client_users.client_id → clients.client_id (the HBS ref, not the UUID)
+        client_id: client.client_id,
         email: client.email,
         name: client.name ?? client.company ?? "",
         role: "client",
