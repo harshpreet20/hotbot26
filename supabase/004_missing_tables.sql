@@ -135,10 +135,8 @@ CREATE TABLE IF NOT EXISTS public."site_sessions" (
 -- client_users.client_id references clients.client_id — the human ref
 -- ("HBS-NKG39"), NOT clients.id. 001 added the UNIQUE constraint this needs.
 --
--- Worth knowing: src/lib/portalAuth.ts:48 looks this value up with
--- .eq("id", userRow.client_id), matching it against clients.id instead. That
--- never matches, so PortalUser.clientRef is always "". The foreign key below is
--- correct and mirrors the source database; the code is what disagrees with it.
+-- The portal resolves this value against clients.client_id (see
+-- resolvePortalClient in src/lib/portalAuth.ts), and new invites store the ref.
 
 DO $$
 BEGIN
@@ -166,3 +164,24 @@ TO service_role;
 -- writes deleted_at. The old project never had this column, so that update failed
 -- silently and the account stayed active. Added here so the action works.
 ALTER TABLE public."client_users" ADD COLUMN IF NOT EXISTS "deleted_at" timestamp with time zone;
+
+-- ── Lock down to the server only ─────────────────────────────────────────────
+-- Same posture as the 26 tables from 001: RLS on, no anon/authenticated access.
+-- The app reads these only with the service_role key, which bypasses RLS.
+-- Without this, Supabase's default grants would let anyone holding the public
+-- anon key read client_users (password hashes, session tokens) through the REST API.
+ALTER TABLE public."client_users"        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."email_logs"          ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."site_events"         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."site_journey_events" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."site_page_views"     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."site_sessions"       ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON
+  public.client_users,
+  public.email_logs,
+  public.site_events,
+  public.site_journey_events,
+  public.site_page_views,
+  public.site_sessions
+FROM anon, authenticated;
