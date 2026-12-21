@@ -499,7 +499,7 @@ export function HotBotChat() {
                 style={{
                   color: tab === id
                     ? id === "chat" ? "#60a5fa" : id === "whatsapp" ? "#22c55e" : "#a78bfa"
-                    : "#475569",
+                    : "#8a96aa",
                   borderBottom: tab === id
                     ? `2px solid ${id === "chat" ? "#3b82f6" : id === "whatsapp" ? "#22c55e" : "#8b5cf6"}`
                     : "2px solid transparent",

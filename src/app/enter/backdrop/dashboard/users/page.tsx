@@ -627,7 +627,7 @@ export default function UsersPage() {
                       style={{
                         border: `1px solid ${newRole === r ? ROLE_COLORS[r] : "rgba(255,255,255,0.1)"}`,
                         background: newRole === r ? `${ROLE_COLORS[r]}18` : "transparent",
-                        color: newRole === r ? ROLE_COLORS[r] : "#64748b",
+                        color: newRole === r ? ROLE_COLORS[r] : "#8a96aa",
                       }}
                     >
                       {r}

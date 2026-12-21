@@ -118,3 +118,21 @@ export async function sessionCanAny(session: SessionInfo, permissions: Permissio
   }
   return hasAnyPermission(session.role, permissions, overrides);
 }
+
+/**
+ * Effective permissions for a resolved session plus the explicit per-user
+ * grants, so the UI can show modules a user was granted outside their role.
+ */
+export async function sessionPermissions(
+  session: SessionInfo,
+): Promise<{ permissions: Permission[]; grants: Permission[] }> {
+  let overrides: UserModulePermissions | null = null;
+  if (session.userId && session.userId !== "publish-secret") {
+    try { overrides = await fetchOverrides(session.userId); } catch { overrides = null; }
+  }
+  const effective = getEffectivePermissions(session.role, overrides);
+  return {
+    permissions: Array.from(effective),
+    grants: session.role === "super_admin" ? [] : (overrides?.grants ?? []).filter((g) => effective.has(g)),
+  };
+}

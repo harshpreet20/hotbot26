@@ -6,7 +6,8 @@
  * DELETE /api/dashboard/clients?id=     delete a client
  */
 import { NextRequest, NextResponse } from "next/server";
-import { requireAuth, requireRole } from "@/lib/dashboardAuth";
+import { requireRole } from "@/lib/dashboardAuth";
+import { requirePermission, CLIENT_WORK_ROLES } from "@/lib/requirePermission";
 import { insert, readAll, updateById, removeById, newId } from "@/lib/store";
 import type { Client, ClientStatus } from "@/types/dashboard";
 import crypto from "crypto";
@@ -32,21 +33,18 @@ async function uniqueClientId(): Promise<string> {
 }
 
 export async function GET(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
-  const allowed = ["super_admin", "admin", "manager", "sales", "crm_operator"];
-  if (!allowed.includes(session.role)) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  }
+  // Client-facing roles plus finance (who bills clients); anyone else needs an
+  // explicit crm:read / invoice:read grant from the Users panel.
+  const session = await requirePermission(req, ["crm:read", "invoice:read"], [...CLIENT_WORK_ROLES, "finance"]);
+  if (session instanceof NextResponse) return session;
 
   const clients = await readAll<Client>("clients");
   return NextResponse.json({ clients });
 }
 
 export async function POST(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["crm:write"]);
+  if (session instanceof NextResponse) return session;
 
   const allowed = ["super_admin", "admin", "manager", "sales"];
   if (!allowed.includes(session.role)) {
@@ -90,8 +88,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["crm:write"]);
+  if (session instanceof NextResponse) return session;
 
   const allowed = ["super_admin", "admin", "manager", "sales", "crm_operator"];
   if (!allowed.includes(session.role)) {

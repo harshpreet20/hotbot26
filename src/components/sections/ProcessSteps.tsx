@@ -39,14 +39,14 @@ export function ProcessSteps({ steps, title = "Our Process" }: ProcessStepsProps
                 className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
                 style={{
                   background: activeStep === i ? "#3b82f6" : "rgba(255,255,255,0.05)",
-                  color: activeStep === i ? "white" : "#64748b",
+                  color: activeStep === i ? "white" : "#8a96aa",
                 }}
               >
                 {step.n}
               </span>
               <span
                 className="font-semibold text-sm hidden md:block"
-                style={{ color: activeStep === i ? "white" : "#64748b" }}
+                style={{ color: activeStep === i ? "white" : "#8a96aa" }}
               >
                 {step.title}
               </span>

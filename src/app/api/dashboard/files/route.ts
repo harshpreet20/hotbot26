@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { withSignedUrls } from "@/lib/storageUrls";
-import { requireAuth } from "@/lib/dashboardAuth";
+import { requirePermission, CLIENT_WORK_ROLES } from "@/lib/requirePermission";
 import { readAll, removeById, newId, insert, updateById } from "@/lib/store";
 import { sb, isSupabaseEnabled } from "@/lib/supabase";
 import { rateLimitResponse } from "@/lib/rateLimit";
 
-const ALLOWED_ROLES = ["super_admin", "admin", "manager", "sales", "crm_operator"];
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB
 const ALLOWED_MIME_TYPES = new Set([
   "image/jpeg", "image/png", "image/gif", "image/webp", "image/avif",
@@ -60,9 +59,8 @@ function ip(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  if (!ALLOWED_ROLES.includes(session.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const session = await requirePermission(req, ["crm:read"], CLIENT_WORK_ROLES);
+  if (session instanceof NextResponse) return session;
 
   const { searchParams } = new URL(req.url);
   const clientId  = searchParams.get("clientId");
@@ -81,9 +79,8 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const limited = await rateLimitResponse(ip(req), "dashboard-uploads", { limit: 30, windowMs: 60_000 });
   if (limited) return limited;
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  if (!ALLOWED_ROLES.includes(session.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const session = await requirePermission(req, ["crm:write"], CLIENT_WORK_ROLES);
+  if (session instanceof NextResponse) return session;
 
   const formData = await req.formData();
   const file      = formData.get("file") as File | null;
@@ -170,9 +167,8 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   const limited = await rateLimitResponse(ip(req), "dashboard-uploads", { limit: 30, windowMs: 60_000 });
   if (limited) return limited;
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  if (!ALLOWED_ROLES.includes(session.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const session = await requirePermission(req, ["crm:write"], CLIENT_WORK_ROLES);
+  if (session instanceof NextResponse) return session;
 
   const body = await req.json() as { id: string; visibility?: "both" | "admin_only" };
   if (!body.id) return NextResponse.json({ error: "id required" }, { status: 400 });
@@ -203,9 +199,8 @@ export async function PATCH(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   const limited = await rateLimitResponse(ip(req), "dashboard-uploads", { limit: 30, windowMs: 60_000 });
   if (limited) return limited;
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  if (!ALLOWED_ROLES.includes(session.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const session = await requirePermission(req, ["crm:write"], CLIENT_WORK_ROLES);
+  if (session instanceof NextResponse) return session;
 
   const id = new URL(req.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });

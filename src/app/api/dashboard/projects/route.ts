@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAuth } from "@/lib/dashboardAuth";
+import { requirePermission } from "@/lib/requirePermission";
 import { readAll, insert, updateById, removeById } from "@/lib/store";
 import { rateLimitResponse } from "@/lib/rateLimit";
 import type { Project } from "@/types/dashboard";
@@ -9,8 +9,8 @@ function ip(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["crm:read"]);
+  if (session instanceof NextResponse) return session;
 
   const { searchParams } = new URL(req.url);
   const clientId = searchParams.get("clientId");
@@ -26,8 +26,8 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const limited = await rateLimitResponse(ip(req), "dashboard-writes", { limit: 60, windowMs: 60_000 });
   if (limited) return limited;
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["crm:write"]);
+  if (session instanceof NextResponse) return session;
 
   const body = await req.json() as Partial<Project>;
   if (!body.name?.trim()) return NextResponse.json({ error: "name required" }, { status: 400 });
@@ -65,8 +65,8 @@ export async function POST(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   const limited = await rateLimitResponse(ip(req), "dashboard-writes", { limit: 60, windowMs: 60_000 });
   if (limited) return limited;
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["crm:write"]);
+  if (session instanceof NextResponse) return session;
 
   const body = await req.json() as Partial<Project> & { id: string };
   if (!body.id) return NextResponse.json({ error: "id required" }, { status: 400 });
@@ -101,8 +101,8 @@ export async function PATCH(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   const limited = await rateLimitResponse(ip(req), "dashboard-writes", { limit: 60, windowMs: 60_000 });
   if (limited) return limited;
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["crm:write"]);
+  if (session instanceof NextResponse) return session;
   if (!["super_admin", "admin", "manager"].includes(session.role)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }

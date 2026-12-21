@@ -204,7 +204,7 @@ export function ServiceCard({
                     style={{
                       background: hovering ? "rgba(59,130,246,0.12)" : "rgba(59,130,246,0.06)",
                       border: `1px solid ${hovering ? "rgba(59,130,246,0.3)" : "rgba(59,130,246,0.12)"}`,
-                      color: hovering ? "#93c5fd" : "#64748b",
+                      color: hovering ? "#93c5fd" : "#8a96aa",
                     }}
                   >
                     {p}

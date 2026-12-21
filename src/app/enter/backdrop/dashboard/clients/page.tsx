@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { DashboardShell } from "@/components/backdrop/DashboardShell";
 import { EntityEmailHistory } from "@/components/backdrop/EntityEmailHistory";
 import type { Client, ClientStatus } from "@/types/dashboard";
@@ -426,6 +427,13 @@ export default function ClientsPage() {
                             >
                               ✉ Emails
                             </button>
+                            <Link
+                              href={`/enter/backdrop/dashboard/work?client=${encodeURIComponent(c.id)}`}
+                              className="text-xs text-sky-300 hover:text-sky-200 transition-colors"
+                              title="Tickets, tasks, projects, meetings and invoices for this client"
+                            >
+                              Board
+                            </Link>
                             {canWrite && c.email && (
                               <button
                                 onClick={() => handlePortalInvite(c.id)}

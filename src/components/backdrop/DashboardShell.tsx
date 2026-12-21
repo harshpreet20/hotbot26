@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useSession, signOut as nextAuthSignOut } from "next-auth/react";
 import { createClient } from "@supabase/supabase-js";
-import type { Role } from "@/types/dashboard";
+import type { Permission, Role } from "@/types/dashboard";
 
 interface BadgeCounts { tickets: number; leads: number; callbacks: number; chats: number; }
 
@@ -26,6 +26,7 @@ interface NavItem {
   icon: React.ReactNode;
   exact?: boolean;
   roles?: Role[]; // undefined = all roles
+  perms?: Permission[]; // module permissions from the Users panel (any one is enough)
   group?: string;
 }
 
@@ -63,6 +64,16 @@ const NAV: NavItem[] = [
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/>
+      </svg>
+    ),
+  },
+  {
+    href: "/enter/backdrop/dashboard/work",
+    label: "Work Board",
+    roles: ["super_admin", "admin", "manager", "sales", "crm_operator", "finance", "agent"],
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="5" height="18" rx="1" /><rect x="10" y="3" width="5" height="12" rx="1" /><rect x="17" y="3" width="4" height="8" rx="1" />
       </svg>
     ),
   },
@@ -339,6 +350,29 @@ const BADGE_KEY_MAP: Record<string, keyof BadgeCounts> = {
   "/enter/backdrop/dashboard/chats":     "chats",
 };
 
+// Module permission behind each section, mirroring the API checks. Revoking it
+// in the Users panel hides the link; granting it shows the link even when the
+// role would not normally see it.
+const NAV_PERMS: Record<string, Permission[]> = {
+  "/enter/backdrop/dashboard/work":        ["crm:read", "tickets:read", "invoice:read"],
+  "/enter/backdrop/dashboard/tasks":       ["crm:read", "tickets:read", "invoice:read"],
+  "/enter/backdrop/dashboard/clients":     ["crm:read"],
+  "/enter/backdrop/dashboard/projects":    ["crm:read"],
+  "/enter/backdrop/dashboard/meetings":    ["crm:read"],
+  "/enter/backdrop/dashboard/whiteboard":  ["crm:read"],
+  "/enter/backdrop/dashboard/documents":   ["crm:read"],
+  "/enter/backdrop/dashboard/files":       ["crm:read"],
+  "/enter/backdrop/dashboard/leads":       ["crm:read"],
+  "/enter/backdrop/dashboard/contacts":    ["crm:read"],
+  "/enter/backdrop/dashboard/tickets":     ["tickets:read"],
+  "/enter/backdrop/dashboard/callbacks":   ["tickets:read", "crm:read"],
+  "/enter/backdrop/dashboard/chats":       ["crm:read", "tickets:read"],
+  "/enter/backdrop/dashboard/invoices":    ["invoice:read"],
+  "/enter/backdrop/dashboard/users":       ["users:read"],
+  "/enter/backdrop/dashboard/team-chat":   ["team_chat:read"],
+  "/enter/backdrop/dashboard/blog":        ["blog:read"],
+};
+
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router   = useRouter();
@@ -351,6 +385,32 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   // Effective role/username: Auth.js session wins over legacy state
   const role     = (session?.user?.role as Role | undefined) ?? legacyRole;
   const username = session?.user?.username ?? legacyUsername;
+
+  // Mobile navigation drawer (sidebar is permanent from md up)
+  const [navOpen, setNavOpen] = useState(false);
+  useEffect(() => { setNavOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setNavOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navOpen]);
+
+  // Effective permissions (role defaults + Users-panel grants/revokes)
+  const [access, setAccess] = useState<{ permissions: Permission[]; grants: Permission[] } | null>(null);
+  useEffect(() => {
+    if (!role) return;
+    let cancelled = false;
+    fetch("/api/dashboard/me", { credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { permissions?: Permission[]; grants?: Permission[] } | null) => {
+        if (!cancelled && d && Array.isArray(d.permissions)) {
+          setAccess({ permissions: d.permissions, grants: Array.isArray(d.grants) ? d.grants : [] });
+        }
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [role, username]);
 
   const [impersonatingAs, setImpersonatingAs] = useState<string | null>(null);
   const [originalUser,    setOriginalUser]    = useState<string>("");
@@ -487,9 +547,12 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }
 
   function canSee(item: NavItem) {
-    if (!item.roles) return true; // no restriction = all roles
     if (!role) return true;       // role not loaded yet - show all (auth gate handles actual access)
-    return item.roles.includes(role);
+    const roleOk = !item.roles || item.roles.includes(role);
+    const perms  = item.perms ?? NAV_PERMS[item.href];
+    if (!perms || !access) return roleOk;
+    if (!perms.some((p) => access.permissions.includes(p))) return false;   // revoked
+    return roleOk || perms.some((p) => access.grants.includes(p));          // granted
   }
 
   async function signOut() {
@@ -531,7 +594,26 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden" style={{ background: "#0a0e1a" }}>
+    <div className="flex flex-col h-[100dvh] overflow-hidden" style={{ background: "#0a0e1a" }}>
+      {/* Mobile top bar */}
+      <div className="md:hidden shrink-0 flex items-center justify-between px-4 h-14 border-b" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
+        <div className="flex items-center gap-2">
+          <Image src="/logos/hotbot-logo.svg" alt="" width={24} height={24} className="shrink-0 object-contain" />
+          <span className="text-white text-sm font-semibold">Backdrop</span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setNavOpen(true)}
+          aria-label="Open navigation"
+          aria-expanded={navOpen}
+          aria-controls="backdrop-sidebar"
+          className="w-11 h-11 -mr-2 grid place-items-center rounded-lg text-slate-300 hover:text-white"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
       {/* Impersonation banner */}
       {impersonatingAs && (
         <div className="shrink-0 flex items-center justify-between px-4 py-2 text-xs font-medium" style={{ background: "rgba(251,191,36,0.12)", borderBottom: "1px solid rgba(251,191,36,0.3)", color: "#fbbf24" }}>
@@ -546,10 +628,15 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
       <div className="flex flex-1 min-h-0 overflow-hidden">
+      {/* Backdrop for the mobile drawer */}
+      {navOpen && (
+        <div className="md:hidden fixed inset-0 z-40 bg-black/60" aria-hidden="true" onClick={() => setNavOpen(false)} />
+      )}
       {/* Sidebar */}
       <aside
-        className="w-56 shrink-0 flex flex-col border-r"
-        style={{ borderColor: "rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.015)" }}
+        id="backdrop-sidebar"
+        className={`w-64 md:w-56 shrink-0 flex flex-col border-r fixed inset-y-0 left-0 z-50 transition-transform duration-200 md:static md:translate-x-0 md:z-auto ${navOpen ? "translate-x-0 visible" : "-translate-x-full invisible md:visible"}`}
+        style={{ borderColor: "rgba(255,255,255,0.07)", background: "#0c111e" }}
       >
         {/* Brand */}
         <div className="flex items-center gap-2.5 px-4 py-5 border-b" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
@@ -592,12 +679,12 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm transition-all duration-150"
                   style={{
-                    color: active ? "#e2e8f0" : "#64748b",
+                    color: active ? "#e2e8f0" : "#8a96aa",
                     background: active ? "rgba(99,102,241,0.12)" : "transparent",
                     fontWeight: active ? 500 : 400,
                   }}
                 >
-                  <span style={{ color: active ? "#818cf8" : "#475569" }}>{item.icon}</span>
+                  <span style={{ color: active ? "#818cf8" : "#7c8aa0" }}>{item.icon}</span>
                   <span className="flex-1 min-w-0 truncate">{item.label}</span>
                   {unreadCount > 0 && (
                     <span style={{

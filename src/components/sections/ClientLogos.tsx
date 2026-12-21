@@ -78,7 +78,7 @@ export function ClientLogos() {
                       className="font-bold transition-colors duration-300"
                       style={{
                         fontSize: c.short === "+" ? 16 : 11,
-                        color: hovIdx === i ? "white" : "#64748b",
+                        color: hovIdx === i ? "white" : "#8a96aa",
                         letterSpacing: "-0.02em",
                       }}
                     >

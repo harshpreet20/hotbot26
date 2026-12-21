@@ -183,7 +183,7 @@ function MediaModal({
               className="flex-1 py-1.5 rounded-lg text-xs font-medium transition-colors"
               style={{
                 background: tab === t ? "rgba(59,130,246,0.2)" : "rgba(255,255,255,0.04)",
-                color: tab === t ? "#60a5fa" : "#64748b",
+                color: tab === t ? "#60a5fa" : "#8a96aa",
                 border: tab === t ? "1px solid rgba(59,130,246,0.3)" : "1px solid rgba(255,255,255,0.06)",
               }}
             >

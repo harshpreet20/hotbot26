@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { requireAuth } from "@/lib/dashboardAuth";
+import { requirePermission } from "@/lib/requirePermission";
 import { readAll, updateById, removeById, insert, newId } from "@/lib/store";
 import { sendStaffReplyNotification, sendStatusUpdateNotification } from "@/lib/ticketEmail";
 import type { Ticket, TicketComment, TicketActivity, TicketStatus } from "@/types/dashboard";
@@ -57,8 +57,8 @@ function makeActivity(
 }
 
 export async function GET(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["tickets:read", "tickets:write"]);
+  if (session instanceof NextResponse) return session;
 
   const url    = new URL(req.url);
   const status = url.searchParams.get("status") as TicketStatus | null;
@@ -77,8 +77,8 @@ export async function GET(req: NextRequest) {
 
 // POST - staff creates an internal ticket
 export async function POST(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["tickets:read", "tickets:write"]);
+  if (session instanceof NextResponse) return session;
 
   let body: z.infer<typeof CreateTicketSchema>;
   try {
@@ -124,8 +124,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["tickets:read", "tickets:write"]);
+  if (session instanceof NextResponse) return session;
 
   let body: z.infer<typeof UpdateTicketSchema>;
   try {
@@ -234,8 +234,8 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const session = await requireAuth(req);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const session = await requirePermission(req, ["tickets:read", "tickets:write"]);
+  if (session instanceof NextResponse) return session;
   if (!["super_admin", "admin"].includes(session.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const id = new URL(req.url).searchParams.get("id");

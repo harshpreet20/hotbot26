@@ -379,7 +379,7 @@ export function SeoPanel({
                 className="py-1.5 rounded-lg text-[11px] font-semibold transition-all"
                 style={{
                   background: activeTab === tab ? `${meta.color}20` : "rgba(255,255,255,0.03)",
-                  color: activeTab === tab ? meta.color : "#64748b",
+                  color: activeTab === tab ? meta.color : "#8a96aa",
                   border: activeTab === tab ? `1px solid ${meta.color}40` : "1px solid rgba(255,255,255,0.06)",
                 }}
               >

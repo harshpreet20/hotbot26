@@ -249,7 +249,7 @@ export default function SubmitTicketPage() {
                         <label key={c.value} className="flex items-center gap-2.5 px-3 py-2 rounded-xl cursor-pointer transition-colors" style={{ background: category === c.value ? "rgba(99,102,241,0.12)" : "rgba(255,255,255,0.03)", border: `1px solid ${category === c.value ? "rgba(99,102,241,0.3)" : "rgba(255,255,255,0.07)"}` }}>
                           <input type="radio" value={c.value} checked={category === c.value} onChange={() => setCategory(c.value)} className="sr-only" />
                           <span>{c.icon}</span>
-                          <span className="text-sm" style={{ color: category === c.value ? "#e2e8f0" : "#64748b" }}>{c.label}</span>
+                          <span className="text-sm" style={{ color: category === c.value ? "#e2e8f0" : "#8a96aa" }}>{c.label}</span>
                         </label>
                       ))}
                     </div>
@@ -261,7 +261,7 @@ export default function SubmitTicketPage() {
                         <label key={p.value} className="flex items-center gap-2.5 px-3 py-2 rounded-xl cursor-pointer transition-colors" style={{ background: priority === p.value ? `${p.color}15` : "rgba(255,255,255,0.03)", border: `1px solid ${priority === p.value ? `${p.color}40` : "rgba(255,255,255,0.07)"}` }}>
                           <input type="radio" value={p.value} checked={priority === p.value} onChange={() => setPriority(p.value)} className="sr-only" />
                           <span className="w-2 h-2 rounded-full shrink-0" style={{ background: p.color }} />
-                          <span className="text-sm" style={{ color: priority === p.value ? "#e2e8f0" : "#64748b" }}>{p.label}</span>
+                          <span className="text-sm" style={{ color: priority === p.value ? "#e2e8f0" : "#8a96aa" }}>{p.label}</span>
                         </label>
                       ))}
                     </div>
